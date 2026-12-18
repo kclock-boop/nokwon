@@ -77,6 +77,73 @@ button { cursor: pointer; }
 .architecture-arrow { color: var(--teal); font-weight: 900; font-size: 24px; line-height: 1.05; }
 .architecture-middle { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
 .architecture-middle .architecture-core, .architecture-output { background: #e1f3ed; border-color: #a6d4c6; color: var(--teal); }
+.weld-visual, .impact-visual { margin: 12px 0 16px; border: 1px solid var(--line); border-radius: 10px; padding: 14px; background: #fbfdfe; }
+.visual-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+.visual-heading h3 { font-size: 18px; margin: 0 0 4px; color: var(--ink); }
+.visual-heading p { font-size: 12px; margin: 0; color: var(--muted); }
+.visual-label { display: inline-block; border: 1px solid #c4ded5; border-radius: 5px; padding: 4px 8px; color: var(--teal); background: #eaf5f1; font-size: 11px; font-weight: 800; }
+.weld-lane { border: 1px solid #c9dce7; border-radius: 9px; padding: 12px; background: #eef4f8; }
+.weld-lane-after { background: #edf7f3; border-color: #afd7c9; }
+.weld-lane-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px 12px; margin-bottom: 10px; }
+.weld-lane-heading > div { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.weld-lane-label { color: #214f70; border: 1px solid #c0d6e2; padding: 4px 9px; border-radius: 5px; background: #d9e8f2; font-size: 12px; font-weight: 900; }
+.weld-lane-heading h4 { margin: 0; font-size: 15px; line-height: 1.4; color: #214f70; }
+.weld-lane-heading p { font-size: 12px; color: var(--muted); margin: 0; }
+.weld-lane-after .weld-lane-label { background: #d8eee5; border-color: #9ccdbd; color: var(--teal); }
+.weld-lane-after .weld-lane-heading h4 { color: var(--teal); }
+.weld-flow { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 15px; list-style: none; padding: 0; margin: 0; }
+.weld-flow li { position: relative; display: grid; align-content: start; gap: 3px; border: 1px solid #c0d3e0; border-radius: 6px; background: white; padding: 8px 6px; text-align: center; min-height: 106px; min-width: 0; }
+.weld-flow li + li { margin: 0; }
+.weld-flow li:not(:last-child)::after { content: '→'; position: absolute; left: calc(100% + 2px); top: 35%; width: 13px; font-size: 15px; color: #62839a; font-weight: 900; text-align: center; }
+.weld-step { display: grid; place-items: center; margin-inline: auto; width: 25px; height: 25px; border-radius: 5px; background: #e2edf4; color: #285b7f; font-size: 11px; font-weight: 850; }
+.weld-flow strong { font-size: 13px; color: var(--ink); line-height: 1.45; }
+.weld-flow small { font-size: 11px; line-height: 1.5; color: var(--muted); }
+.weld-lane-before .weld-focus { background: #fff8e7; border-color: #d9b96d; }
+.weld-lane-before .weld-focus .weld-step { color: #805813; background: #f5e5be; }
+.weld-lane-after .weld-flow li { border-color: #b6d8cf; }
+.weld-lane-after .weld-flow li:not(:last-child)::after { color: var(--teal); }
+.weld-lane-after .weld-step { color: var(--teal); background: #e3f2eb; }
+.weld-lane-after .weld-focus { border: 2px solid #409a89; background: #def2e9; }
+.weld-lane-after .weld-focus .weld-step { color: white; background: var(--teal); }
+.weld-before-data, .weld-data-hub { margin-top: 10px; padding: 9px; text-align: center; border: 1px dashed #b5cbd9; border-radius: 7px; background: #f8fbfc; }
+.weld-before-data > strong, .weld-data-hub > strong { color: #285b7f; font-size: 13px; }
+.weld-before-data > div, .weld-data-hub > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin: 6px 0; }
+.weld-before-data > div span, .weld-data-hub > div span { padding: 4px 8px; border: 1px solid #bfd2df; background: white; border-radius: 5px; font-size: 11px; font-weight: 700; }
+.weld-before-data p { font-size: 11px; color: var(--muted); margin: 5px 0 0; }
+.weld-problems { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 8px; }
+.weld-problems span { font-size: 11px; font-weight: 750; color: #78551c; background: #fbefd5; border: 1px solid #e2cc97; border-radius: 5px; padding: 3px 7px; }
+.weld-transition { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px; padding: 7px 0; color: var(--teal); font-size: 13px; text-align: center; }
+.weld-transition span { font-size: 25px; font-weight: 900; line-height: 1; }
+.weld-data-connector { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 15px; text-align: center; color: var(--teal); font-weight: 900; font-size: 17px; line-height: 1.35; }
+.weld-data-hub { margin: 0; background: #dcefe7; border: 1px solid #a3cfc0; }
+.weld-data-hub > strong { color: var(--teal); }
+.weld-data-hub > div span { border-color: #b6d8cd; }
+.weld-feedback { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 6px; margin-top: 8px; text-align: center; }
+.weld-feedback > div { border: 1px solid #b6d8cd; background: white; border-radius: 6px; padding: 6px 8px; }
+.weld-feedback strong, .weld-feedback span { display: block; font-size: 12px; color: var(--teal); }
+.weld-feedback span { font-size: 11px; color: var(--muted); }
+.weld-feedback b { color: var(--teal); font-size: 17px; }
+.weld-visual figcaption, .impact-visual figcaption { margin-top: 9px; font-size: 12px; color: var(--muted); line-height: 1.55; }
+.impact-legend { display: flex; gap: 11px; flex-wrap: wrap; align-items: center; font-size: 12px; font-weight: 750; color: var(--muted); }
+.impact-legend span { display: flex; align-items: center; gap: 5px; }
+.impact-legend i { display: inline-block; width: 20px; height: 8px; border-radius: 2px; }
+.legend-before, .impact-before { background: #7599b4; }
+.legend-after, .impact-after { background: #168477; }
+.impact-scale-note { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px; margin: 10px 0 7px; font-size: 12px; color: var(--muted); }
+.impact-scale-note strong { color: var(--ink); font-size: 13px; }
+.impact-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+.impact-card { padding: 10px 12px; border: 1px solid var(--line); background: #fff; border-radius: 8px; min-width: 0; }
+.impact-card-heading { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 5px 8px; margin-bottom: 9px; }
+.impact-card-heading h4 { font-size: 15px; margin: 0; font-weight: 850; color: var(--ink); }
+.impact-card-heading strong { font-size: 13px; color: var(--teal); background: #eaf5f1; border: 1px solid #c4ded5; border-radius: 5px; padding: 3px 6px; }
+.impact-bar-row { display: grid; grid-template-columns: 54px minmax(0, 1fr) 55px; align-items: center; gap: 5px; margin: 5px 0; font-size: 12px; }
+.impact-bar-label { font-size: 11px; color: var(--muted); font-weight: 800; }
+.impact-track { height: 14px; background: #eef2f5; border-radius: 3px; overflow: hidden; }
+.impact-track.impact-unknown { background: transparent; border: 1px dashed #a6bdcd; }
+.impact-bar { height: 100%; width: 0; border-radius: 3px; }
+.impact-value { text-align: right; font-weight: 850; color: var(--ink); font-variant-numeric: tabular-nums; }
+.impact-bar-row:last-of-type .impact-value { color: var(--teal); }
+.impact-card p.impact-actual { font-size: 11px; color: var(--muted); margin: 8px 0 0; padding-top: 5px; border-top: 1px solid #e4ecef; line-height: 1.5; }
 .kpi-table tbody th { min-width: 122px; }
 .kpi-table td small { display: block; color: var(--muted); margin-top: 3px; }
 .kpi-table td:nth-child(3), .kpi-table td:nth-child(4) { width: 112px; }
@@ -113,12 +180,24 @@ button { cursor: pointer; }
   .equipment-cards { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   .current-flow { grid-template-columns: repeat(4,minmax(0,1fr)); }
   .budget-finance { grid-template-columns: 1fr; }
+  .weld-flow { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 15px; }
+  .weld-flow li:nth-child(3)::after { display: none; }
+  .weld-data-connector { display: none; }
+  .weld-data-hub { margin-top: 10px; }
 }
 @media (max-width: 480px) {
   .plan-wrap { width: calc(100% - 20px); }
   .plan-grid.two, .plan-confirm-grid, .architecture-middle, .equipment-cards { grid-template-columns: 1fr !important; }
   .current-flow { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .plan-section h2 { font-size: 19px; }
+  .weld-visual, .impact-visual { padding: 8px; }
+  .weld-lane { padding: 8px; }
+  .weld-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .weld-flow li:nth-child(even)::after { display: none; }
+  .weld-flow li:nth-child(3)::after { display: block; }
+  .weld-feedback { grid-template-columns: 1fr; }
+  .weld-feedback b { transform: rotate(90deg); }
+  .impact-grid { grid-template-columns: 1fr; }
 }
 @page { size: A4; margin: 13mm 12mm; }
 @media print {
@@ -149,5 +228,19 @@ button { cursor: pointer; }
   .value-field input, .plan-confirm-grid textarea { display: none !important; }
   .plan-print-value { display: block; white-space: pre-wrap; overflow-wrap: anywhere; color: #152632; font-weight: 700; min-height: 4mm; }
   .gantt td.bar, .plan-table thead th, .plan-table tfoot th, .plan-table tfoot td { print-color-adjust: exact; }
+  .weld-visual, .impact-visual { break-inside: avoid; print-color-adjust: exact; padding: 2mm; }
+  .weld-lane { padding: 2mm; }
+  .weld-flow { grid-template-columns: repeat(6,minmax(0,1fr)); gap: 3mm; }
+  .weld-flow li { min-height: 0; padding: 1.5mm 1mm; }
+  .weld-flow li:nth-child(3)::after, .weld-flow li:nth-child(even):not(:last-child)::after { display: block; }
+  .weld-flow li strong { font-size: 9pt; }
+  .weld-flow li small { font-size: 8pt; }
+  .weld-data-connector { display: grid; gap: 3mm; }
+  .weld-data-hub { margin-top: 0; }
+  .weld-feedback { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); }
+  .weld-feedback b { transform: none; }
+  .impact-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2mm; }
+  .impact-card { padding: 2mm; break-inside: avoid; }
+  .impact-bar-row { grid-template-columns: 42px minmax(0,1fr) 46px; }
   .plan-footer { padding: 3mm 0; margin: 3mm 0 0; }
 }

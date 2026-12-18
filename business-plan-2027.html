@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="㈜녹원 2027년 스마트공장 구축 사업계획서 협의안 · 배관 용접 품질 및 생산성 향상">
   <title>2027년 스마트공장 구축 사업계획서(안) | ㈜녹원</title>
-  <link rel="stylesheet" href="business-plan.css?v=1">
-  <script src="business-plan.js?v=1" defer></script>
+  <link rel="stylesheet" href="business-plan.css?v=2">
+  <script src="business-plan.js?v=2" defer></script>
 </head>
 <body>
   <header class="plan-navbar">
@@ -36,7 +36,7 @@
     <p class="plan-note">본 자료는 1차 착수회의 메모, 12회차 수행계획, 제조공정·공개 보유설비 및 기업요청사항 AS-IS/TO-BE를 바탕으로 작성했습니다. 신청 유형, 현재 수준, 목표·예산·대상설비는 기업과 주관기관 확인 및 견적 이후 확정합니다. 실측 전 성과 목표와 사업비는 편성 예시입니다.</p>
 
     <nav class="plan-toc" aria-label="사업계획서 목차">
-      <a href="#overview">01 사업 개요</a><a href="#need">02 현황·구축 필요성</a><a href="#asis-tobe">03 AS-IS / TO-BE</a><a href="#scope">04 구축 범위·기능</a><a href="#architecture">05 시스템 구성</a><a href="#kpi">06 성과지표</a><a href="#schedule">07 추진일정·체계</a><a href="#budget">08 사업비</a><a href="#suppliers">09 공급사·검증</a><a href="#operation">10 운영·보완사항</a>
+      <a href="#overview">01 사업 개요</a><a href="#need">02 현황·구축 필요성</a><a href="#asis-tobe">03 용접공정 AS-IS / TO-BE</a><a href="#scope">04 구축 범위·기능</a><a href="#architecture">05 시스템 구성</a><a href="#kpi">06 개선효과·성과지표</a><a href="#schedule">07 추진일정·체계</a><a href="#budget">08 사업비</a><a href="#suppliers">09 공급사·검증</a><a href="#operation">10 운영·보완사항</a>
     </nav>
 
     <section class="plan-section" id="overview">
@@ -76,6 +76,38 @@
 
     <section class="plan-section" id="asis-tobe">
       <h2><span>03</span> AS-IS / TO-BE 구축목표</h2>
+      <figure class="weld-visual" id="welding-process-comparison" aria-labelledby="weld-visual-title">
+        <div class="visual-heading"><div><h3 id="weld-visual-title">용접공정 스마트공장 구축 전·후 구성도</h3><p>대표 배관 품목의 조립·가접·본용접·검사 흐름 및 정보 연결 비교</p></div><span class="visual-label">구축 협의안</span></div>
+        <div class="weld-lane weld-lane-before">
+          <div class="weld-lane-heading"><div><span class="weld-lane-label">AS-IS</span><h4>구축 전 · 현행 공정 진단</h4></div><p>생산량 증가 대응, 용접품질 및 숙련 작업자 부담 확인</p></div>
+          <ol class="weld-flow" aria-label="현행 용접공정 흐름">
+            <li><span class="weld-step">01</span><strong>작업지시·도면</strong><small>지시 및 도면 전달<br>현행 기록 방식 확인</small></li>
+            <li><span class="weld-step">02</span><strong>자재·벤딩 인계</strong><small>굴곡·치수·부품<br>조립 전 확인</small></li>
+            <li class="weld-focus"><span class="weld-step">03</span><strong>조립·가접</strong><small>지그 세팅·정렬<br>품목 전환·대기</small></li>
+            <li class="weld-focus"><span class="weld-step">04</span><strong>본용접</strong><small>수동작업 및 기존<br>로봇·자동 TIG</small></li>
+            <li><span class="weld-step">05</span><strong>도장·품질검사</strong><small>도장·외관·유공압·<br>내시경 검사</small></li>
+            <li><span class="weld-step">06</span><strong>최종검사·출고</strong><small>최종 판정 이력 및<br>인계·출고 확인</small></li>
+          </ol>
+          <div class="weld-before-data"><strong>현행 정보 흐름 확인</strong><div><span>작업지시·품번</span><span>수기·시스템 실적</span><span>용접기 운전기록</span><span>검사성적서</span></div><p>공통 식별번호, 실제 데이터 수집 방식 및 기록 연결 여부를 현장에서 진단합니다.</p></div>
+          <div class="weld-problems"><span>셋업·대기시간</span><span>자동화 적용 난이도</span><span>기공·누설·재작업</span><span>이력 및 현장 정보 연결</span></div>
+        </div>
+        <div class="weld-transition" aria-label="구축 개선 방향"><span aria-hidden="true">↓</span><strong>표준작업 · 기존 TIG 설비 활용 · 용접조건 및 검사이력 연계</strong></div>
+        <div class="weld-lane weld-lane-after">
+          <div class="weld-lane-heading"><div><span class="weld-lane-label">TO-BE</span><h4>구축 후 · 용접 품질·생산 통합관리</h4></div><p>대표 품목 적용 및 검증 후 품목·설비별 확장</p></div>
+          <ol class="weld-flow" aria-label="목표 용접공정 흐름">
+            <li><span class="weld-step">01</span><strong>작업지시 발행</strong><small>품번·도면 개정·LOT<br>공통 식별번호 부여</small></li>
+            <li><span class="weld-step">02</span><strong>벤딩·인계 관리</strong><small>소재·가공실적 및<br>조립 전 치수 확인</small></li>
+            <li class="weld-focus"><span class="weld-step">03</span><strong>표준 조립·가접</strong><small>표준 지그·정렬<br>셋업·실적 기록</small></li>
+            <li class="weld-focus"><span class="weld-step">04</span><strong>TIG 활용 개선</strong><small>품목별 자동/수동 분류<br>조건·가동기록 수집</small></li>
+            <li><span class="weld-step">05</span><strong>도장·검사 QMS</strong><small>제품번호별 도장·검사<br>불량·재시험 기록</small></li>
+            <li><span class="weld-step">06</span><strong>인계·출고 추적</strong><small>최종검사와<br>제품 출고 이력 연결</small></li>
+          </ol>
+          <div class="weld-data-connector" aria-hidden="true"><span>↓</span><span>↓</span><span>↓</span><span>↓</span><span>↓</span><span>↓</span></div>
+          <div class="weld-data-hub"><strong>작업지시 · 품번 · LOT · 제품번호 공통 데이터</strong><div><span>생산실적</span><span>셋업·가동·정지</span><span>수집 가능한 용접조건</span><span>검사·불량·재작업</span></div></div>
+          <div class="weld-feedback"><div><strong>생산·품질 대시보드</strong><span>양품 생산성·불량률·이력 추적</span></div><b aria-hidden="true">→</b><div><strong>불량원인 분석 및 표준 개선</strong><span>재작업·재시험 → 품질담당자 확인 → 조치 이력</span></div></div>
+        </div>
+        <figcaption>녹원 공개 공정·보유설비 및 1차 회의 메모를 바탕으로 구성한 현행 진단 모델과 목표 구축안입니다. 품목별 실제 도장·검사 순서, 기존 시스템·용접기 통신 및 승인 작업조건은 현장 검증 후 확정합니다.</figcaption>
+      </figure>
       <div class="plan-table-wrap"><table class="plan-table asis-table"><thead><tr><th>구분</th><th class="as-is-head">AS-IS 현행 확인사항</th><th class="to-be-head">TO-BE 구축 방향</th><th>기대 효과</th></tr></thead><tbody>
         <tr><th>조립·가접</th><td>굴곡 배관·플랜지 방향, 지그 교환, 가접·정렬 시간 및 작업자별 편차 확인</td><td>대표 품목별 조립 기준·표준 치구·세팅 절차와 확인 기록 구축</td><td>셋업·대기·재작업 감소</td></tr>
         <tr><th>로봇·자동 TIG</th><td>기존 설비의 실제 적용 품목, 가동·정지, 프로그램 변경 및 작업 자세 제약 확인</td><td>자동용접 적합 품목 분류, 기존 프로그램·치구·포지셔너 보완, 가동·작업 실적 수집</td><td>양품 생산성 및 설비 활용 향상</td></tr>
@@ -123,6 +155,14 @@
     <section class="plan-section" id="kpi">
       <h2><span>06</span> 정량 성과지표 및 측정 계획(안)</h2>
       <p>아래 개선율은 컨설팅 협의용 초기 목표입니다. 기존 불량 수치 등은 현행 자료를 확인한 뒤 기준값으로 입력합니다. 기준값을 입력하면 상대 개선율에 따른 목표값이 계산됩니다. 자동 계산값은 기업 승인 목표와 실측 결과로 조정합니다.</p>
+      <figure class="impact-visual" id="welding-impact" aria-labelledby="impact-title">
+        <div class="visual-heading"><div><h3 id="impact-title">용접 스마트공장 구축 전·후 개선효과</h3><p>협의용 KPI 목표에 따라 변하는 AS-IS / TO-BE 비교</p></div><div class="impact-legend"><span><i class="legend-before"></i> 구축 전</span><span><i class="legend-after"></i> 구축 후 목표</span></div></div>
+        <div class="impact-scale-note"><strong>상대 지표 · 현행 기준 100</strong><span id="impact-scale">공통 지수 축 0~120</span></div>
+        <div class="impact-grid" id="impact-relative"></div>
+        <div class="impact-scale-note"><strong>절대 지표 · 이력 연결률(%)</strong><span>공통 축 0~100%</span></div>
+        <div id="impact-absolute"></div>
+        <figcaption>상대 지표의 현행값 100은 비교용 지수이며 실제 불량률·시간·생산량이 아닙니다. 아래 KPI 표의 기준값 및 목표를 수정하면 그래프와 목표값이 자동으로 반영됩니다. 이력 연결률은 실제 기준값을 입력할 때 구축 전 막대가 표시됩니다.</figcaption>
+      </figure>
       <div class="plan-table-wrap"><table class="plan-table kpi-table"><thead><tr><th>핵심 KPI</th><th>정의 및 측정 방법</th><th>현행 기준값</th><th>목표(협의안)</th><th>목표값</th></tr></thead><tbody id="kpi-rows"></tbody></table></div>
       <div class="plan-note"><strong>기준값 확보 방법</strong><p>3회차 작업시간 측정과 4회차 설비 진단, 5회차 작업지시·검사기록 대조 자료를 활용한다. 비교 기간과 품목군·설비·재질·생산조건을 사전 정의하고 구축 전후 동일 산식으로 산정한다. 양품 생산성은 투입 인시를, 불량률은 검사 대상 제품수를 분모로 사용한다. 기준 기간 및 목표 선정은 생산·품질 담당자와 협의한다.</p></div>
     </section>

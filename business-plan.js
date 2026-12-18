@@ -17,12 +17,22 @@
   ];
   const kpiRows = document.getElementById('kpi-rows');
   const budgetRows = document.getElementById('budget-rows');
+  const impactCharts = {};
   const unitText = type => type === 'decrease' ? '% 상대 감소' : type === 'increase' ? '% 상대 증가' : '% 이상';
 
   for (const [id, name, formula, unit, type, target, condition] of kpis) {
     const row = document.createElement('tr');
     row.innerHTML = `<th>${name}</th><td>${formula}<small>측정 조건 · ${condition}</small></td><td><label class="value-field"><input type="number" min="0" ${unit === '%' ? 'max="100"' : ''} step="any" inputmode="decimal" data-plan-field="${id}-baseline" aria-label="${name} 현행 기준값" placeholder="미측정"><span>${unit}</span><span class="plan-print-value" data-plan-print></span></label></td><td><label class="value-field"><input type="number" min="0" ${type === 'increase' ? 'max="1000"' : 'max="100"'} step="any" inputmode="decimal" data-plan-field="${id}-goal" aria-label="${name} 목표" value="${target}"><span>${unitText(type)}</span><span class="plan-print-value" data-plan-print></span></label></td><td><output id="${id}-target">기준값 확인 필요</output></td>`;
     kpiRows.append(row);
+    const chart = document.createElement('article');
+    chart.className = 'impact-card';
+    chart.dataset.kpi = id;
+    chart.innerHTML = `<div class="impact-card-heading"><h4>${name}</h4><strong data-impact-goal></strong></div>
+      <div class="impact-bar-row"><span class="impact-bar-label">AS-IS</span><div class="impact-track" data-impact-before-track aria-hidden="true"><div class="impact-bar impact-before" data-impact-before-bar></div></div><span class="impact-value" data-impact-before-value></span></div>
+      <div class="impact-bar-row"><span class="impact-bar-label">TO-BE</span><div class="impact-track" data-impact-after-track aria-hidden="true"><div class="impact-bar impact-after" data-impact-after-bar></div></div><span class="impact-value" data-impact-after-value></span></div>
+      <p class="impact-actual" data-impact-actual></p>`;
+    impactCharts[id] = chart;
+    document.getElementById(type === 'absolute' ? 'impact-absolute' : 'impact-relative').append(chart);
   }
 
   for (const [id, category, description, amount] of budget) {
@@ -52,6 +62,7 @@
   }
 
   function updateKpi() {
+    const results = [];
     for (const [id, , , unit, type] of kpis) {
       const baseline = numeric(id + '-baseline');
       const goal = numeric(id + '-goal');
@@ -65,6 +76,38 @@
         target.textContent = format(baseline * factor) + ' ' + unit;
       }
       if (id === 'defect') document.getElementById('cover-kpi').textContent = goal === null ? '불량률 목표 협의' : '불량률 ' + format(goal) + '%↓';
+      results.push({ id, unit, type, baseline, goal });
+    }
+    updateImpact(results);
+  }
+
+  function updateImpact(results) {
+    const index = result => result.goal === null ? null : 100 + (result.type === 'decrease' ? -result.goal : result.goal);
+    const relativeMax = Math.ceil(Math.max(100, ...results.filter(result => result.type !== 'absolute').map(result => index(result) ?? 0)) / 10) * 10;
+    document.getElementById('impact-scale').textContent = '공통 지수 축 0~' + format(relativeMax);
+
+    for (const result of results) {
+      const { id, unit, type, baseline, goal } = result;
+      const chart = impactCharts[id];
+      const absolute = type === 'absolute';
+      const before = absolute ? baseline : 100;
+      const after = absolute ? goal : index(result);
+      const max = absolute ? 100 : relativeMax;
+      const label = value => value === null ? '미정' : format(value) + (absolute ? '%' : '');
+      for (const [name, value] of [['before', before], ['after', after]]) {
+        const track = chart.querySelector(`[data-impact-${name}-track]`);
+        const bar = chart.querySelector(`[data-impact-${name}-bar]`);
+        track.classList.toggle('impact-unknown', value === null);
+        bar.style.width = value === null ? '0%' : `${value / max * 100}%`;
+        chart.querySelector(`[data-impact-${name}-value]`).textContent = value === null && name === 'before' ? '미측정' : label(value);
+      }
+      chart.querySelector('[data-impact-goal]').textContent = goal === null ? '목표 협의' : absolute ? format(goal) + '% 이상' : format(goal) + (type === 'decrease' ? '% 감소' : '% 향상');
+      let actual;
+      if (baseline === null) actual = absolute ? '현행 연결률 미측정 · 목표 연결률은 협의안' : '현행 미측정 · 기준 100의 비교용 목표 지수';
+      else if (absolute) actual = '입력 기준값 ' + format(baseline) + '% → 목표 ' + (goal === null ? '협의 필요' : format(goal) + '% 이상');
+      else if (baseline === 0) actual = '입력 기준값 0 ' + unit + ' · 상대 개선 목표 재협의';
+      else actual = '입력 기준값 ' + format(baseline) + ' ' + unit + ' → 목표 ' + (after === null ? '협의 필요' : format(baseline * after / 100) + ' ' + unit);
+      chart.querySelector('[data-impact-actual]').textContent = actual;
     }
   }
 
