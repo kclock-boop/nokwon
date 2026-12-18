@@ -193,24 +193,27 @@
                 <p class="note">회차별 일정과 목표 수치는 현장 기준값 및 기업 일정 확인 후 확정합니다.</p>
                 <div class="application-file">
                   <div class="application-file-header">
-                    <div><strong>녹원 12회차 수행계획(안)</strong><small>1차 착수회의 협의용</small></div>
+                    <div><strong>녹원 12회차 수행계획(안)</strong><small>PDF · 3쪽</small></div>
+                    <a class="button outline" href="assets/nokwon-12-session-plan.pdf" target="_blank" rel="noopener">PDF 새 탭에서 열기</a>
                   </div>
-                  <details class="application-preview">
-                    <summary>회차별 수행계획 보기</summary>
-                    <ol class="bullets">
-                      <li>착수회의 및 현장 주요 이슈 파악</li>
-                      <li>대표 배관 품목과 공정 흐름 확정</li>
-                      <li>벤딩·조립·용접의 작업 및 대기 시간 조사</li>
-                      <li>설비 가동·정지와 정비 기록 확인</li>
-                      <li>작업지시·공정 실적·검사 기록 대조</li>
-                      <li>현장 애로와 개선 과제 우선순위 협의</li>
-                      <li>공통 식별번호와 수집 항목 설계</li>
-                      <li>대표 품목으로 기록 방식 시범 적용</li>
-                      <li>시범 결과 및 작업·품질 지표 점검</li>
-                      <li>표준작업과 기록 양식 보완</li>
-                      <li>2027년 스마트공장 구축 및 자동화 로드맵 검토</li>
-                      <li>최종 결과와 후속 실행계획 공유</li>
-                    </ol>
+                  <details class="application-preview" data-pdf-preview>
+                    <summary>수행계획 미리보기</summary>
+                    <div class="pdf-preview-reader" id="plan-reader" role="region" aria-label="12회차 수행계획 보기 및 탐색">
+                      <div class="pdf-preview-controls" role="group" aria-label="수행계획 쪽 이동" hidden>
+                        <div class="pdf-preview-step">
+                          <button class="button outline" type="button" data-page-previous aria-controls="plan-pages" disabled>이전</button>
+                          <output aria-label="현재 쪽" aria-live="polite" aria-atomic="true">1 / 3쪽</output>
+                          <button class="button outline" type="button" data-page-next aria-controls="plan-pages">다음</button>
+                        </div>
+                        <span class="pdf-preview-hint">← 이전 쪽 · → 다음 쪽<span class="pdf-preview-escape"> · Esc로 종료</span></span>
+                        <button class="button outline" type="button" data-preview-fullscreen aria-controls="plan-reader">전체화면</button>
+                      </div>
+                      <div class="application-pages" id="plan-pages" role="region" aria-label="12회차 수행계획 3쪽 미리보기" tabindex="0">
+                        <img src="assets/consulting-plan-preview/page-1.webp" width="993" height="1404" alt="수행계획 1쪽. 1~4회차 착수 회의, 대표 배관 공정 흐름, 작업시간 측정, 설비 가동·정지와 정비 기록 진단" loading="lazy">
+                        <img src="assets/consulting-plan-preview/page-2.webp" width="993" height="1404" alt="수행계획 2쪽. 5~8회차 작업지시·공정 실적·검사 기록 대조, 개선 대안 비교, 기록 항목 설계와 시범 적용" loading="lazy">
+                        <img src="assets/consulting-plan-preview/page-3.webp" width="993" height="1404" alt="수행계획 3쪽. 9~12회차 개선 효과 확인, 표준작업·품질·설비관리 정리, 구축 로드맵과 최종 보고" loading="lazy">
+                      </div>
+                    </div>
                   </details>
                 </div>
               </div>
