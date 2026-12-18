@@ -6,13 +6,14 @@
   <meta name="description" content="창원 ㈜녹원 스마트공장 컨설팅 1차 킥오프 회의자료">
   <meta name="theme-color" content="#d8c7ae">
   <title>1차 킥오프 회의 | ㈜녹원 스마트공장 컨설팅</title>
-  <link rel="stylesheet" href="styles.css?v=nokwon-suppliers-02">
+  <link rel="stylesheet" href="styles.css?v=nokwon-journals-01">
   <link rel="stylesheet" href="chatbot.css">
   <script src="meeting.js?v=diagnosis-checklist-01" defer></script>
-  <script src="site-menu.js?v=nokwon-suppliers-01" defer></script>
+  <script src="site-menu.js?v=nokwon-journals-01" defer></script>
   <script src="supplier-evaluation.js?v=1" defer></script>
+  <script src="journals.js?v=1" defer></script>
   <script src="notice-preview.js?v=pdf-arrow-keys" defer></script>
-  <script src="chatbot-knowledge.js?v=nokwon-suppliers-01" defer></script>
+  <script src="chatbot-knowledge.js?v=nokwon-journals-01" defer></script>
   <script src="chatbot.js" defer></script>
 </head>
 <body data-chatbot-quick-launch>
@@ -64,7 +65,7 @@
               <a href="#library">스마트공장 자료실</a>
               <a href="#prep">기업 요청사항</a>
               <a href="#cases">구축 사례</a>
-              <a href="#records">수행일지</a>
+              <a href="#journals">수행일지</a>
             </div>
           </nav>
         </div>
@@ -340,6 +341,7 @@
                 </ol>
                 <p class="note">회차별 일정, 공급사 평가 기준 및 목표 수치는 현장 기준값과 기업 내부 의사결정 절차를 확인한 뒤 확정합니다.</p>
                 <p><a class="button primary" href="#suppliers">5개 분야 공급사 후보 및 선정 평가표 보기</a></p>
+                <p><a href="#journals">12회차 수행일지 및 산출물 관리</a></p>
                 <div class="application-file">
                   <div class="application-file-header">
                     <div><strong>녹원 12회차 수행계획(안)</strong><small>PDF · 3쪽</small></div>
@@ -632,6 +634,7 @@
                 </ul>
                 <h3 id="records">수행일지와 증빙</h3>
                 <p class="agenda-callout"><label class="agenda-check-item"><input type="checkbox" autocomplete="off" data-check-key="records"><span><strong class="agenda-callout-title">수행일지 기록 항목 확인</strong> 실제 수행 일시·참석자·현장 확인 내용, 사진·서명 등 운영기관이 요구한 증빙과 차기 계획을 확인합니다.</span></label></p>
+                <p><a class="button primary" href="#journal-01">1회차 수행일지 작성</a></p>
               </div>
             </details>
           </div>
@@ -671,7 +674,7 @@
               <div><dt>우선 설비</dt><dd>현장에서 선정</dd></div>
               <div><dt>수행일지</dt><dd>회의 후 작성</dd></div>
             </dl>
-            <a href="#records">수행일지 기준 보기</a>
+            <a href="#journal-01">1차 수행일지 작성 및 증빙 확인</a>
           </section>
         </aside>
       </div>
@@ -755,6 +758,7 @@
           <h2>2차 현장진단 준비</h2>
           <p>1차 회의에서 우선 개선 작업과 자료 담당자를 정한 뒤, 자료 준비 상태에 맞춰 방문일을 확정합니다.</p>
           <p><a href="#decisions">차기 방문 합의 안건 보기</a></p>
+          <p><a href="#journal-02">2회차 수행일지 작성</a></p>
         </section>
       </div>
 
@@ -1298,7 +1302,58 @@
             </div>
           </details>
         </div>
-        <p class="supplier-hint supplier-bottom"><a href="#schedule">5~12회차 수행계획</a> · <a href="#diagnosis">06번 현장진단 체크리스트</a> · <a href="#company-equipment">공정·보유설비 사진</a></p>
+        <p class="supplier-hint supplier-bottom"><a href="#journal-05">5회차 수행일지</a> · <a href="#journal-06">6회차 수행일지</a> · <a href="#schedule">5~12회차 수행계획</a> · <a href="#diagnosis">06번 현장진단 체크리스트</a> · <a href="#company-equipment">공정·보유설비 사진</a></p>
+      </section>
+
+      <section class="snapshot journal-library" id="journals" aria-labelledby="journals-title">
+        <div class="journal-heading">
+          <div><h2 id="journals-title">컨설팅 수행일지</h2><p>㈜녹원 · 김정배, 강사회 컨설턴트 · 1~12회차</p></div>
+          <output id="journal-progress" role="status">기록 입력 완료 0/12</output>
+        </div>
+        <p class="journal-hint">12회차 수행계획(안)의 예정 주제와 산출물을 확인하고, 실제 방문 이후 회차별 일지를 작성합니다. 일지와 증빙의 제출 기준은 경남테크노파크 안내 및 협약서에서 확인합니다.</p>
+        <nav class="journal-rounds" id="journal-rounds" aria-label="회차별 수행일지"></nav>
+        <section class="journal-editor" aria-labelledby="journal-editor-title">
+          <div class="journal-editor-heading">
+            <h3 id="journal-editor-title">1회차 수행일지</h3>
+            <span id="journal-entry-status" class="journal-entry-status">미작성</span>
+          </div>
+          <div class="journal-plan">
+            <h4>회차별 수행계획(안)</h4>
+            <p><strong>예정 일정</strong> <span id="journal-planned-date"></span></p>
+            <p><strong>주요 수행 예정 내용</strong> <span id="journal-plan-task"></span></p>
+            <p><strong>예정 산출물</strong> <span id="journal-plan-output"></span></p>
+            <a id="journal-plan-link" href="#schedule">12회차 수행계획 보기</a>
+          </div>
+          <form id="journal-form" autocomplete="off">
+            <h4>실제 수행 기록</h4>
+            <div class="journal-fields">
+              <label>실제 방문일<input type="date" data-journal-field="date"></label>
+              <label>시작시간<input type="time" data-journal-field="start"></label>
+              <label>종료시간<input type="time" data-journal-field="end"></label>
+              <p class="journal-duration"><span>수행시간</span><output id="journal-duration">미기재</output></p>
+              <label class="journal-half">참여 컨설턴트<input data-journal-field="consultants" type="text" placeholder="실제 참석한 컨설턴트 성명"></label>
+              <label class="journal-half">기업 참석자·담당자<input data-journal-field="participants" type="text" placeholder="실제 참석자와 역할"></label>
+              <label class="journal-wide">수행 장소<input data-journal-field="location" type="text" placeholder="녹원 사업장 또는 수행 장소"></label>
+              <label class="journal-wide">주요 수행내용<textarea data-journal-field="activities" rows="4" placeholder="실제 확인·진단·협의한 활동을 기록합니다."></textarea></label>
+              <label class="journal-wide">현장 확인 결과 및 개선 과제<textarea data-journal-field="findings" rows="4" placeholder="확인된 공정, 설비, 데이터·현안 및 측정 결과를 기록합니다."></textarea></label>
+              <label class="journal-wide">합의사항·담당자·기한<textarea data-journal-field="actions" rows="3" placeholder="기업과 합의한 조치, 담당자와 완료 목표일을 기록합니다."></textarea></label>
+              <label class="journal-wide">실제 산출물·증빙자료 목록<textarea data-journal-field="evidence" rows="3" placeholder="회의록·측정표·사진 파일명, 견적서 등 실제 확보 자료를 기록합니다."></textarea></label>
+              <label class="journal-wide">차기 일정 및 추진계획<textarea data-journal-field="next" rows="3" placeholder="다음 방문 예정일, 확인 공정, 준비자료 및 후속 업무를 기록합니다."></textarea></label>
+            </div>
+            <fieldset class="journal-evidence">
+              <legend>증빙 확인</legend>
+              <label><input type="checkbox" data-journal-field="photos"> 실제 방문 증빙사진 확보 및 확인</label>
+              <label><input type="checkbox" data-journal-field="signature"> 운영기관 요구 서명·날인 확인</label>
+              <label><input type="checkbox" data-journal-field="deliverables"> 수행 산출물 및 자료 정리 확인</label>
+            </fieldset>
+            <p class="journal-hint" id="journal-storage" role="status">작성 내용은 현재 브라우저에 자동 저장됩니다. 사진·문서는 별도 보관하고 파일명만 기록할 수 있습니다. CSV로 전체 기록을 내려받아 보관하세요.</p>
+            <div class="journal-actions">
+              <button class="button primary" id="journal-print" type="button">선택 회차 인쇄 / PDF</button>
+              <button class="button outline" id="journal-export" type="button">1~12회차 일지 CSV 저장</button>
+            </div>
+          </form>
+        </section>
+        <p class="journal-hint journal-bottom"><a href="#records">수행일지·증빙 확인 기준</a> · <a href="#suppliers">5~6회차 공급사 후보·평가표</a> · <a href="#diagnosis">현장진단 체크리스트</a></p>
       </section>
 
       <footer class="footer">
@@ -1307,5 +1362,6 @@
       </footer>
     </div>
   </main>
+  <section id="journal-print-sheet" aria-hidden="true"></section>
 </body>
 </html>
