@@ -6,7 +6,7 @@
   <meta name="description" content="㈜녹원 스마트공장 컨설팅 2차 현장진단 회의자료. 대표 배관 품목의 공정 흐름, 작업지시 및 검사 이력 확인">
   <meta name="theme-color" content="#d8c7ae">
   <title>2차 현장진단 회의 | ㈜녹원 스마트공장 컨설팅</title>
-  <link rel="stylesheet" href="styles.css?v=nokwon-requirements-02">
+  <link rel="stylesheet" href="styles.css?v=nokwon-field-diagnosis-quick-01">
   <link rel="stylesheet" href="chatbot.css">
   <script src="meeting-02.js?v=1" defer></script>
   <script src="meeting.js?v=diagnosis-checklist-02" defer></script>
@@ -61,11 +61,12 @@
     </div>
 
     <div class="wrap home-content">
-      <div class="toolbar" aria-label="회의자료 도구" hidden>
+      <div class="toolbar toolbar-with-diagnosis" aria-label="회의자료 도구" hidden>
         <label class="search"><span class="search-symbol" aria-hidden="true"></span><span class="sr-only">안건 검색</span><input id="agenda-search" type="search" placeholder="안건 검색 (예: LOT, 공정도, 검사)" autocomplete="off" aria-controls="agenda-list"></label>
         <label class="jump"><span class="sr-only">안건 바로가기</span><select id="agenda-jump">
           <option value="">안건 바로가기</option><option value="carry-over">1회차 결과 및 후속조치 확인</option><option value="run-of-show">2차 현장진단 진행계획</option><option value="prep">수요기업 준비자료 및 대상 선정</option><option value="process-flow">대표 배관 품목의 공정 흐름 진단</option><option value="lot-trace">작업지시·LOT·검사 이력 대조</option><option value="baseline">공정별 기준시간 측정 준비</option><option value="requirements">기업 요청사항 AS-IS / TO-BE</option><option value="decisions">개선과제 및 3차 추진계획</option><option value="records">2회차 수행결과 및 증빙</option>
         </select></label>
+        <a class="button diagnosis-launch" href="field-diagnosis.html" aria-label="3대 제안 현장진단 체크리스트 및 자료수집 양식 바로가기">현장진단 <span aria-hidden="true">→</span></a>
         <button type="button" id="print" class="button outline">인쇄 / PDF</button>
       </div>
 

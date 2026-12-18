@@ -335,6 +335,11 @@ button, select { cursor: pointer; }
   border-radius: 12px;
   background: var(--paper);
 }
+.toolbar.toolbar-with-diagnosis { grid-template-columns: minmax(0, 1fr) minmax(135px, 178px) auto auto; }
+.toolbar.toolbar-with-diagnosis.toolbar-with-chatbot { grid-template-columns: minmax(0, 1fr) minmax(135px, 178px) auto auto auto; }
+.button.diagnosis-launch { color: #fff; background: var(--edge-accent); border-color: var(--edge-accent); gap: 6px; padding-inline: 14px; }
+.button.diagnosis-launch:hover { background: #204674; border-color: #204674; }
+.diagnosis-launch span { font-size: 15px; line-height: 1; }
 .search { position: relative; display: block; min-width: 0; }
 .search-symbol { position: absolute; pointer-events: none; z-index: 1; left: 17px; top: 15px; width: 12px; height: 12px; border: 1.7px solid #416170; border-radius: 50%; }
 .search-symbol::after { content: ''; position: absolute; background: #416170; width: 6px; height: 1.7px; top: 8px; left: 8px; transform: rotate(45deg); transform-origin: left; }
@@ -724,6 +729,9 @@ label.agenda-check-item, .agenda-check-item label { cursor: pointer; }
   .hero-copy > .carol-jump { margin-top: 9px; }
   .toolbar { grid-template-columns: minmax(0, 1fr) auto; margin-top: 12px; }
   .search { grid-column: 1 / -1; }
+  .toolbar.toolbar-with-diagnosis, .toolbar.toolbar-with-diagnosis.toolbar-with-chatbot { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .toolbar.toolbar-with-diagnosis .jump { grid-column: auto; }
+  .toolbar-with-diagnosis .diagnosis-launch { white-space: normal; }
   .meeting-layout { grid-template-columns: minmax(0, 1fr); padding-block: 17px 22px; }
   .section-heading { margin-bottom: 11px; }
   .section-heading h2 { font-size: 24px; }
