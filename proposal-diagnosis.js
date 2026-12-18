@@ -55,13 +55,13 @@ const proposalDiagnosis = (() => {
     if (related.length) {
       const detail=document.createElement('p'); detail.textContent=`관련 접합부 조사 ${related.length}건 · ${related.map(record=>join(record.point || record.id || record.product,record.category,record.hypothesis || record.proof)).join(' / ')}`; node.append(detail);
     }
-    const link=document.createElement('a'); link.href='field-diagnosis.html?v=linked-01#'+(ids[0].startsWith('W')?'welding':ids[0].startsWith('P')?'workforce':'factory'); link.textContent='현장 원본 확인'; node.append(link); container.append(node);
+    const link=document.createElement('a'); link.href='field-diagnosis.html?v=weld-decision-01#'+(ids[0].startsWith('W')?'welding':ids[0].startsWith('P')?'workforce':'factory'); link.textContent='현장 원본 확인'; node.append(link); container.append(node);
   }
   function weldRows(snapshot,merged) {
-    const headers=['기록','일자 / 품번 / LOT','모재·방식·자세','작업자 / 설비','습도·풍속·보관','검사 기준·구분','검사수 / 불합격수','불량률','기공 / 크랙 / 누설','반영상태'];
-    const data=merged.linked.map(({record,index,result,status})=>[index+1,join(record.date,record.product,record.lot),join(record.material,record.method,record.position),join(record.operator,record.equipment),join(text(record.humidity)&&`${record.humidity}%`,text(record.wind)&&`${record.wind}m/s`,record.storage),record.inspectionBasis,join(record.inspected,record.rejects),result ? pct(result.rejects,result.inspected):'',join(record.porosity,record.crack,record.leak),status]);
+    const headers=['기록','일자 / 품번 / LOT·납품 묶음','모재·방식·자세','작업자 / 설비','습도·풍속·보관','검사 기준·구분','검사수 / 불합격수','불량률','기공 / 크랙 / 누설','개선과제·전후','반영상태'];
+    const data=merged.linked.map(({record,index,result,status})=>[index+1,join(record.date,record.product,record.lot,record.deliveryBundle),join(record.material,record.method,record.position),join(record.operator,record.equipment),join(text(record.humidity)&&`${record.humidity}%`,text(record.wind)&&`${record.wind}m/s`,record.storage),record.inspectionBasis,join(record.inspected,record.rejects),result ? pct(result.rejects,result.inspected):'',join(record.porosity,record.crack,record.leak),join(record.improvementId,record.phase),status]);
     show('linked-weld-total',`${merged.linked.length}건`); show('linked-weld-included',`${merged.accepted.length}건`); show('linked-weld-held',`${merged.linked.length-merged.accepted.length}건`); show('linked-weld-manual',`${merged.manualStatus.size}건`);
-    renderTable('linked-weld-rows',headers,data,'현장진단 01-A 용접·검사 실적 집계표에 입력하면 이곳에 자동 표시됩니다.',{statusColumn:9});
+    renderTable('linked-weld-rows',headers,data,'현장진단 01-A 용접·검사 실적 집계표에 입력하면 이곳에 자동 표시됩니다.',{statusColumn:10});
     checkTable('linked-weld-checks',snapshot,fieldDiagnosis.sections[0]);
     const conflict=[...merged.manualStatus.values()].filter(status=>status.includes('수량 차이')||status.includes('충돌')).length;
     show('linked-weld-overlap',merged.manualStatus.size ? `직접 입력/CSV 중복 후보 ${merged.manualStatus.size}건을 합산에서 제외했습니다.${conflict ? ` 수량 차이 또는 충돌 ${conflict}건의 원본을 대조하세요.` : ''} 직접 입력 원본은 보관되어 있습니다.`:'현장 자료와 직접 입력 기록의 중복 여부를 자동 확인합니다.');

@@ -117,7 +117,11 @@
         const message = rows.children[index]?.querySelector('.record-message');
         if (!message) continue;
         const entry = results.get(row);
-        message.textContent = entry ? entry.status + (entry.result ? ` · 불량률 ${(entry.result.rejects / entry.result.inspected * 100).toLocaleString('ko-KR',{maximumFractionDigits:3})}%` : '') : '';
+        const messages = entry ? [entry.status + (entry.result ? ` · 불량률 ${(entry.result.rejects / entry.result.inspected * 100).toLocaleString('ko-KR',{maximumFractionDigits:3})}%` : '')] : [];
+        if (['개선 전','개선 후'].includes(row.phase) && !String(row.improvementId || '').trim()) messages.push('개선효과 대기 · 개선과제 ID 입력');
+        const hasJoint = String(row.jointInspected ?? '').trim() || String(row.jointRejects ?? '').trim();
+        if (hasJoint && !(String(row.jointInspected ?? '').trim() && String(row.jointRejects ?? '').trim() && Number.isSafeInteger(Number(row.jointInspected)) && Number.isSafeInteger(Number(row.jointRejects)) && Number(row.jointInspected)>0 && Number(row.jointRejects)>=0 && Number(row.jointRejects)<=Number(row.jointInspected))) messages.push('접합부 지표 대기 · 실제 검사 접합부수와 불합격수 확인');
+        message.textContent=messages.join(' / ');
       }
     }
     function renderRows() {

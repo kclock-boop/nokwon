@@ -10,9 +10,12 @@
     ['wind', '풍속(m/s)', 'nonnegative'], ['consumable', '용접재료 LOT', 'text'],
     ['storage', '소모재 보관 확인', 'select', ['기준 준수', '추가 확인', '개선 필요', '미확인']],
     ['inspectionBasis', '검사 기준·집계 구분', 'text'],
+    ['deliveryBundle', '납품 묶음·출고 식별번호', 'text'],
+    ['pointClass', '용접 포인트 구분', 'select', ['소형 1포인트(기업 기준 확인)','대형 4포인트(기업 기준 확인)','기타','미확인']],
+    ['productionPoints', '생산 포인트 합계(기업 기준)', 'count'], ['jointInspected', '실제 검사 접합부 수', 'count'], ['jointRejects', '불합격 접합부 수', 'count'],
     ['inspected', '검사 대상 제품수', 'count'], ['rejects', '용접 불합격 제품수', 'count'],
     ['porosity', '기공 건수', 'count'], ['crack', '크랙 건수', 'count'], ['leak', '누설 건수', 'count'],
-    ['other', '기타 결함 건수', 'count'], ['memo', '검사 기준·환경·원인 가설·증빙', 'textarea'],
+    ['other', '기타 결함 건수', 'count'], ['improvementId','개선과제 ID','text'], ['phase','개선 전후 구분','select',['개선 전','개선 후','일반 관찰']], ['appliedAction','실제 적용 개선조치·시행일','textarea'], ['memo', '검사 기준·환경·원인 가설·증빙', 'textarea'],
   ];
   const defectTypes = [['porosity', '기공'], ['crack', '크랙'], ['leak', '누설'], ['other', '기타']];
   const skills = [['drawing', '도면·WPS'], ['material', '자재·소모재'], ['fitup', '조립·가접'], ['manual', '수동 TIG'], ['robot', '로봇·자동 TIG'], ['quality', '검사·불량'], ['data', '실적·이력'], ['improve', '교육·개선']];
@@ -216,6 +219,7 @@
     linkedCsv.trace = proposalDiagnosis.traceRows(fieldSnapshot,mergedDefects);
     linkedCsv.factory = proposalDiagnosis.factoryRows(fieldSnapshot,mergedDefects);
     proposalDiagnosis.overview(fieldSnapshot,mergedDefects);
+    weldDecisionView.render(valid,fieldSnapshot,state.causes);
     byId('defect-combined-status').textContent = `현장 연계 ${mergedDefects.accepted.length}건 + 직접 입력 ${mergedDefects.manualCount}건 = 분석 반영 ${valid.length}건 · 접합부 추적자료는 별도 조회`;
     const inspected = valid.reduce((sum, row) => sum + row.inspected, 0);
     const rejects = valid.reduce((sum, row) => sum + row.rejects, 0);
@@ -363,6 +367,7 @@
     const id = field.closest('[data-cause-id]').dataset.causeId;
     state.causes[id][field.dataset.causeField] = field.value;
     syncPrint(field, field.tagName === 'SELECT' ? causeStatuses[field.value] : undefined); save();
+    if (mergedDefects) weldDecisionView.render(mergedDefects.valid,fieldSnapshot,state.causes);
   });
   byId('cause-export').addEventListener('click', () => downloadCsv('녹원_용접불량_원인가설_검증표.csv', [['가설', '원인 가설 예시', '검증자료·방법', '개선방안 예시', '검증상태', '실제 확인 근거', '확정 조치', '담당자·기한'], ...proposalExamples.causes.map(([id, title, hypothesis, evidence, action]) => [title, hypothesis, evidence, action, causeStatuses[state.causes[id].status], state.causes[id].proof, state.causes[id].action, state.causes[id].owner])]));
 
@@ -583,4 +588,5 @@
   for (const [id,key,name] of [['linked-weld-export','weld','용접실적'],['linked-trace-export','trace','접합부추적'],['linked-skill-export','skills','역량평가'],['linked-factory-export','factory','사업준비']]) {
     byId(id).addEventListener('click',() => downloadCsv(`녹원_현장연계_${name}.csv`, linkedCsv[key]));
   }
+  byId('decision-export').addEventListener('click',() => downloadCsv('녹원_용접불량_자동분석_개선효과.csv',weldDecisionView.exportRows()));
 })();

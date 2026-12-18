@@ -2,9 +2,9 @@ const diagnosisLink = (() => {
   const storageKey = 'nokwon:field-diagnosis:01';
   const recordIdHeader = '현장진단 기록 ID';
   const checkStatuses = { pending: '미점검', ok: '확인 완료', issue: '개선 필요', request: '자료 요청', na: '해당 없음' };
-  const groupFields = ['date','product','lot','material','method','position','equipment','operator','shift','wps','temperature','humidity','wind','consumable','storage','inspectionBasis'];
+  const groupFields = ['date','product','lot','material','method','position','equipment','operator','shift','wps','temperature','humidity','wind','consumable','storage','inspectionBasis','deliveryBundle','pointClass'];
   const quantityFields = ['inspected','rejects','porosity','crack','leak','other'];
-  const numericFields = new Set(['temperature','humidity','wind',...quantityFields]);
+  const numericFields = new Set(['temperature','humidity','wind','productionPoints','jointInspected','jointRejects',...quantityFields]);
   const text = value => String(value ?? '').trim();
   const filled = record => Object.entries(record || {}).some(([key,value]) => !key.startsWith('_') && text(value));
   const rows = (snapshot,id) => Array.isArray(snapshot.forms?.[id]) ? snapshot.forms[id].filter(filled) : [];
@@ -47,7 +47,7 @@ const diagnosisLink = (() => {
     }
     const candidates = [];
     for (const group of groups.values()) {
-      const values = new Set(group.map(row => signature(row.record,quantityFields)));
+      const values = new Set(group.map(row => signature(row.record,[...quantityFields,'productionPoints','jointInspected','jointRejects','improvementId','phase'])));
       if (values.size > 1) { for (const row of group) row.status = '동일 조건 수량 충돌 · 보류'; continue; }
       group[0].status = '자동 반영'; candidates.push(group[0]);
       for (const row of group.slice(1)) row.status = '동일 집계 중복 제외';

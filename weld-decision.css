@@ -1,0 +1,37 @@
+.weld-decision { margin: 18px 0; padding: 15px; border: 1px solid #b6d4d1; border-radius: 10px; background: #f3faf7; scroll-margin-top: 14px; }
+.weld-decision h3 { color: #0d665e; font-size: 20px; margin: 0 0 5px; }
+.weld-decision h4 { margin: 19px 0 7px; color: #173e53; font-size: 16px; }
+.decision-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+.decision-heading > div { flex: 1 1 300px; min-width: 0; }
+.decision-heading p { font-size: 13px; color: var(--muted); margin: 4px 0; }
+.decision-process { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 5px; margin: 14px 0; }
+.decision-process span { flex: 1 1 110px; text-align: center; color: #0d665e; padding: 6px; background: white; border: 1px solid #c4ded4; border-radius: 5px; font-size: 12px; font-weight: 800; }
+.decision-process b { color: #0d665e; }
+.decision-settings { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin: 8px 0; }
+.decision-settings label, .decision-select { display: grid; gap: 4px; color: var(--ink); font-size: 12px; font-weight: 800; }
+.decision-settings input,.decision-select select { width: 100%; min-width: 0; border: 1px solid #b9ced9; border-radius: 6px; padding: 6px 8px; font: 650 13px/1.5 'Malgun Gothic',system-ui,sans-serif; color: var(--ink); background: white; }
+.decision-select { max-width: 420px; margin: 10px 0; }
+.decision-select select { min-height: 35px; }
+.decision-metrics > div { background: #fff; }
+.decision-metrics strong { font-size: clamp(16px,2vw,20px); overflow-wrap: anywhere; }
+.decision-metrics small { font-size: 11px; line-height: 1.45; color: var(--muted); }
+.decision-table { background: white; min-width: 700px; }
+.decision-table td,.decision-table th { font-size: 12px; padding: 7px; line-height: 1.6; overflow-wrap: anywhere; white-space: pre-line; }
+.decision-table-wrap { margin: 7px 0 12px; }
+.decision-bar-row { display: grid; grid-template-columns: minmax(105px,1fr) minmax(60px,1.4fr) minmax(100px,1.2fr); gap: 7px; align-items: center; padding: 6px 0; border-bottom: 1px solid #d8e6e4; font-size: 12px; }
+.decision-bar-row strong { color: var(--ink); overflow-wrap: anywhere; }
+.decision-bar-row span { color: #365f68; font-weight: 700; overflow-wrap: anywhere; }
+.decision-bar-track { background: #e1e9ee; border-radius: 4px; height: 16px; overflow: hidden; }
+.decision-bar-track div { height: 100%; background: #386ba0; }
+.decision-bar-track .after { background: #188476; }
+.decision-action { padding: 12px; margin: 8px 0; background: white; border: 1px solid #c4d8e0; border-left: 4px solid #318377; border-radius: 7px; break-inside: avoid; }
+.decision-action-head { display: flex; flex-wrap: wrap; gap: 7px; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.decision-action h5 { color: #173e53; font-size: 15px; margin: 0; }
+.decision-action-head span { color: #0d665e; background: #e7f3ef; padding: 3px 6px; border-radius: 5px; font-size: 11px; font-weight: 800; }
+.decision-action > div:not(.decision-action-head) { display: grid; grid-template-columns: minmax(80px,1fr) minmax(0,5fr); gap: 6px; align-items: start; margin: 6px 0; padding: 6px; background: #f6f9fb; border-radius: 4px; }
+.decision-action strong { font-size: 12px; color: #245575; }
+.decision-action p { margin: 0; font-size: 12px; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; }
+.decision-action a { font-size: 12px; }
+.decision-joint-result { padding: 9px; border: 1px solid #c4ded4; background: white; border-radius: 6px; color: var(--teal); font-size: 13px; font-weight: 750; }
+@media(max-width: 650px) { .weld-decision { padding: 9px; } .decision-settings { grid-template-columns: repeat(2,minmax(0,1fr)); } .decision-process b { display: none; } .decision-bar-row { grid-template-columns: minmax(95px,1fr) minmax(60px,1fr); } .decision-bar-row span { grid-column: 1/-1; } .decision-action > div:not(.decision-action-head) { grid-template-columns: 1fr; } }
+@media print { .weld-decision { padding: 2mm; } .decision-heading a,.decision-settings,.decision-select,.decision-action a { display: none !important; } .decision-table { min-width: 0; width: 100%; table-layout: fixed; } .decision-table th,.decision-table td { font-size: 7pt; padding: 1.2mm; } .decision-bar-track,.decision-bar-track div,.decision-action-head span { print-color-adjust: exact; } }
