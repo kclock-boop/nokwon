@@ -8,20 +8,20 @@
   <link rel="stylesheet" href="business-plan.css?v=2">
   <link rel="stylesheet" href="proposal-analysis.css?v=2">
   <link rel="stylesheet" href="field-diagnosis.css?v=1">
-  <script src="field-diagnosis-data.js?v=4" defer></script>
+  <script src="field-diagnosis-data.js?v=5" defer></script>
   <script src="diagnosis-link.js?v=2" defer></script>
   <script src="field-diagnosis.js?v=3" defer></script>
 </head>
 <body>
-  <header class="plan-navbar"><div class="plan-wrap plan-navbar-inner"><a class="plan-brand" href="index.html">㈜녹원 <span>스마트공장 컨설팅</span></a><nav aria-label="관련 자료"><a href="meeting-02.html">2차 회의</a><a href="proposal-analysis.html?v=weld-docs-01">3대 제안 분석</a><a href="business-plan-2027.html">2027년 사업계획서</a></nav><button data-print-all class="plan-button" type="button">전체 인쇄 / PDF</button></div></header>
+  <header class="plan-navbar"><div class="plan-wrap plan-navbar-inner"><a class="plan-brand" href="index.html">㈜녹원 <span>스마트공장 컨설팅</span></a><nav aria-label="관련 자료"><a href="meeting-02.html">2차 회의</a><a href="proposal-analysis.html?v=weld-examples-01">3대 제안 분석</a><a href="business-plan-2027.html">2027년 사업계획서</a></nav><button data-print-all class="plan-button" type="button">전체 인쇄 / PDF</button></div></header>
   <main class="plan-wrap">
     <header class="field-cover"><div><p class="plan-eyebrow">경남형 스마트공장 컨설팅 · 기업 요청사항</p><h1>3대 제안 현장진단</h1><p class="plan-project-title">현장진단 체크리스트 · 자료수집 양식</p><p class="plan-cover-meta">㈜녹원 · 컨설턴트 김정배, 강사회</p></div><div class="field-cover-side"><span>전체 점검 진행</span><strong id="total-progress">0 / 43</strong><div class="progress-track" aria-hidden="true"><div id="total-meter"></div></div><small id="total-detail">미점검 항목 확인 중</small></div></header>
     <div class="proposal-grid" id="field-overview" aria-label="제안별 현장진단"></div>
     <p class="plan-note" id="field-storage" role="status">입력한 내용은 이 브라우저에 자동 저장되어 기존 3대 제안 분석자료에 자동 연계됩니다. 실제 회사 자료와 작업자 개인 식별정보는 회사 내부 자료로 확인하고, 작업자 코드·자료 참조번호로 기록합니다. 방문마다 CSV 또는 PDF로 보관하세요.</p>
-    <section class="plan-section field-visit" id="visit"><h2>공통 진단 정보</h2><p class="analysis-caption">진단일·회차·대표 품번 및 자료 범위를 기록하고 제안별 상태와 증빙을 확인합니다. 공통 정보는 체크리스트 CSV와 인쇄물에 포함됩니다.</p><div class="data-fields" id="visit-fields"></div><div class="field-controls"><button class="secondary-button" id="all-checks-export" type="button">43개 체크리스트 CSV 저장</button><a class="plan-button" href="proposal-analysis.html?v=weld-docs-01#field-link" style="text-decoration:none">연계된 3대 제안 분석 확인 →</a><a class="secondary-button" href="proposal-analysis.html?v=weld-docs-01#weld-auto-analysis">용접 자동 원인분석·개선효과 →</a><a class="secondary-button" href="proposal-analysis.html?v=weld-docs-01#weld-documents">SOP·개선 실행계획서 작성 →</a></div></section>
+    <section class="plan-section field-visit" id="visit"><h2>공통 진단 정보</h2><p class="analysis-caption">진단일·회차·대표 품번 및 자료 범위를 기록하고 제안별 상태와 증빙을 확인합니다. 공통 정보는 체크리스트 CSV와 인쇄물에 포함됩니다.</p><div class="data-fields" id="visit-fields"></div><div class="field-controls"><button class="secondary-button" id="all-checks-export" type="button">43개 체크리스트 CSV 저장</button><a class="plan-button" href="proposal-analysis.html?v=weld-examples-01#field-link" style="text-decoration:none">연계된 3대 제안 분석 확인 →</a><a class="secondary-button" href="proposal-analysis.html?v=weld-examples-01#weld-auto-analysis">용접 자동 원인분석·개선효과 →</a><a class="secondary-button" href="proposal-analysis.html?v=weld-examples-01#weld-documents">SOP·개선 실행계획서 작성 →</a><a class="secondary-button" href="weld-document-examples.html?v=1">SOP·실행계획서 작성 예시 →</a></div></section>
     <nav class="plan-toc field-toc" aria-label="진단 분야 이동"><a href="#welding">01 용접불량개선</a><a href="#weld-summary">용접·검사 실적 양식</a><a href="#weld-trace">접합부 불량 추적 양식</a><a href="#workforce">02 인력역량분석</a><a href="#worker-roster">직무·승인 조사</a><a href="#worker-observation">역량 관찰·재평가</a><a href="#factory">03 스마트공장사업 연계</a><a href="#factory-assets">설비·시스템 조사</a><a href="#factory-requirements">요구·KPI 조사</a></nav>
     <div id="field-sections"></div>
-    <footer class="plan-footer"><strong>㈜녹원 · 제안별 현장진단 및 자료수집</strong><p><a href="proposal-analysis.html?v=weld-docs-01#weld-auto-analysis">용접 자동분석·개선 전후 효과</a> · <a href="proposal-analysis.html?v=weld-docs-01">분석 작성 예시 및 실제 분석표</a> · <a href="index.html#journal-02">2회차 수행일지</a> · <a href="index.html#suppliers">공급사 선정평가표</a></p></footer>
+    <footer class="plan-footer"><strong>㈜녹원 · 제안별 현장진단 및 자료수집</strong><p><a href="proposal-analysis.html?v=weld-examples-01#weld-auto-analysis">용접 자동분석·개선 전후 효과</a> · <a href="proposal-analysis.html?v=weld-examples-01">분석 작성 예시 및 실제 분석표</a> · <a href="index.html#journal-02">2회차 수행일지</a> · <a href="index.html#suppliers">공급사 선정평가표</a></p></footer>
   </main>
 </body>
 </html>

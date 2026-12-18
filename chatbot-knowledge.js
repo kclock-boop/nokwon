@@ -34,17 +34,17 @@ const meetingTopics = [
   {
     terms: /sop|표준\s*절차서|용접\s*작업\s*표준|개선\s*실행\s*계획서/u,
     paragraphs: ['용접 자동분석 결과를 바탕으로 작업표준절차서(SOP)와 개선 실행계획서 초안을 작성합니다. 승인 WPS·검사기준·담당·일정·목표는 기업 검토 입력란에 기록하고, 개선과제 ID별 전후 실적과 연계하여 PDF·TXT·CSV로 보관할 수 있습니다.'],
-    links: [['용접작업 표준절차서(SOP)', 'proposal-analysis.html?v=weld-docs-01#weld-sop'], ['개선 실행계획서', 'proposal-analysis.html?v=weld-docs-01#weld-action-plan']],
+    links: [['용접작업 표준절차서(SOP)', 'proposal-analysis.html?v=weld-examples-01#weld-sop'], ['개선 실행계획서', 'proposal-analysis.html?v=weld-examples-01#weld-action-plan'], ['SOP·실행계획서 가상 작성 예시', 'weld-document-examples.html?v=1']],
   },
   {
     terms: /자료\s*수집|3\s*대.*(?:진단|체크리스트)|용접.*(?:체크리스트|현장\s*진단)|역량.*(?:체크리스트|현장\s*진단)|사업.*체크리스트/u,
     paragraphs: ['기업 요청사항 메뉴의 3대 제안 현장진단·자료수집에서 용접불량개선 16개, 인력역량분석 14개, 스마트공장사업 연계 13개 체크리스트를 확인할 수 있습니다. 분야별 2종 자료수집 양식에 현장 기록을 입력하고 CSV로 저장하거나 PDF로 인쇄합니다.'],
-    links: [['전체 현장진단·자료수집', 'field-diagnosis.html?v=weld-docs-01'], ['용접불량개선', 'field-diagnosis.html?v=weld-docs-01#welding'], ['인력역량분석', 'field-diagnosis.html?v=weld-docs-01#workforce'], ['스마트공장사업 연계', 'field-diagnosis.html?v=weld-docs-01#factory']],
+    links: [['전체 현장진단·자료수집', 'field-diagnosis.html?v=weld-examples-01'], ['용접불량개선', 'field-diagnosis.html?v=weld-examples-01#welding'], ['인력역량분석', 'field-diagnosis.html?v=weld-examples-01#workforce'], ['스마트공장사업 연계', 'field-diagnosis.html?v=weld-examples-01#factory']],
   },
   {
     terms: /3\s*대\s*제안|3\s*가지\s*제안|용접\s*불량.*(?:분석|원인|개선\s*효과)|인력\s*역량|숙련도\s*분석|스마트공장\s*사업\s*연계|파레토|시계열/u,
     paragraphs: ['녹원의 3대 개선 제안은 용접불량개선, 인력역량분석, 스마트공장사업 연계입니다. 용접불량은 기공·크랙·누설 등의 반복 유형과 작업·환경 조건별 불량률, 우선 검증과제 및 개선 전후 효과를 자동으로 분석하고, 인력역량은 직무별 숙련도와 목표 격차를 확인하며, 사업 연계는 기존 시스템·설비·품질데이터 및 공식 수준확인 등의 준비도를 검토합니다.'],
-    links: [['용접 자동 원인분석·개선효과', 'proposal-analysis.html?v=weld-docs-01#weld-auto-analysis'], ['3대 개선 제안 분석자료', 'proposal-analysis.html?v=weld-docs-01'], ['용접불량 분석 작성 예시', 'proposal-analysis.html?v=weld-docs-01#defect-example'], ['용접불량 원인 검증표', 'proposal-analysis.html?v=weld-docs-01#cause-verification'], ['작업자별 역량평가 예시', 'proposal-analysis.html?v=weld-docs-01#skill-example'], ['사업 연계 개선방안', 'proposal-analysis.html?v=weld-docs-01#factory-example']],
+    links: [['용접 자동 원인분석·개선효과', 'proposal-analysis.html?v=weld-examples-01#weld-auto-analysis'], ['3대 개선 제안 분석자료', 'proposal-analysis.html?v=weld-examples-01'], ['용접불량 분석 작성 예시', 'proposal-analysis.html?v=weld-examples-01#defect-example'], ['용접불량 원인 검증표', 'proposal-analysis.html?v=weld-examples-01#cause-verification'], ['작업자별 역량평가 예시', 'proposal-analysis.html?v=weld-examples-01#skill-example'], ['사업 연계 개선방안', 'proposal-analysis.html?v=weld-examples-01#factory-example']],
   },
   {
     terms: /사업계획서|구축\s*계획서|사업비/u,

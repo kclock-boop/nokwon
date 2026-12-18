@@ -67,3 +67,19 @@
   body[data-weld-doc="sop"] #weld-action-plan,body[data-weld-doc="plan"] #weld-sop { display: none !important; }
   body[data-weld-doc] #defect,body[data-weld-doc] #weld-auto-analysis,body[data-weld-doc] #weld-documents,body[data-weld-doc] .weld-document { padding: 0; margin: 0; border: 0; background: #fff; }
 }
+
+/* Read-only, separate illustrative document pages. */
+.document-example-brief { background: #fff; border-top: 4px solid var(--edge-accent, #285b90); }
+.example-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline; }
+.example-header h1 { font-size: clamp(25px,3vw,34px); letter-spacing: -.04em; margin: 4px 0; color: var(--ink); line-height: 1.3; }
+.example-header p { margin: 3px 0; font-size: 13px; color: #466776; }
+.example-header .plan-eyebrow { color: var(--teal); }
+.example-source { border: 1px solid var(--line); background: #f7fafc; border-radius: 7px; padding: 8px 10px; margin: 10px 0; }
+.example-source summary { cursor: pointer; color: var(--teal); font-size: 13px; font-weight: 800; }
+body[data-weld-example] .document-fields :is(input,select,textarea) { display: none; }
+body[data-weld-example] .doc-print-value { display: block; white-space: pre-wrap; min-height: 29px; padding: 6px 8px; background: #f5f8fa; border: 1px solid #d3e0e6; border-radius: 5px; overflow-wrap: anywhere; color: var(--ink); font-size: 12px; font-weight: 600; }
+@media print {
+  body[data-weld-example][data-weld-doc] main > #weld-documents { display: block !important; }
+  body[data-weld-example] .doc-print-value { min-height: 4mm; padding: 1mm; border: 0; border-bottom: 1px dotted #aebec3; border-radius: 0; font-size: 8.5pt; }
+  body[data-weld-example]::after { content: '㈜녹원 가상 작성 예시 · 실제 녹원 실적/승인 자료 아님'; position: fixed; bottom: -5mm; right: 0; color: #755c38; font-size: 8pt; }
+}
