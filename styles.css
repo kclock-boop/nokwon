@@ -991,6 +991,18 @@ label.agenda-check-item, .agenda-check-item label { cursor: pointer; }
 .journal-plan p { color: #344f5e; font-size: 13px; line-height: 1.6; margin: 4px 0; }
 .journal-plan strong { color: var(--teal); margin-right: 5px; }
 .journal-plan a, .journal-bottom a { display: inline; margin: 0; font-size: inherit; }
+.journal-example { margin: 0 0 16px; border: 1px solid #c5d9ea; border-radius: 8px; background: #f4f8fc; }
+.journal-example[hidden] { display: none; }
+.journal-example > summary { padding: 12px; cursor: pointer; color: #205688; font-size: 15px; font-weight: 850; }
+.journal-example-body { padding: 0 12px 12px; }
+.journal-library .journal-example-fields { margin: 10px 0; }
+.journal-library .journal-example-fields > div { display: block; border: 1px solid #dce7ee; border-radius: 6px; padding: 9px 10px; margin-bottom: 7px; background: white; }
+.journal-example-fields dt { color: #205688; font-size: 13px; font-weight: 850; margin-bottom: 4px; }
+.journal-library .journal-example-fields dd { color: var(--ink); font-size: 13px; line-height: 1.65; font-weight: 600; }
+.journal-example-fields ol { padding-left: 20px; margin: 0; }
+.journal-example-fields li + li { margin-top: 4px; }
+.journal-example-actions { display: grid; justify-items: start; gap: 6px; }
+.journal-example-actions p { color: var(--muted); font-size: 12px; line-height: 1.6; }
 .journal-fields { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 .journal-fields label, .journal-duration { display: grid; align-content: start; gap: 5px; min-width: 0; color: var(--ink); font-size: 13px; font-weight: 800; }
 .journal-fields .journal-half { grid-column: span 2; }

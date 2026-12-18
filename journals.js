@@ -27,6 +27,8 @@
   const evidenceChecks = ['photos', 'signature', 'deliverables'];
   const records = Object.fromEntries(plan.map(round => [round.id, {}]));
   const roundNav = root.querySelector('#journal-rounds');
+  const example = root.querySelector('#journal-example');
+  const exampleMarker = '[작성 예시]';
   let selected = plan[0];
 
   function storageUnavailable() {
@@ -58,6 +60,7 @@
   }
 
   function status(record) {
+    if (required.some(key => String(record[key] || '').includes(exampleMarker))) return '예시 검토 중';
     if (required.every(key => String(record[key] || '').trim()) && duration(record) !== null) return '기록 입력 완료';
     if (Object.values(record).some(value => typeof value === 'string' ? value.trim() : value === true)) return '작성 중';
     return '미작성';
@@ -91,6 +94,7 @@
     root.querySelector('#journal-planned-date').textContent = round.plannedDate;
     root.querySelector('#journal-plan-task').textContent = round.task;
     root.querySelector('#journal-plan-output').textContent = round.output;
+    example.hidden = round.id !== '01';
     const reference = root.querySelector('#journal-plan-link');
     reference.href = round.link;
     reference.textContent = round.link === '#suppliers' ? '공급사 선정 검토 자료 보기' : round.link === '#diagnosis' ? '현장진단 체크리스트 보기' : '관련 회의자료 보기';
@@ -131,18 +135,43 @@
   }
 
   form.addEventListener('submit', event => event.preventDefault());
+  function saveRecord() {
+    try {
+      localStorage.setItem(prefix + selected.id, JSON.stringify(records[selected.id]));
+    } catch {
+      storageUnavailable();
+    }
+    update();
+  }
+
   form.addEventListener('input', event => {
     const field = event.target;
     const key = field.dataset.journalField;
     if (!key) return;
     const record = records[selected.id];
     record[key] = field.type === 'checkbox' ? field.checked : field.value;
-    try {
-      localStorage.setItem(prefix + selected.id, JSON.stringify(record));
-    } catch {
-      storageUnavailable();
+    saveRecord();
+  });
+
+  root.querySelector('#journal-load-example').addEventListener('click', () => {
+    if (selected.id !== '01') return;
+    const record = records[selected.id];
+    let loaded = 0;
+    for (const section of example.querySelectorAll('[data-journal-example]')) {
+      const key = section.dataset.journalExample;
+      if (String(record[key] || '').trim()) continue;
+      const lines = [...section.querySelectorAll('li')].map((item, index) => (index + 1) + '. ' + item.textContent.trim());
+      const value = exampleMarker + '\n' + lines.join('\n');
+      const field = fields.find(item => item.dataset.journalField === key);
+      field.value = value;
+      record[key] = value;
+      loaded++;
     }
-    update();
+    saveRecord();
+    root.querySelector('#journal-example-status').textContent = loaded
+      ? loaded + '개 빈 항목에 예시를 불러왔습니다. 실제 기록을 확인·수정한 뒤 [작성 예시] 표시를 삭제하세요.'
+      : '이미 작성한 항목이 있어 내용을 그대로 유지했습니다.';
+    form.scrollIntoView({ block: 'start' });
   });
 
   function csvCell(value) {
