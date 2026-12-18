@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="㈜녹원 2027년 스마트공장 구축 사업계획서 협의안 · 배관 용접 품질 및 생산성 향상">
+  <title>2027년 스마트공장 구축 사업계획서(안) | ㈜녹원</title>
+  <link rel="stylesheet" href="business-plan.css?v=1">
+  <script src="business-plan.js?v=1" defer></script>
+</head>
+<body>
+  <header class="plan-navbar">
+    <div class="plan-wrap plan-navbar-inner">
+      <a class="plan-brand" href="index.html">㈜녹원 <span>스마트공장 컨설팅</span></a>
+      <nav aria-label="컨설팅 대시보드"><a href="index.html">1차 회의</a><a href="meeting-02.html">2차 회의</a><a href="meeting-02.html#request-welding">기업 요청사항</a><a href="index.html#suppliers-welding">용접 공급사</a></nav>
+      <button class="plan-button" id="plan-print" type="button">사업계획서 인쇄 / PDF</button>
+    </div>
+  </header>
+  <main class="plan-wrap" id="plan">
+    <header class="plan-cover">
+      <div class="plan-cover-copy">
+        <p class="plan-eyebrow">2027년 스마트공장 구축지원사업 · 기업 협의용 초안</p>
+        <h1>㈜녹원 스마트공장 구축<br>사업계획서(안)</h1>
+        <p class="plan-project-title">다품종 배관 조립·용접의 품질 및 생산성 향상을 위한 스마트 제조데이터 기반 구축</p>
+        <p class="plan-cover-meta">도입기업 ㈜녹원 · 창원 사업장<br>컨설턴트 김정배, 강사회</p>
+      </div>
+      <figure><img src="assets/company/welding-operation.webp" width="1031" height="499" alt="녹원 배관 용접 작업 공정"><figcaption>녹원 공개 카탈로그 배관 용접 작업</figcaption></figure>
+    </header>
+
+    <section class="plan-at-a-glance" aria-label="사업계획 주요 내용">
+      <div><span>우선 대상</span><strong>조립·용접</strong><small>기존 로봇·자동 TIG 활용</small></div>
+      <div><span>핵심 목표(예시)</span><strong id="cover-kpi">불량률 30%↓</strong><small>동일 품목 기준 상대 감소</small></div>
+      <div><span>구축 기간(예시)</span><strong>9개월</strong><small>정부일반형 검토 기준</small></div>
+      <div><span>사업비 편성(안)</span><strong id="cover-budget">2억원</strong><small>견적 전 협의용 가정</small></div>
+    </section>
+    <p class="plan-note">본 자료는 1차 착수회의 메모, 12회차 수행계획, 제조공정·공개 보유설비 및 기업요청사항 AS-IS/TO-BE를 바탕으로 작성했습니다. 신청 유형, 현재 수준, 목표·예산·대상설비는 기업과 주관기관 확인 및 견적 이후 확정합니다. 실측 전 성과 목표와 사업비는 편성 예시입니다.</p>
+
+    <nav class="plan-toc" aria-label="사업계획서 목차">
+      <a href="#overview">01 사업 개요</a><a href="#need">02 현황·구축 필요성</a><a href="#asis-tobe">03 AS-IS / TO-BE</a><a href="#scope">04 구축 범위·기능</a><a href="#architecture">05 시스템 구성</a><a href="#kpi">06 성과지표</a><a href="#schedule">07 추진일정·체계</a><a href="#budget">08 사업비</a><a href="#suppliers">09 공급사·검증</a><a href="#operation">10 운영·보완사항</a>
+    </nav>
+
+    <section class="plan-section" id="overview">
+      <h2><span>01</span> 사업 개요 및 신청 방향</h2>
+      <div class="plan-table-wrap"><table class="plan-table plan-facts"><tbody>
+        <tr><th>도입기업</th><td>㈜녹원 · 대표 신미경 · 인원 35명(착수자료 기준)</td><th>사업장</th><td>경남 창원시 성산구 월림로 17-25 (신촌동)</td></tr>
+        <tr><th>주요 생산품</th><td colspan="3">건설중장비·방산 유압 파이프 조립품, 선박엔진 배관 및 평형수 처리장치 배관, 플랜지·커넥터 등 관이음쇠</td></tr>
+        <tr><th>과제명(안)</th><td colspan="3">다품종 배관 조립·용접의 품질 및 생산성 향상을 위한 스마트 제조데이터 기반 구축</td></tr>
+        <tr><th>구축 대상</th><td colspan="3">대표 반복생산 유압 배관 및 선박엔진 배관 중 우선 품목군, 조립·용접 셀, 전후 공정의 작업지시와 품질검사 이력. 기존 로봇 TIG·자동 TIG 용접기를 우선 활용하며 실제 모델·통신·품목 호환성 확인 후 범위 확정.</td></tr>
+        <tr><th>신청 유형(검토)</th><td>정부일반형 우선 가정<br>실제 접수 유형 확인 필요</td><th>목표 수준(검토)</th><td>중간1 이상<br>기존 구축 수준 확인 후 고도화/동일수준 구분</td></tr>
+      </tbody></table></div>
+      <div class="plan-grid two">
+        <article class="plan-panel"><h3>추진 방향</h3><p>대표 배관의 수동·자동 조립용접 작업을 동일 조건으로 측정하고, 기존 TIG 설비와 표준 치구·용접 프로그램 활용 범위를 개선한다. 작업지시·제품 식별번호·용접 조건·검사·재작업 데이터를 연결하여 품질 문제를 추적하고 생산계획과 현장 진행 상황을 확인할 수 있는 체계를 마련한다.</p></article>
+        <article class="plan-panel"><h3>2027년 공고 기준</h3><p>중소벤처기업부 공고 제2026-637호에서는 정부일반형·제조AI특화·자율형공장·상생형 AX선도모델을 모집한다. 정부일반형은 9개월, 회당 정부지원금 최대 2억원, 창원시 지역 구분에 따른 지원비율 60% 이내가 검토 기준이다. 신청 기간은 2026.12.7.~2027.1.6. 17:00이다.</p><p class="plan-source"><a href="https://www.mss.go.kr/site/smba/ex/bbs/View.do?bcIdx=1072666&amp;cbIdx=310" target="_blank" rel="noopener">중소벤처기업부 공식 모집공고</a> · <a href="assets/smart-factory-2027-notice.pdf#page=26" target="_blank" rel="noopener">공고 PDF 26쪽(지역별 지원비율)</a></p></article>
+      </div>
+      <p class="plan-note">회의 메모에는 정부일반형 및 AX 관련 신청 검토가 함께 언급되어 있습니다. 실제 접수 내용·주관기관과 2020년 이후 최고 구축수준, 지원이력·잔여 한도를 먼저 확인합니다. 공고상 한 가지 사업을 선택하여 신청하며, 상생형 AX선도모델을 선택한 경우 12개월·AI 적용 등 해당 유형의 별도 요건으로 일정·예산을 다시 구성합니다.</p>
+    </section>
+
+    <section class="plan-section" id="need">
+      <h2><span>02</span> 현행 제조공정 및 구축 필요성</h2>
+      <div class="current-flow" aria-label="녹원 현행 제조공정"><span>자재·작업지시</span><span>절단·면취·홀 가공</span><span>벤딩</span><strong>조립·용접</strong><span>도장</span><span>유공압·내시경 검사</span><span>출고</span></div>
+      <p class="plan-caption">공개 카탈로그 제조공정 기준. 실제 공정 순서는 품목별 현장 확인이 필요합니다.</p>
+      <div class="plan-grid three equipment-cards">
+        <figure><img src="assets/company/cnc-bending.webp" width="649" height="465" alt="녹원 CNC 벤딩기"><figcaption><strong>CNC 벤딩기</strong><span>배관 형상가공 및 용접 전 인계 품질</span></figcaption></figure>
+        <figure><img src="assets/company/robot-welding.webp" width="649" height="465" alt="녹원 로봇 TIG 용접기"><figcaption><strong>기존 로봇 TIG 용접기</strong><span>공개 사양 외경 Ø42.7~89.1mm · 길이 100~6,000mm</span></figcaption></figure>
+        <figure><img src="assets/company/auto-welding.webp" width="649" height="465" alt="녹원 자동 TIG 용접기"><figcaption><strong>기존 자동 TIG 용접기</strong><span>공개 사양 외경 Ø21~89.1mm · 길이 100~4,500mm</span></figcaption></figure>
+      </div>
+      <p class="plan-source">설비 사양·사진 출처 <a href="index.html#company-equipment">녹원 공식 설비현황 및 카탈로그 기반 제조공정 자료</a></p>
+      <div class="plan-table-wrap"><table class="plan-table"><thead><tr><th>현안</th><th>1차 회의 메모에 기록된 요구</th><th>사업에서 해결할 과제</th></tr></thead><tbody>
+        <tr><th>생산성</th><td>생산량 증가에 따른 생산 대응과 자동화의 어려움</td><td>반복 품목별 조립·셋업·용접 작업 실측, 자동/수동 범위 분류, 기존 설비 활용 및 표준 치구 개선</td></tr>
+        <tr><th>용접 품질</th><td>유압 배관 기공 등 용접 품질과 공급 품질 개선 필요</td><td>기공·누설·재작업 이력과 용접 작업 정보를 연결하고 주요 불량 유형의 발생 원인 분석</td></tr>
+        <tr><th>정보 관리</th><td>녹원 업무에 적합한 프로그램과 기존 솔루션 활용 요구</td><td>작업지시·품목·LOT를 중심으로 용접 실적, 검사성적서, 설비 가동 및 생산현황 연계</td></tr>
+        <tr><th>인력·표준</th><td>숙련 인력의 기능 향상, 작업자 중심 생산 대응, 표면처리 검토</td><td>승인 기준 기반 표준작업·치구·프로그램 관리와 작업자 교육, 후속 도장·검사 인계 개선</td></tr>
+      </tbody></table></div>
+      <p class="plan-note">실제 생산량, 용접 불량 수치 및 비중, 제품별 생산·검사 분모와 기간은 품질·생산 기록을 대조하여 확인합니다. 2~4회차의 대표 품목 공정도, 기준시간 및 정지·정비 기록을 사업의 기초 데이터로 확보합니다.</p>
+    </section>
+
+    <section class="plan-section" id="asis-tobe">
+      <h2><span>03</span> AS-IS / TO-BE 구축목표</h2>
+      <div class="plan-table-wrap"><table class="plan-table asis-table"><thead><tr><th>구분</th><th class="as-is-head">AS-IS 현행 확인사항</th><th class="to-be-head">TO-BE 구축 방향</th><th>기대 효과</th></tr></thead><tbody>
+        <tr><th>조립·가접</th><td>굴곡 배관·플랜지 방향, 지그 교환, 가접·정렬 시간 및 작업자별 편차 확인</td><td>대표 품목별 조립 기준·표준 치구·세팅 절차와 확인 기록 구축</td><td>셋업·대기·재작업 감소</td></tr>
+        <tr><th>로봇·자동 TIG</th><td>기존 설비의 실제 적용 품목, 가동·정지, 프로그램 변경 및 작업 자세 제약 확인</td><td>자동용접 적합 품목 분류, 기존 프로그램·치구·포지셔너 보완, 가동·작업 실적 수집</td><td>양품 생산성 및 설비 활용 향상</td></tr>
+        <tr><th>용접 조건·품질</th><td>기공·누설·부적합 및 재작업 유형, 승인된 용접절차 준수·기록·검사 데이터 확인</td><td>품번/제품 식별번호별 승인 기준 및 수집 가능한 실측 공정조건, 검사·재시험·조치 이력을 연결</td><td>결함 발생원인 분석 및 재발방지</td></tr>
+        <tr><th>생산·품질 데이터</th><td>작업지시·기존 ERP/MES·엑셀·수기·검사성적서 데이터 연계 현황 확인</td><td>기존 시스템 활용을 기반으로 생산진척·불량·재작업 및 검사 조회 기능 연계</td><td>실시간 생산관리와 LOT 역추적</td></tr>
+        <tr><th>인력·운영</th><td>숙련 작업자의 반복 작업 부담, 표준작업·교육·유지관리 및 작업 분담 확인</td><td>숙련자 노하우의 표준화, 작업자 프로그램·치구·품질 교육과 체계적인 인계</td><td>작업 대응력·숙련도 향상</td></tr>
+      </tbody></table></div>
+      <p class="plan-source"><a href="meeting-02.html#request-welding">용접부문 기업 요청사항 상세 AS-IS / TO-BE 및 6개 개선과제</a></p>
+    </section>
+
+    <section class="plan-section" id="scope">
+      <h2><span>04</span> 세부 구축 범위 및 기능 요구사항</h2>
+      <div class="plan-steps">
+        <article><span>1단계 · 핵심 구축</span><h3>표준작업과 기존 설비 데이터 연계</h3><p>대표 배관 조립·가접·용접의 작업순서, 치구 및 작업조건 기준 정리. 기존 로봇/자동 TIG 설비의 통신·기록 가능 여부 검증, 설비 상태와 작업·시간 자료 수집.</p></article>
+        <article><span>2단계 · 시스템 구축</span><h3>맞춤 생산·용접·검사 관리</h3><p>기존 ERP/MES 확인 후 필요한 현장 기능을 보완. 작업지시 및 실적, 용접품질 이력, 유공압·내시경 검사 결과, 불량·재작업·재시험 및 출고 추적을 연결.</p></article>
+        <article><span>3단계 · 검증 및 확산</span><h3>품질 분석과 자동화 확대</h3><p>수집 데이터의 신뢰도와 실제 불량 라벨을 확인한 뒤 용접 이상·품질 위험 분석을 검증. 대표 품목 PoC에 따라 기존 설비 보완 및 자동화 확대 범위를 결정.</p></article>
+      </div>
+      <div class="plan-table-wrap"><table class="plan-table feature-table"><thead><tr><th>기능</th><th>주요 요구사항·데이터</th><th>산출물 / 인수 기준(안)</th></tr></thead><tbody>
+        <tr><th>기준정보·작업지시</th><td>품번, 도면 개정, 소재 LOT, 작업지시, 조립·용접 접합부, 용접절차서 참조, 설비·치구·작업자 코드</td><td>대표 작업지시 등록·변경·조회 및 기준정보 이력 검증</td></tr>
+        <tr><th>조립·가접·용접 실적</th><td>품번별 작업 단계, 시작·완료, 셋업·대기·양품·불량·재작업 기록. 바코드 또는 현장 입력 단말 적용 검토</td><td>동일 제품 식별번호로 작업지시 및 공정별 실적 조회</td></tr>
+        <tr><th>기존 용접기 데이터</th><td>로봇 TIG·자동 TIG에서 실제 수집 가능한 운전·정지·알람, 프로그램 참조, 용접 전류·전압·아크 시간 등 데이터 수집 범위 검증</td><td>설비별 신호·통신 목록, 수집 주기/누락 상태·연계 시연 및 장애시 기록 대안</td></tr>
+        <tr><th>조립·자동용접 보완</th><td>대표 품목용 지그·정렬·포지셔너 또는 프로그램 보완 후보 검토. 현재 설비와의 호환성 및 실제 용접 접근성 검증</td><td>대표 품목 시범 제작·셋업시간 및 승인 품질 기준 충족 확인</td></tr>
+        <tr><th>품질 및 검사(QMS)</th><td>유공압·내시경 검사 및 외관 결과, 합격/불합격, 불량 유형, 재작업·재시험, 승인자·성적서 참조</td><td>제품번호/LOT로 용접 조건 이력과 검사·재작업 결과 조회</td></tr>
+        <tr><th>생산·품질 분석</th><td>설비·품번별 양품 생산량, 불량률, 셋업/작업/대기 시간, 정지 및 재작업 현황 집계. 주요 불량 Pareto, 원인별 조치</td><td>정의된 KPI와 원본 실적의 대사 및 대시보드 집계 정확도 확인</td></tr>
+        <tr><th>AI·AX 검증(확장)</th><td>정상·불량 데이터와 검사 라벨을 확보한 뒤 이상 징후 또는 용접 품질 위험점수 모델 검증. 품목·설비별 비교·설명 및 담당자 확인을 전제로 적용</td><td>데이터 적합성 보고, 기준 방식 대비 검증 결과, 미검출·과검 및 적용범위 평가</td></tr>
+        <tr><th>연계·권한·운영</th><td>기존 ERP/MES 인터페이스, 기록 변경 이력, 사용자 권한, 백업·복구, 데이터 원본 반출, 수집 오류·오프라인 대응 및 작업자 교육</td><td>인터페이스·운영 문서, 장애 시나리오, 사용자 검수 및 교육 기록</td></tr>
+      </tbody></table></div>
+      <p class="plan-note">시범품목 및 설비 대수는 현장 조사 후 확정합니다. 기존 승인 용접절차와 검사 기준, 안전 제어를 유지하고 품질 담당자 검수 및 기업 승인 절차를 거쳐 개선 범위를 결정합니다. AI 기능은 충분한 실측 데이터·라벨 검증 후 적용하며 실제 품질 판정 절차와 구분합니다.</p>
+    </section>
+
+    <section class="plan-section" id="architecture">
+      <h2><span>05</span> 목표 시스템 구성 및 데이터 흐름</h2>
+      <div class="architecture" role="group" aria-label="목표 시스템 구성도">
+        <div class="architecture-node architecture-top"><strong>기존 ERP·MES 또는 수주·작업지시 시스템</strong><span>품번 / 도면 개정 / 작업지시 / 계획수량</span></div>
+        <span class="architecture-arrow" aria-hidden="true">↕</span>
+        <div class="architecture-middle"><article><strong>현장 작업자</strong><span>조립·가접·용접 실적<br>치구·작업표준</span></article><article class="architecture-core"><strong>용접공정 생산·품질 데이터 관리</strong><span>작업지시·제품번호·LOT 공통 키<br>실적·설비·용접이력·불량 분석</span></article><article><strong>품질 담당자</strong><span>외관·유공압·내시경 검사<br>부적합·재작업·성적서</span></article></div>
+        <span class="architecture-arrow" aria-hidden="true">↕</span>
+        <div class="architecture-middle"><article><strong>로봇 TIG 용접기</strong><span>기존 제어기 / 신호 확인</span></article><article><strong>자동 TIG·벤딩기</strong><span>가동·정지·프로그램·실적</span></article><article><strong>검사·측정기</strong><span>판정·시험 결과 및 데이터 연계</span></article></div>
+        <span class="architecture-arrow" aria-hidden="true">↓</span>
+        <div class="architecture-node architecture-output"><strong>현장·경영 대시보드 / 품질 원인 분석</strong><span>양품 생산성 · 용접 불량 · 가동 · LOT 추적 · 개선 효과</span></div>
+      </div>
+      <div class="plan-grid two"><article class="plan-panel"><h3>제품 추적 기준</h3><p>작업지시번호 → 품번·도면개정 → 소재 LOT → 배관/접합부 식별번호 → 조립·용접 이벤트 → 검사결과 → 부적합·재작업 → 최종검사/출고. 품번이나 도면이 변경되면 기존 이력을 보존하고 재작업에는 같은 제품의 재시험 이력을 추가한다.</p></article><article class="plan-panel"><h3>데이터 수집·표준화 계획</h3><p>공정·설비코드, 수집 가능한 태그·단위·시간, 누락·중복 및 기록 주체를 정의하고 설비별 인터페이스 목록을 작성한다. AAS(제조데이터 표준) 적용 가능성을 검토하고 해당 사업 유형에서 필요한 표준·산출물을 반영한다.</p></article></div>
+    </section>
+
+    <section class="plan-section" id="kpi">
+      <h2><span>06</span> 정량 성과지표 및 측정 계획(안)</h2>
+      <p>아래 개선율은 컨설팅 협의용 초기 목표입니다. 기존 불량 수치 등은 현행 자료를 확인한 뒤 기준값으로 입력합니다. 기준값을 입력하면 상대 개선율에 따른 목표값이 계산됩니다. 자동 계산값은 기업 승인 목표와 실측 결과로 조정합니다.</p>
+      <div class="plan-table-wrap"><table class="plan-table kpi-table"><thead><tr><th>핵심 KPI</th><th>정의 및 측정 방법</th><th>현행 기준값</th><th>목표(협의안)</th><th>목표값</th></tr></thead><tbody id="kpi-rows"></tbody></table></div>
+      <div class="plan-note"><strong>기준값 확보 방법</strong><p>3회차 작업시간 측정과 4회차 설비 진단, 5회차 작업지시·검사기록 대조 자료를 활용한다. 비교 기간과 품목군·설비·재질·생산조건을 사전 정의하고 구축 전후 동일 산식으로 산정한다. 양품 생산성은 투입 인시를, 불량률은 검사 대상 제품수를 분모로 사용한다. 기준 기간 및 목표 선정은 생산·품질 담당자와 협의한다.</p></div>
+    </section>
+
+    <section class="plan-section" id="schedule">
+      <h2><span>07</span> 구축 추진일정 및 수행체계(9개월 가정)</h2>
+      <p>정부일반형 검토 기준의 9개월 협약기간을 가정합니다. 실제 협약 시작일과 사업 유형에 따라 전환합니다.</p>
+      <div class="plan-table-wrap gantt-wrap"><table class="plan-table gantt"><thead><tr><th>세부 추진내용</th><th>M1</th><th>M2</th><th>M3</th><th>M4</th><th>M5</th><th>M6</th><th>M7</th><th>M8</th><th>M9</th></tr></thead><tbody>
+        <tr><th>요구사항 확정·기준값·설비조사</th><td class="bar">●</td><td class="bar">●</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><th>상세설계·표준/데이터 항목 정립</th><td></td><td class="bar">●</td><td class="bar">●</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><th>조립·용접 치구 및 설비 연계</th><td></td><td></td><td class="bar">●</td><td class="bar">●</td><td class="bar">●</td><td></td><td></td><td></td><td></td></tr>
+        <tr><th>생산·품질 SW 및 데이터 수집 구축</th><td></td><td></td><td class="bar">●</td><td class="bar">●</td><td class="bar">●</td><td class="bar">●</td><td></td><td></td><td></td></tr>
+        <tr><th>통합시험·대표 품목 검증</th><td></td><td></td><td></td><td></td><td></td><td class="bar">●</td><td class="bar">●</td><td></td><td></td></tr>
+        <tr><th>현장 교육·시범운영·보완</th><td></td><td></td><td></td><td></td><td></td><td></td><td class="bar">●</td><td class="bar">●</td><td></td></tr>
+        <tr><th>성과 측정·최종 검수·운영 인수</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="bar">●</td><td class="bar">●</td></tr>
+      </tbody></table></div>
+      <div class="plan-table-wrap"><table class="plan-table"><thead><tr><th>수행주체</th><th>주요 역할</th><th>주요 산출물</th></tr></thead><tbody>
+        <tr><th>도입기업 PM·생산</th><td>현장 요구 확정, 대상 품목·설비 및 공정 표준, 일정·인력·시범생산 관리</td><td>요구사항 승인, 기준시간 측정, 운영·성과자료</td></tr>
+        <tr><th>품질·설비 담당</th><td>승인 용접·검사 기준 및 변경 절차, 불량 유형·추적, 설비 통신·점검 검증</td><td>제품 검증 기록, 검사 성적서, 설비·데이터 기준</td></tr>
+        <tr><th>공급기업(검토 후 확정)</th><td>기능설계·개발, 기존 설비·시스템 연계, 설치·교육·시험·유지보수</td><td>기능·인터페이스 명세서, 설계·시험·교육·인수 자료</td></tr>
+        <tr><th>컨설턴트</th><td>사전 공정진단, 요구사항·KPI·공급사 비교, 사업계획서 검토</td><td>현행/목표 공정도, 후보 평가, 개선 로드맵</td></tr>
+      </tbody></table></div>
+      <p class="plan-note">신청 일정 대응과 컨설팅 12회차 일정은 구분해 관리합니다. 접수한 과제의 사업유형 및 공급사 등록·변경 가능 절차, 주관기관 요구사항을 확인하고 5~6회차 적격검토 자료를 활용합니다.</p>
+    </section>
+
+    <section class="plan-section" id="budget">
+      <h2><span>08</span> 구축 사업비 편성(검토용 예시)</h2>
+      <p>정부일반형 2억원 규모의 총사업비를 가정한 배분 예시입니다. 단위는 천원(부가세 제외 기준)이며, 아래 금액은 견적이나 확정 투자비가 아닙니다. 항목별 금액을 수정하면 총액과 재원 분담 가정이 계산됩니다.</p>
+      <div class="plan-table-wrap"><table class="plan-table budget-table"><thead><tr><th>구분</th><th>세부 구축 항목</th><th>금액(천원)</th></tr></thead><tbody id="budget-rows"></tbody><tfoot><tr><th colspan="2">총 사업비(예시)</th><td><output id="budget-total">200,000</output></td></tr></tfoot></table></div>
+      <div class="budget-finance" aria-label="사업비 재원 분담 가정"><div><span>정부지원금 가정(60% 이내)</span><strong><output id="budget-government">120,000</output> 천원</strong></div><div><span>기업부담금 가정</span><strong><output id="budget-company">80,000</output> 천원</strong></div><div><span>구축 사업비 합계</span><strong><output id="budget-summary">200,000</output> 천원</strong></div></div>
+      <p class="plan-note">창원시 소재 정부일반형 지역지원비율 60%와 회당 정부지원금 최대 2억원을 적용한 계획용 산식입니다. 실제 지원 가능 금액은 이전 사업 지원 이력, 인정 사업비, 확정 지원유형 및 주관기관 승인에 따릅니다. 사업비에는 공고의 정산수수료, 기술교육비 100만원 및 기술임치비 45만원을 반영했으며, 보증보험료와 별도 구축지도 자부담 등은 확인합니다. 본 편성 예시는 기업부담금을 전액 현금으로 가정합니다.</p>
+      <p class="plan-source"><a href="assets/smart-factory-2027-notice.pdf#page=14" target="_blank" rel="noopener">공고 PDF 14~15쪽(사업비 편성)</a> · <a href="assets/smart-factory-2027-notice.pdf#page=26" target="_blank" rel="noopener">26쪽(지역별 지원비율)</a></p>
+    </section>
+
+    <section class="plan-section" id="suppliers">
+      <h2><span>09</span> 공급기업 선정 및 시범검증(PoC)</h2>
+      <p>특정 업체를 최종 선정하기에 앞서 용접공정의 실제 설비·품목·작업조건에 맞는 현장 적용성을 검증한다. 기존 설비 개선·현장 맞춤 프로그램·품질데이터 연계 범위를 동일한 요구사항으로 비교한다.</p>
+      <div class="plan-table-wrap"><table class="plan-table"><thead><tr><th>분야</th><th>우선 검토 후보</th><th>주요 검증 내용</th></tr></thead><tbody>
+        <tr><th>용접 자동화</th><td>페이브텍 · 로봇밸리 · 삼진웰텍</td><td>실제 배관의 접근성, 소구경·다품종 대응, 기존 TIG·치구·포지셔너 호환, 품질 및 셋업시간 검증</td></tr>
+        <tr><th>생산·품질관리</th><td>디엠테크솔루션 · 정현소프트 · 엠아이큐브솔루션</td><td>기존 ERP/MES 연계, 작업지시·용접·검사 이력추적, 재작업 및 현장 맞춤 화면</td></tr>
+        <tr><th>설비 데이터·검사</th><td>기존 조사한 설비·비전·누설 분야 후보</td><td>용접제어기 데이터 수집, 검사치·성적서 연계, 측정 신뢰성 및 유지보수</td></tr>
+      </tbody></table></div>
+      <div class="plan-grid three"><article class="plan-panel"><h3>PoC 1 · 품목 선정</h3><p>반복 생산 품목과 자동화 난이도가 높은 품목을 기업과 선정. 현재 작업 및 검사 결과와 원본 자료를 확보.</p></article><article class="plan-panel"><h3>PoC 2 · 동일 조건 검증</h3><p>기존 설비 활용·치구 보완·추가 자동화 제안을 동일한 품목·수량·승인 용접 및 검사 기준으로 비교.</p></article><article class="plan-panel"><h3>PoC 3 · 평가·검수</h3><p>품질, 셋업·가접·본용접·검사·재작업 시간, 시스템 연계, 투자 및 운영비, 현장 지원을 비교해 기업 선정안 마련.</p></article></div>
+      <p class="plan-source"><a href="index.html#suppliers-welding">용접 공급사 구축사례 및 100점 선정 평가표</a> · <a href="index.html#suppliers">전체 분야별 후보 15개사</a></p>
+    </section>
+
+    <section class="plan-section" id="operation">
+      <h2><span>10</span> 운영·유지관리 및 제출 전 보완사항</h2>
+      <div class="plan-grid two"><article class="plan-panel"><h3>가동 안정화 및 사후관리</h3><ul><li>생산·품질·설비 실무자별 운영 교육 및 작업표준·매뉴얼 배포.</li><li>권한별 입력·조회, 변경 이력 및 원본 기록·백업·복구 시험을 실시.</li><li>공급기업의 현장 대응, 하자·장애 대응 기준, 유지보수 비용과 데이터 인수 및 확장 조건을 계약에 반영.</li><li>완료 후 품질·생산성 KPI 점검 및 공고에 따른 시스템 사용 로그 제출·유지관리 계획 수립.</li></ul></article><article class="plan-panel"><h3>기대 효과</h3><ul><li>기공·누설 및 재작업의 원인 추적과 품질 일관성 강화.</li><li>품번별 지그·프로그램 표준 및 반복 품목 자동화로 생산 대응력 개선.</li><li>기존 설비의 활용 범위 확대 및 신규 투자 적합성 검증.</li><li>작업지시에서 검사성적서까지 데이터 연결, 고객 품질 문의 대응 개선.</li><li>작업자의 숙련도 향상 및 기록 부담 완화.</li></ul></article></div>
+      <h3>기업과 협의하여 확정할 항목</h3>
+      <div class="plan-confirm-grid">
+        <label><span>실제 신청 유형·접수 현황 및 주관기관</span><textarea data-plan-field="application" rows="2" placeholder="실제 접수 확인 후 기재"></textarea><span class="plan-print-value" data-plan-print></span></label>
+        <label><span>현재 스마트공장 수준 및 목표 수준</span><textarea data-plan-field="levels" rows="2" placeholder="2020년 이후 최고 구축 수준 및 희망 목표"></textarea><span class="plan-print-value" data-plan-print></span></label>
+        <label><span>대표 배관 품목·품번·대상 설비 모델/대수</span><textarea data-plan-field="pilot" rows="2" placeholder="실제 품목·설비와 자동화 적용 범위"></textarea><span class="plan-print-value" data-plan-print></span></label>
+        <label><span>기업 PM·품질 담당자 및 공급기업</span><textarea data-plan-field="people" rows="2" placeholder="기업이 지정한 실제 담당자와 선정 공급기업"></textarea><span class="plan-print-value" data-plan-print></span></label>
+        <label><span>기준 실적·증빙자료 및 KPI 승인</span><textarea data-plan-field="evidence" rows="2" placeholder="생산·검사 자료의 기간, 분모, 자료명 및 목표 협의 결과"></textarea><span class="plan-print-value" data-plan-print></span></label>
+        <label><span>견적·예산 승인 및 후속 확인</span><textarea data-plan-field="next" rows="2" placeholder="견적, 사업비, 사업 담당자·확인 기한"></textarea><span class="plan-print-value" data-plan-print></span></label>
+      </div>
+      <p class="plan-note" id="plan-storage" role="status">KPI·사업비·추가 협의 항목을 입력하면 현재 브라우저에 자동 저장됩니다. 최종 접수용 서류는 사업관리시스템의 사업유형별 양식과 제출 요건에 맞춰 확정합니다.</p>
+      <div class="plan-links"><a href="meeting-02.html#requirements">기업 요청사항 비교표</a><a href="meeting-02.html#process-flow">현행 공정도·현장 확인표</a><a href="index.html#schedule">12회차 수행계획</a><a href="index.html#smart-factory-2027">공식 공고 자료실</a></div>
+    </section>
+    <footer class="plan-footer"><strong>㈜녹원 · 2027년 스마트공장 구축 사업계획서(안)</strong><p>기업 협의용 초안 · 1차 착수회의 메모 · 보유설비 자료 · 중소벤처기업부 공고 제2026-637호 기반</p></footer>
+  </main>
+</body>
+</html>

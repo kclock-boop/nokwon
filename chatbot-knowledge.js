@@ -32,6 +32,11 @@ const secondMeetingTopics = [
 
 const meetingTopics = [
   {
+    terms: /사업계획서|구축\s*계획서|사업비/u,
+    paragraphs: ['녹원 2027년 스마트공장 구축 사업계획서(안)는 기존 로봇·자동 TIG 활용, 조립 지그, 용접·검사 데이터 연계와 품질 및 생산성 개선을 중심으로 작성되었습니다. 정부일반형 기준의 9개월 일정과 사업비 편성 가정을 확인할 수 있으며 기준값·목표율과 견적 예산을 수정하고 PDF로 출력할 수 있습니다. 신청유형과 실제 사업비는 기업·주관기관 확인 후 확정합니다.'],
+    links: [['2027년 스마트공장 구축 사업계획서(안)', 'business-plan-2027.html'], ['용접부문 기업 요청사항', 'meeting-02.html#request-welding'], ['2027년 모집공고', '#smart-factory-2027']],
+  },
+  {
     terms: /as[\s-]?is|to[\s-]?be|기업\s*요청|요구사항|사업계획서|개선\s*목표|용접.*(?:예시|요청)|표면처리/u,
     paragraphs: ['기업 요청사항 비교표는 녹원 제조공정·보유설비와 회의 메모를 기반으로 11개 분야의 AS-IS, TO-BE, 요청사항 및 KPI 작성 예시를 제공합니다. 용접부문은 기존 로봇·자동 TIG 활용, 지그 개선, 기공·누설 품질, 이력관리, 생산성·인력 및 공급사 PoC를 세부 검토합니다. 빈 입력 항목에 예시를 불러오고 실제 확인 결과에 맞게 수정할 수 있습니다.'],
     links: [['기업 요청사항 AS-IS / TO-BE 비교표', 'meeting-02.html#requirements'], ['용접부문 상세 작성 예시', 'meeting-02.html#request-welding'], ['2027년 사업계획서 요청 검토', 'meeting-02.html#request-business'], ['공급사 후보 및 선정 평가', '#suppliers']],
@@ -81,7 +86,7 @@ const meetingTopics = [
 function getChatReply(question, previousTopic) {
   const followup = /^(출처|자세히|정리|예시|다시)/u.test(question.trim());
   const terms = question.toLowerCase();
-  const topics = /일지|증빙|공급사|공급기업|후보사|업체선정|rfi|rfp|poc|as[\s-]?is|to[\s-]?be|기업\s*요청|요구사항|사업계획서|개선\s*목표|용접.*(?:예시|요청)|표면처리/u.test(terms)
+  const topics = /일지|증빙|공급사|공급기업|후보사|업체선정|rfi|rfp|poc|as[\s-]?is|to[\s-]?be|기업\s*요청|요구사항|사업계획서|구축\s*계획서|사업비|개선\s*목표|용접.*(?:예시|요청)|표면처리/u.test(terms)
     ? meetingTopics
     : secondMeeting ? [...secondMeetingTopics, ...meetingTopics] : /2\s*(차|회차)/u.test(terms) ? [secondMeetingTopics[0], ...meetingTopics] : meetingTopics;
   const topic = (followup && previousTopic) || topics.find(({ terms }) => terms.test(question.toLowerCase()));
