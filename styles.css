@@ -833,3 +833,55 @@ label.agenda-check-item, .agenda-check-item label { cursor: pointer; }
   .company-gallery-card, .company-process-feature { break-inside: avoid; }
   .company-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Process diagnosis checklist. */
+.diagnosis-checklist { margin-top: 18px; }
+.diagnosis-checklist > h3 { margin-bottom: 5px; }
+.diagnosis-guidance { color: var(--muted); font-size: 12px; line-height: 1.65; }
+.diagnosis-overview { margin: 12px 0; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: #f7fbfc; }
+.diagnosis-context { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.diagnosis-field { display: grid; gap: 4px; min-width: 0; font-size: 12px; line-height: 1.5; font-weight: 700; color: var(--muted); }
+.diagnosis-field > span:first-child { color: var(--ink); font-weight: 800; }
+.diagnosis-field input, .diagnosis-field select, .diagnosis-field textarea { width: 100%; min-width: 0; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); font: 600 13px/1.5 var(--font); }
+.diagnosis-field input, .diagnosis-field select { min-height: 36px; }
+.diagnosis-field textarea { min-height: 62px; resize: vertical; }
+.diagnosis-field ::placeholder { color: #687d8a; font-weight: 500; }
+.diagnosis-field .diagnosis-print-value { display: none; }
+.diagnosis-summary { display: grid; gap: 6px; margin-top: 12px; padding: 10px; border: 1px solid #bddfd7; border-radius: 6px; background: #e7f5f0; color: var(--teal); }
+.diagnosis-summary > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 3px 8px; font-size: 13px; font-weight: 900; }
+.diagnosis-summary progress { display: block; width: 100%; height: 9px; accent-color: var(--teal); }
+.diagnosis-overview > .diagnosis-guidance { margin-top: 8px; }
+.diagnosis-jump { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin: 12px 0; }
+.diagnosis-jump a { display: grid; place-items: center; min-height: 36px; padding: 5px 6px; border: 1px solid var(--line); border-radius: 5px; text-align: center; text-decoration: none; background: #f4f8fa; font-size: 12px; line-height: 1.4; }
+.diagnosis-jump a:hover { border-color: var(--teal); background: #e7f5f0; }
+.diagnosis-stage { margin-bottom: 11px; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); scroll-margin-top: 12px; }
+.diagnosis-stage-heading { display: flex; align-items: center; gap: 9px; padding-bottom: 9px; border-bottom: 1px solid #dbe7eb; }
+.diagnosis-stage-no { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 6px; background: #e4f2ec; color: var(--teal); font-size: 12px; font-weight: 900; }
+.diagnosis-stage h4 { margin: 0; color: var(--ink); font-size: 15px; line-height: 1.3; font-weight: 900; }
+.diagnosis-stage-heading p { margin-top: 2px; color: var(--muted); font-size: 11px; line-height: 1.4; }
+.diagnosis-stage-count { flex: none; margin-inline-start: auto; padding: 3px 7px; border-radius: 5px; background: #edf3f7; color: var(--ink); font-size: 12px; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.diagnosis-stage.is-complete .diagnosis-stage-count { background: #dff2e8; color: #0b6556; }
+.diagnosis-stage-fields { display: grid; gap: 9px; padding-top: 10px; border-top: 1px solid #dbe7eb; }
+.diagnosis-verdict { grid-template-columns: max-content minmax(100px, 1fr); align-items: center; gap: 9px; }
+.diagnosis-verdict select { max-width: 220px; }
+.diagnosis-check-list { display: grid; gap: 7px; margin-block: 11px; color: #304e60; font-size: 13px; line-height: 1.55; }
+.diagnosis-check-list li { padding: 4px 0; }
+.diagnosis-check-list .agenda-check-item { align-items: start; cursor: pointer; }
+.diagnosis-check-list .agenda-check-item input { margin-top: 0; }
+.diagnosis-overall { margin-top: 13px; }
+.diagnosis-overall .diagnosis-field { margin-top: 10px; }
+@media (max-width: 540px) {
+  .diagnosis-context { grid-template-columns: 1fr; }
+  .diagnosis-jump { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .diagnosis-stage { padding: 10px; }
+}
+@media print {
+  .diagnosis-jump { display: none !important; }
+  #diagnosis.agenda-item { break-inside: auto; }
+  .diagnosis-stage, .diagnosis-overview { break-inside: avoid; padding: 2mm; }
+  .diagnosis-context { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .diagnosis-check-list, .diagnosis-field, .diagnosis-stage-heading p { font-size: 9pt; }
+  .diagnosis-stage h4 { font-size: 10pt; }
+  .diagnosis-checklist.is-interactive .diagnosis-field :is(input, textarea) { display: none; }
+  .diagnosis-checklist.is-interactive .diagnosis-field .diagnosis-print-value { display: block; min-height: 4mm; padding: 1mm 2mm; border-bottom: 1px solid var(--line); color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+}

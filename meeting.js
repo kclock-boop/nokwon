@@ -160,6 +160,99 @@ function setupMeetingChecklist() {
 
 setupMeetingChecklist();
 
+function setupDiagnosisChecklist() {
+  const root = document.querySelector('#diagnosis-checklist');
+  const round = document.querySelector('.meeting-picker')?.dataset.meeting;
+  if (!root || !round) return;
+
+  const prefix = 'nokwon:field-diagnosis:' + round + ':';
+  const fields = [...root.querySelectorAll('[data-diagnosis-key]')];
+  const checks = fields.filter((field) => field.type === 'checkbox');
+  const stages = [...root.querySelectorAll('[data-diagnosis-stage]')].map((stage) => ({
+    stage,
+    checks: [...stage.querySelectorAll('input[type="checkbox"]')],
+    output: stage.querySelector('[data-diagnosis-count]'),
+  }));
+  const progressGroup = root.querySelector('#diagnosis-progress-group');
+  const progressText = root.querySelector('#diagnosis-progress-text');
+  const progressBar = root.querySelector('#diagnosis-progress-bar');
+  const storageStatus = root.querySelector('#diagnosis-storage-status');
+  const guidance = storageStatus.textContent;
+
+  function updateProgress() {
+    const completed = checks.filter((field) => field.checked).length;
+    progressText.textContent = completed + ' / ' + checks.length + ' 확인';
+    progressBar.max = checks.length || 1;
+    progressBar.value = completed;
+    for (const { stage, checks: stageChecks, output } of stages) {
+      const count = stageChecks.filter((field) => field.checked).length;
+      output.textContent = count + ' / ' + stageChecks.length;
+      stage.classList.toggle('is-complete', count === stageChecks.length);
+      output.hidden = false;
+    }
+    progressGroup.hidden = false;
+  }
+
+  function syncPrintValue(field) {
+    const mirror = field.parentElement.querySelector('[data-diagnosis-print]');
+    if (mirror) mirror.textContent = field.value.trim() || '미기재';
+  }
+
+  function setStorageStatus(available) {
+    const message = available
+      ? '입력한 내용은 이 브라우저에 자동 저장됩니다.'
+      : '브라우저 저장을 사용할 수 없어 현재 화면에만 기록됩니다.';
+    const status = guidance + ' ' + message;
+    if (storageStatus.textContent !== status) storageStatus.textContent = status;
+  }
+
+  function restoreFields() {
+    try {
+      for (const field of fields) {
+        const stored = localStorage.getItem(prefix + field.dataset.diagnosisKey);
+        if (field.type === 'checkbox') {
+          field.checked = stored === null ? field.defaultChecked : stored === '1';
+        } else if (field.tagName === 'SELECT') {
+          field.value = stored ?? '';
+        } else {
+          field.value = stored ?? field.defaultValue;
+        }
+      }
+      setStorageStatus(true);
+    } catch {
+      setStorageStatus(false);
+    }
+    fields.forEach(syncPrintValue);
+    updateProgress();
+  }
+
+  for (const field of fields) {
+    const isCheckbox = field.type === 'checkbox';
+    const eventName = isCheckbox || field.tagName === 'SELECT' ? 'change' : 'input';
+    field.addEventListener(eventName, () => {
+      if (isCheckbox) updateProgress();
+      syncPrintValue(field);
+      try {
+        const value = isCheckbox ? (field.checked ? '1' : '0') : field.value;
+        localStorage.setItem(prefix + field.dataset.diagnosisKey, value);
+        setStorageStatus(true);
+      } catch {
+        setStorageStatus(false);
+      }
+    });
+  }
+
+  root.classList.add('is-interactive');
+  restoreFields();
+  window.addEventListener('pageshow', restoreFields);
+  window.addEventListener('storage', (event) => {
+    if (event.key === null || event.key.startsWith(prefix)) restoreFields();
+  });
+}
+
+setupDiagnosisChecklist();
+
+
 const carol = document.querySelector('#christmas-audio');
 const carolPlay = document.querySelector('#carol-play');
 const carolError = document.querySelector('#carol-error');

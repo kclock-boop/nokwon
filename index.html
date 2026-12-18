@@ -6,9 +6,9 @@
   <meta name="description" content="창원 ㈜녹원 스마트공장 컨설팅 1차 킥오프 회의자료">
   <meta name="theme-color" content="#d8c7ae">
   <title>1차 킥오프 회의 | ㈜녹원 스마트공장 컨설팅</title>
-  <link rel="stylesheet" href="styles.css?v=company-gallery-01">
+  <link rel="stylesheet" href="styles.css?v=diagnosis-checklist-01">
   <link rel="stylesheet" href="chatbot.css">
-  <script src="meeting.js" defer></script>
+  <script src="meeting.js?v=diagnosis-checklist-01" defer></script>
   <script src="site-menu.js?v=consulting-plan" defer></script>
   <script src="notice-preview.js?v=pdf-arrow-keys" defer></script>
   <script src="chatbot-knowledge.js" defer></script>
@@ -367,17 +367,229 @@
             <details class="agenda-item" id="diagnosis" open>
               <summary>
                 <span class="number amber">06</span>
-                <span class="summary-copy"><strong>현장순회</strong><small>CNC 벤딩·조립·용접 · 검사 및 시험 기록 확인</small></span>
+                <span class="summary-copy"><strong>현장순회</strong><small>8개 제조공정 · 설비와 품질·생산 기록 현장진단</small></span>
                 <span class="agenda-action" aria-hidden="true"></span>
               </summary>
               <div class="detail-body">
                 <ol class="bullets">
-                  <li><strong>현장 동선</strong> 대표 배관 품목의 자재 준비부터 CNC 벤딩, 조립·용접, 검사·출고까지 이동과 대기를 살펴봅니다.</li>
-                  <li><strong>설비와 검사</strong> CNC 벤딩기, 로봇·자동용접기 및 검사·시험 장비의 사용 현황을 확인합니다.</li>
-                  <li><strong>기록 연결</strong> 같은 작업지시 또는 LOT의 공정 실적과 검사 성적서를 대조합니다.</li>
+                  <li><strong>진단 기준</strong> 대표 품목 1건의 작업지시·LOT를 따라 제품과 공정 기록을 대조합니다.</li>
+                  <li><strong>공정별 확인</strong> 작업표준, 설비 가동, 작업·대기 시간, 검사 및 재작업 기록을 확인합니다.</li>
+                  <li><strong>개선 과제</strong> 발견한 애로사항과 증빙을 남기고 우선 개선할 공정 및 2차 확인 항목을 정합니다.</li>
                 </ol>
+                <div class="diagnosis-checklist" id="diagnosis-checklist">
+                  <h3>공정별 현장진단 체크리스트</h3>
+                  <p class="diagnosis-guidance">공식 카탈로그의 8단계 제조공정을 기준으로 구성했습니다. <a href="#company-equipment">공정·설비 사진 및 사양 보기</a></p>
+                  <div class="diagnosis-overview">
+                    <div class="diagnosis-context">
+                      <label class="diagnosis-field"><span>대표 품목 / 품번</span><input type="text" data-diagnosis-key="product" autocomplete="off" placeholder="예: 유압 파이프 조립품"><span class="diagnosis-print-value" data-diagnosis-print></span></label>
+                      <label class="diagnosis-field"><span>작업지시번호 / LOT</span><input type="text" data-diagnosis-key="work-order" autocomplete="off" placeholder="대표 생산 건의 식별번호"><span class="diagnosis-print-value" data-diagnosis-print></span></label>
+                      <label class="diagnosis-field"><span>현장 확인일</span><input type="date" data-diagnosis-key="visit-date" autocomplete="off"><span class="diagnosis-print-value" data-diagnosis-print></span></label>
+                      <label class="diagnosis-field"><span>현장 담당자</span><input type="text" data-diagnosis-key="operator" autocomplete="off" placeholder="부서 / 성명"><span class="diagnosis-print-value" data-diagnosis-print></span></label>
+                    </div>
+                    <div class="diagnosis-summary" id="diagnosis-progress-group" hidden>
+                      <div><strong>진단 확인 진행률</strong><output id="diagnosis-progress-text" role="status">0 / 32 확인</output></div>
+                      <progress id="diagnosis-progress-bar" value="0" max="32" aria-label="공정별 진단 확인 진행률"></progress>
+                    </div>
+                    <p class="diagnosis-guidance" id="diagnosis-storage-status" role="status">체크는 확인 여부를 표시합니다. 공정 판정·메모에 개선 필요사항이나 미적용 사유를 기록합니다.</p>
+                  </div>
+                  <nav class="diagnosis-jump" aria-label="현장진단 공정 바로가기">
+                    <a href="#diagnosis-cutting">01 절단</a>
+                    <a href="#diagnosis-bevelling">02 면취</a>
+                    <a href="#diagnosis-hole">03 홀 가공</a>
+                    <a href="#diagnosis-bending">04 벤딩</a>
+                    <a href="#diagnosis-welding">05 조립·용접</a>
+                    <a href="#diagnosis-painting">06 도장</a>
+                    <a href="#diagnosis-pressure">07 유공압 검사</a>
+                    <a href="#diagnosis-endoscope">08 내시경 검사</a>
+                  </nav>
+                  <section class="diagnosis-stage" id="diagnosis-cutting" data-diagnosis-stage aria-labelledby="diagnosis-cutting-title">
+                    <header class="diagnosis-stage-heading">
+                      <span class="diagnosis-stage-no" aria-hidden="true">01</span>
+                      <div>
+                        <h4 id="diagnosis-cutting-title">절단</h4>
+                        <p>CNC 절단기</p>
+                      </div>
+                      <output class="diagnosis-stage-count" data-diagnosis-count hidden aria-label="절단 확인 항목 수">0 / 4</output>
+                    </header>
+                    <ul class="agenda-check-list diagnosis-check-list">
+                      <li><label class="agenda-check-item"><input type="checkbox" autocomplete="off" data-diagnosis-key="cutting-material"><span>자재 재질·외경·두께·LOT와 작업지시서/도면 일치 여부 확인</span></label></li>
+                      <li><label class="agenda-check-item"><input type="checkbox" autocomplete="off" data-diagnosis-key="cutting-setup"><span>절단 길이 설정, 프로그램·공구·셋업 관리 방법 확인</span></label></li>
+                      <li><label class="agenda-check-item"><input type="checkbox" autocomplete="off" data-diagnosis-key="cutting-quality"><span>첫 제품의 절단 치수·버 등 검사 및 불량 처리 기록 확인</span></label></li>
+                      <li><label class="agenda-check-item"><input type="checkbox" autocomplete="off" data-diagnosis-key="cutting-records"><span>작업·대기 시간, 생산수량·스크랩 및 설비 정지 기록 확인</span></label></li>
+                    </ul>
+                    <div class="diagnosis-stage-fields">
+                      <label class="diagnosis-field diagnosis-verdict"><span>공정 종합판정</span><select data-diagnosis-key="cutting-verdict" autocomplete="off">
+                        <option value="">미판정</option><option value="양호">양호</option><option value="개선 필요">개선 필요</option><option value="추가 확인">추가 확인</option><option value="해당 없음">해당 없음</option>
+                      </select></label>
+                      <label class="diagnosis-field diagnosis-note"><span>현장 메모·증빙</span><textarea rows="2" data-diagnosis-key="cutting-memo" placeholder="확인한 수치, 애로사항, 자료명 또는 개선 과제" autocomplete="off"></textarea><span class="diagnosis-print-value" data-diagnosis-print></span></label>
+                    </div>
+                  </section>
+                  <section class="diagnosis-stage" id="diagnosis-bevelling" data-diagnosis-stage aria-labelledby="diagnosis-bevelling-title">
+                    <header class="diagnosis-stage-heading">
+                      <span class="diagnosis-stage-no" aria-hidden="true">02</span>
+                      <div>
+                        <h4 id="diagnosis-bevelling-title">면취</h4>
+                        <p>파이프 Bevelling 설비</p>
+                      </div>
+                      <output class="diagnosis-stage-count" data-diagnosis-count hidden aria-label="면취 확인 항목 수">0 / 4</output>
+                    </header>
+                    <ul class="agenda-check-list diagnosis-check-list">
+                      <li><label class="agenda-check-item"><input type="checkbox" autocomplete="off" data-diagnosis-key="bevelling-standard"><span>품목별 면취 형상·치수·가공 조건의 작업표준 확인</span></label></li>
+                      <li><label class="agenda-check-item"><input type="checkbox" autocomplete="off" data-diagnosis-key="bevelling-tool"><span>면취 공구·치구 상태, 교체·셋업 기록 확인</span></label></li>
+                      <li><label class="agenda-check-item"><input type="checkbox" autocomplete="off" data-diagnosis-key="bevelling-quality"><span>끝단 형상, 버 제거 상태 및 치수 검사 방법 확인</span></label></li>
+                      <li><label class="agenda-check-item"><input type="checkbox" autocomplete="off" data-diagnosis-key="bevelling-records"><span>홀 가공 또는 용접 전 인계 기준과 재가공·대기 기록 확인</span></label></li>
+                    </ul>
+                    <div class="diagnosis-stage-fields">
+                      <label class="diagnosis-field diagnosis-verdict"><span>공정 종합판정</span><select data-diagnosis-key="bevelling-verdict" autocomplete="off">
+                        <option value="">미판정</option><option value="양호">양호</option><option value="개선 필요">개선 필요</option><option value="추가 확인">추가 확인</option><option value="해당 없음">해당 없음</option>
+                      </select></label>
+                      <label class="diagnosis-field diagnosis-note"><span>현장 메모·증빙</span><textarea rows="2" data-diagnosis-key="bevelling-memo" placeholder="확인한 수치, 애로사항, 자료명 또는 개선 과제" autocomplete="off"></textarea><span class="diagnosis-print-value" data-diagnosis-print></span></label>
+                    </div>
+                  </section>
+                  <section class="diagnosis-stage" id="diagnosis-hole" data-diagnosis-stage aria-labelledby="diagnosis-hole-title">
+                    <header class="diagnosis-stage-heading">
+                      <span class="diagnosis-stage-no" aria-hidden="true">03</span>
+                      <div>
+                        <h4 id="diagnosis-hole-title">홀 가공</h4>
+                        <p>머시닝센터</p>
+                      </div>
+                      <output class="diagnosis-stage-count" data-diagnosis-count hidden aria-label="홀 가공 확인 항목 수">0 / 4</output>
+                    </header>
+                    <ul class="agenda-check-list diagnosis-check-list">
+                      <li><label class="agenda-check-item"><input type="checkbox" autocomplete="off" data-diagnosis-key="hole-drawing"><span>도면의 홀 위치·직경과 CNC 프로그램 버전 일치 여부 확인</span></label></li>
+                      <li><label class="agenda-check-item"><input type="checkbox" autocomplete="off" data-diagnosis-key="hole-setup"><span>공구 수명, 치구 세팅과 첫 제품 확인 절차 파악</span></label></li>
+                      <li><label class="agenda-check-item"><input type="checkbox" autocomplete="off" data-diagnosis-key="hole-quality"><span>홀 치수·위치 검사 결과 및 수정·재가공 기록 확인</span></label></li>
+                      <li><label class="agenda-check-item"><input type="checkbox" autocomplete="off" data-diagnosis-key="hole-records"><span>가동시간, 공구 교체·정지 원인 및 공정 실적 기록 확인</span></label></li>
+                    </ul>
+                    <div class="diagnosis-stage-fields">
+                      <label class="diagnosis-field diagnosis-verdict"><span>공정 종합판정</span><select data-diagnosis-key="hole-verdict" autocomplete="off">
+                        <option value="">미판정</option><option value="양호">양호</option><option value="개선 필요">개선 필요</option><option value="추가 확인">추가 확인</option><option value="해당 없음">해당 없음</option>
+                      </select></label>
+                      <label class="diagnosis-field diagnosis-note"><span>현장 메모·증빙</span><textarea rows="2" data-diagnosis-key="hole-memo" placeholder="확인한 수치, 애로사항, 자료명 또는 개선 과제" autocomplete="off"></textarea><span class="diagnosis-print-value" data-diagnosis-print></span></label>
+                    </div>
+                  </section>
+                  <section class="diagnosis-stage" id="diagnosis-bending" data-diagnosis-stage aria-labelledby="diagnosis-bending-title">
+                    <header class="diagnosis-stage-heading">
+                      <span class="diagnosis-stage-no" aria-hidden="true">04</span>
+                      <div>
+                        <h4 id="diagnosis-bending-title">벤딩</h4>
+                        <p>CNC 밴딩기</p>
+                      </div>
+                      <output class="diagnosis-stage-count" data-diagnosis-count hidden aria-label="벤딩 확인 항목 수">0 / 4</output>
+                    </header>
+                    <ul class="agenda-check-list diagnosis-check-list">
+                      <li><label class="agenda-check-item"><input type="checkbox" autocomplete="off" data-diagnosis-key="bending-drawing"><span>도면상 각도·곡률·길이와 품목별 CNC 벤딩 조건 확인</span></label></li>
+                      <li><label class="agenda-check-item"><input type="checkbox" autocomplete="off" data-diagnosis-key="bending-setup"><span>금형·치구 교체, 조건 변경 이력 및 셋업·대기 시간 확인</span></label></li>
+                      <li><label class="agenda-check-item"><input type="checkbox" autocomplete="off" data-diagnosis-key="bending-quality"><span>각도·곡률·관 형상 검사와 스프링백 보정·재작업 기록 확인</span></label></li>
+                      <li><label class="agenda-check-item"><input type="checkbox" autocomplete="off" data-diagnosis-key="bending-records"><span>품목별 사이클타임, 생산수량·불량 및 비계획 정지 기록 확인</span></label></li>
+                    </ul>
+                    <div class="diagnosis-stage-fields">
+                      <label class="diagnosis-field diagnosis-verdict"><span>공정 종합판정</span><select data-diagnosis-key="bending-verdict" autocomplete="off">
+                        <option value="">미판정</option><option value="양호">양호</option><option value="개선 필요">개선 필요</option><option value="추가 확인">추가 확인</option><option value="해당 없음">해당 없음</option>
+                      </select></label>
+                      <label class="diagnosis-field diagnosis-note"><span>현장 메모·증빙</span><textarea rows="2" data-diagnosis-key="bending-memo" placeholder="확인한 수치, 애로사항, 자료명 또는 개선 과제" autocomplete="off"></textarea><span class="diagnosis-print-value" data-diagnosis-print></span></label>
+                    </div>
+                  </section>
+                  <section class="diagnosis-stage" id="diagnosis-welding" data-diagnosis-stage aria-labelledby="diagnosis-welding-title">
+                    <header class="diagnosis-stage-heading">
+                      <span class="diagnosis-stage-no" aria-hidden="true">05</span>
+                      <div>
+                        <h4 id="diagnosis-welding-title">조립·용접</h4>
+                        <p>로봇 TIG 및 자동 TIG 용접기</p>
+                      </div>
+                      <output class="diagnosis-stage-count" data-diagnosis-count hidden aria-label="조립·용접 확인 항목 수">0 / 4</output>
+                    </header>
+                    <ul class="agenda-check-list diagnosis-check-list">
+                      <li><label class="agenda-check-item"><input type="checkbox" autocomplete="off" data-diagnosis-key="welding-fixture"><span>조립 치구, 접합부 치수·간격 및 가용접 확인 절차 파악</span></label></li>
+                      <li><label class="agenda-check-item"><input type="checkbox" autocomplete="off" data-diagnosis-key="welding-standard"><span>품목별 승인 용접조건, 로봇·자동·수동 작업 구분 및 변경 관리 확인</span></label></li>
+                      <li><label class="agenda-check-item"><input type="checkbox" autocomplete="off" data-diagnosis-key="welding-quality"><span>용접부 검사 기준과 검사 결과·재작업 이력 확인</span></label></li>
+                      <li><label class="agenda-check-item"><input type="checkbox" autocomplete="off" data-diagnosis-key="welding-records"><span>작업·대기 시간, 설비 정지 원인 및 작업지시별 용접 실적 확인</span></label></li>
+                    </ul>
+                    <div class="diagnosis-stage-fields">
+                      <label class="diagnosis-field diagnosis-verdict"><span>공정 종합판정</span><select data-diagnosis-key="welding-verdict" autocomplete="off">
+                        <option value="">미판정</option><option value="양호">양호</option><option value="개선 필요">개선 필요</option><option value="추가 확인">추가 확인</option><option value="해당 없음">해당 없음</option>
+                      </select></label>
+                      <label class="diagnosis-field diagnosis-note"><span>현장 메모·증빙</span><textarea rows="2" data-diagnosis-key="welding-memo" placeholder="확인한 수치, 애로사항, 자료명 또는 개선 과제" autocomplete="off"></textarea><span class="diagnosis-print-value" data-diagnosis-print></span></label>
+                    </div>
+                  </section>
+                  <section class="diagnosis-stage" id="diagnosis-painting" data-diagnosis-stage aria-labelledby="diagnosis-painting-title">
+                    <header class="diagnosis-stage-heading">
+                      <span class="diagnosis-stage-no" aria-hidden="true">06</span>
+                      <div>
+                        <h4 id="diagnosis-painting-title">도장</h4>
+                        <p>스프레이 도장 라인</p>
+                      </div>
+                      <output class="diagnosis-stage-count" data-diagnosis-count hidden aria-label="도장 확인 항목 수">0 / 4</output>
+                    </header>
+                    <ul class="agenda-check-list diagnosis-check-list">
+                      <li><label class="agenda-check-item"><input type="checkbox" autocomplete="off" data-diagnosis-key="painting-material"><span>전처리 상태, 도료 식별번호와 승인된 도장 작업표준 확인</span></label></li>
+                      <li><label class="agenda-check-item"><input type="checkbox" autocomplete="off" data-diagnosis-key="painting-conditions"><span>도장·건조 설비 관리 및 품목별 조건·변경 기록 확인</span></label></li>
+                      <li><label class="agenda-check-item"><input type="checkbox" autocomplete="off" data-diagnosis-key="painting-quality"><span>외관·도막두께 등 지정 검사 방법과 불량·재도장 기록 확인</span></label></li>
+                      <li><label class="agenda-check-item"><input type="checkbox" autocomplete="off" data-diagnosis-key="painting-records"><span>도장·건조 대기 시간, 색상 변경·설비 정지와 처리량 확인</span></label></li>
+                    </ul>
+                    <div class="diagnosis-stage-fields">
+                      <label class="diagnosis-field diagnosis-verdict"><span>공정 종합판정</span><select data-diagnosis-key="painting-verdict" autocomplete="off">
+                        <option value="">미판정</option><option value="양호">양호</option><option value="개선 필요">개선 필요</option><option value="추가 확인">추가 확인</option><option value="해당 없음">해당 없음</option>
+                      </select></label>
+                      <label class="diagnosis-field diagnosis-note"><span>현장 메모·증빙</span><textarea rows="2" data-diagnosis-key="painting-memo" placeholder="확인한 수치, 애로사항, 자료명 또는 개선 과제" autocomplete="off"></textarea><span class="diagnosis-print-value" data-diagnosis-print></span></label>
+                    </div>
+                  </section>
+                  <section class="diagnosis-stage" id="diagnosis-pressure" data-diagnosis-stage aria-labelledby="diagnosis-pressure-title">
+                    <header class="diagnosis-stage-heading">
+                      <span class="diagnosis-stage-no" aria-hidden="true">07</span>
+                      <div>
+                        <h4 id="diagnosis-pressure-title">유공압 검사</h4>
+                        <p>유공압 시험 장비</p>
+                      </div>
+                      <output class="diagnosis-stage-count" data-diagnosis-count hidden aria-label="유공압 검사 확인 항목 수">0 / 4</output>
+                    </header>
+                    <ul class="agenda-check-list diagnosis-check-list">
+                      <li><label class="agenda-check-item"><input type="checkbox" autocomplete="off" data-diagnosis-key="pressure-standard"><span>제품별 승인 시험 기준과 시험 절차·판정 기준 확인</span></label></li>
+                      <li><label class="agenda-check-item"><input type="checkbox" autocomplete="off" data-diagnosis-key="pressure-equipment"><span>시험 장비와 계측기 점검·교정 이력 확인</span></label></li>
+                      <li><label class="agenda-check-item"><input type="checkbox" autocomplete="off" data-diagnosis-key="pressure-result"><span>합격·불합격 및 이상·재시험 사유가 시험기록에 남는지 확인</span></label></li>
+                      <li><label class="agenda-check-item"><input type="checkbox" autocomplete="off" data-diagnosis-key="pressure-trace"><span>제품 식별번호 또는 작업지시번호와 시험 성적서 연결 확인</span></label></li>
+                    </ul>
+                    <div class="diagnosis-stage-fields">
+                      <label class="diagnosis-field diagnosis-verdict"><span>공정 종합판정</span><select data-diagnosis-key="pressure-verdict" autocomplete="off">
+                        <option value="">미판정</option><option value="양호">양호</option><option value="개선 필요">개선 필요</option><option value="추가 확인">추가 확인</option><option value="해당 없음">해당 없음</option>
+                      </select></label>
+                      <label class="diagnosis-field diagnosis-note"><span>현장 메모·증빙</span><textarea rows="2" data-diagnosis-key="pressure-memo" placeholder="확인한 수치, 애로사항, 자료명 또는 개선 과제" autocomplete="off"></textarea><span class="diagnosis-print-value" data-diagnosis-print></span></label>
+                    </div>
+                  </section>
+                  <section class="diagnosis-stage" id="diagnosis-endoscope" data-diagnosis-stage aria-labelledby="diagnosis-endoscope-title">
+                    <header class="diagnosis-stage-heading">
+                      <span class="diagnosis-stage-no" aria-hidden="true">08</span>
+                      <div>
+                        <h4 id="diagnosis-endoscope-title">내시경 검사</h4>
+                        <p>배관 내부 검사 장비</p>
+                      </div>
+                      <output class="diagnosis-stage-count" data-diagnosis-count hidden aria-label="내시경 검사 확인 항목 수">0 / 4</output>
+                    </header>
+                    <ul class="agenda-check-list diagnosis-check-list">
+                      <li><label class="agenda-check-item"><input type="checkbox" autocomplete="off" data-diagnosis-key="endoscope-standard"><span>품목별 내부 검사 범위와 승인 판정 기준 확인</span></label></li>
+                      <li><label class="agenda-check-item"><input type="checkbox" autocomplete="off" data-diagnosis-key="endoscope-equipment"><span>내시경 장비 상태 및 검사 영상·사진 보관 방식 확인</span></label></li>
+                      <li><label class="agenda-check-item"><input type="checkbox" autocomplete="off" data-diagnosis-key="endoscope-result"><span>내부 이상 발견 시 판정·후속조치·재검사 기록 확인</span></label></li>
+                      <li><label class="agenda-check-item"><input type="checkbox" autocomplete="off" data-diagnosis-key="endoscope-trace"><span>제품번호별 검사 결과와 최종 검사·출고 이력 연결 확인</span></label></li>
+                    </ul>
+                    <div class="diagnosis-stage-fields">
+                      <label class="diagnosis-field diagnosis-verdict"><span>공정 종합판정</span><select data-diagnosis-key="endoscope-verdict" autocomplete="off">
+                        <option value="">미판정</option><option value="양호">양호</option><option value="개선 필요">개선 필요</option><option value="추가 확인">추가 확인</option><option value="해당 없음">해당 없음</option>
+                      </select></label>
+                      <label class="diagnosis-field diagnosis-note"><span>현장 메모·증빙</span><textarea rows="2" data-diagnosis-key="endoscope-memo" placeholder="확인한 수치, 애로사항, 자료명 또는 개선 과제" autocomplete="off"></textarea><span class="diagnosis-print-value" data-diagnosis-print></span></label>
+                    </div>
+                  </section>
+                  <section class="diagnosis-stage diagnosis-overall" aria-labelledby="diagnosis-overall-title">
+                    <h4 id="diagnosis-overall-title">종합 현장진단 및 후속조치</h4>
+                      <label class="diagnosis-field diagnosis-note"><span>우선 개선과제 및 2차 확인 사항</span><textarea rows="2" data-diagnosis-key="overall-memo" placeholder="개선 대상 공정, 추가 자료, 담당자와 제공 기한" autocomplete="off"></textarea><span class="diagnosis-print-value" data-diagnosis-print></span></label>
+                  </section>
+                </div>
                 <h3 id="prep">수요기업 준비사항</h3>
-                <p class="note">제품·공정·설비 목록과 대표 작업지시 1건의 공정 실적·검사 성적서를 준비합니다. 자료 열람 범위와 제공 방식은 현장에서 협의합니다.</p>
+                <ul class="bullets">
+                  <li>대표 품목 도면·작업지시서(LOT), 공정별 작업표준 및 생산실적</li>
+                  <li>CNC 절단·벤딩기, 용접기 등 주요 설비 목록과 가동·정지·정비 기록</li>
+                  <li>공정 검사 및 유공압·내시경 검사 성적서, 불량·재작업 기록</li>
+                </ul>
+                <p class="note">자료 열람 범위와 제공 방식은 현장에서 협의합니다.</p>
               </div>
             </details>
 
