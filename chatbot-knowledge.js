@@ -3,6 +3,7 @@ const suggestedQuestions = [
   '배관 작업지시는 어떻게 추적하나요?',
   '오늘 합의할 사항은?',
   '수행일지는 어떻게 작성하나요?',
+  '기업 요청사항 AS-IS / TO-BE를 어떻게 작성하나요?',
 ];
 
 const secondMeeting = document.querySelector('.meeting-picker')?.dataset.meeting === '02';
@@ -30,6 +31,11 @@ const secondMeetingTopics = [
 ];
 
 const meetingTopics = [
+  {
+    terms: /as[\s-]?is|to[\s-]?be|기업\s*요청|요구사항|사업계획서|개선\s*목표/u,
+    paragraphs: ['기업 요청사항 비교표에서 분야별 현행 상태(AS-IS), 기업이 바라는 개선 상태(TO-BE), 실제 요청사항을 구분해 입력하고 확인 상태·우선순위·지표·담당자와 후속 일정을 기록합니다. 사업계획서 요청은 회의 메모 기준으로 추가 확인할 항목에 반영했습니다.'],
+    links: [['기업 요청사항 AS-IS / TO-BE 비교표', 'meeting-02.html#requirements'], ['2027년 사업계획서 요청 검토', 'meeting-02.html#request-business'], ['공급사 후보 및 선정 평가', '#suppliers']],
+  },
   {
     terms: /일지|증빙/u,
     paragraphs: ['1~12회차 수행일지에서 예정 주제와 산출물을 확인하고 실제 방문일·시간, 참석자, 수행내용, 확인 결과와 합의사항, 증빙 및 차기 계획을 입력할 수 있습니다. 작성 내용은 현재 브라우저에 자동 저장되며 선택 회차를 인쇄하거나 전체 기록을 CSV로 저장할 수 있습니다. 증빙과 서명 기준은 운영기관 안내를 확인합니다.'],
@@ -75,7 +81,7 @@ const meetingTopics = [
 function getChatReply(question, previousTopic) {
   const followup = /^(출처|자세히|정리|예시|다시)/u.test(question.trim());
   const terms = question.toLowerCase();
-  const topics = /일지|증빙|공급사|공급기업|후보사|업체선정|rfi|rfp|poc/u.test(terms)
+  const topics = /일지|증빙|공급사|공급기업|후보사|업체선정|rfi|rfp|poc|as[\s-]?is|to[\s-]?be|기업\s*요청|요구사항|사업계획서|개선\s*목표/u.test(terms)
     ? meetingTopics
     : secondMeeting ? [...secondMeetingTopics, ...meetingTopics] : /2\s*(차|회차)/u.test(terms) ? [secondMeetingTopics[0], ...meetingTopics] : meetingTopics;
   const topic = (followup && previousTopic) || topics.find(({ terms }) => terms.test(question.toLowerCase()));

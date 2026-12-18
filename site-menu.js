@@ -13,6 +13,7 @@
       ['공공 안내', [['스마트공장 자료실', firstPage('#library')], ['2027년 스마트공장 구축사업', firstPage('#smart-factory-2027')], ['스마트공장 사업관리시스템', 'https://www.smart-factory.kr/'], ['경남테크노파크', 'https://www.gntp.or.kr/biz/smartFactory']]],
     ]],
     ['기업 요청사항', [
+      ['AS-IS / TO-BE', [['기업 요청사항 비교표 작성', secondPage('#requirements')], ['2027년 사업계획서 요청', secondPage('#request-business')]]],
       ['회의 준비', [['신청 목적', firstPage('#purpose')], ['1차 수요기업 준비사항', firstPage('#prep')], ['2차 준비자료', secondPage('#prep')], ['자료 담당자·기한 합의', second ? '#decisions' : firstPage('#decisions')]]],
     ]],
     ['구축 사례', [
