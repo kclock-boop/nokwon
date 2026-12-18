@@ -34,7 +34,7 @@ const meetingTopics = [
   {
     terms: /3\s*대\s*제안|3\s*가지\s*제안|용접\s*불량.*분석|인력\s*역량|숙련도\s*분석|스마트공장\s*사업\s*연계|파레토|시계열/u,
     paragraphs: ['녹원의 3대 개선 제안은 용접불량개선, 인력역량분석, 스마트공장사업 연계입니다. 용접불량은 기공·크랙·누설 등의 유형과 작업·환경 조건별 불량률을 분석하고, 인력역량은 직무별 숙련도와 목표 격차를 확인하며, 사업 연계는 기존 시스템·설비·품질데이터 및 공식 수준확인 등의 준비도를 검토합니다.'],
-    links: [['3대 개선 제안 분석자료', 'proposal-analysis.html'], ['용접불량 분석', 'proposal-analysis.html#defect'], ['인력역량 매트릭스', 'proposal-analysis.html#workforce'], ['사업 연계 확인표', 'proposal-analysis.html#smart-factory']],
+    links: [['3대 개선 제안 분석자료', 'proposal-analysis.html'], ['용접불량 분석 작성 예시', 'proposal-analysis.html#defect-example'], ['용접불량 원인 검증표', 'proposal-analysis.html#cause-verification'], ['작업자별 역량평가 예시', 'proposal-analysis.html#skill-example'], ['사업 연계 개선방안', 'proposal-analysis.html#factory-example']],
   },
   {
     terms: /사업계획서|구축\s*계획서|사업비/u,

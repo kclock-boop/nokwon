@@ -4,6 +4,7 @@
     ['date', '검사 일자', 'date'], ['product', '품목·품번', 'text'], ['lot', '작업지시·LOT', 'text'],
     ['material', '모재', 'select', ['강재', '알루미늄', '스테인리스', '기타', '미확인']],
     ['method', '용접방식', 'select', ['수동 TIG', '자동 TIG', '로봇 TIG', 'CO₂/MAG', '기타', '미확인']],
+    ['position', '작업 구분·용접 자세', 'text'],
     ['equipment', '설비코드', 'text'], ['operator', '작업자 코드', 'text'], ['shift', '교대·시간대', 'text'],
     ['wps', 'WPS·프로그램 참조', 'text'], ['temperature', '온도(℃)', 'decimal'], ['humidity', '상대습도(%)', 'percent'],
     ['wind', '풍속(m/s)', 'nonnegative'], ['consumable', '용접재료 LOT', 'text'],
@@ -26,8 +27,8 @@
     ['budget', 'KPI 기준값·사업비 및 기업 승인', '실측 기준값·목표·기간, 사업 유형별 공고 요건·견적·기업부담 및 의사결정 자료'],
   ];
   const readinessOptions = { pending: '미확인', request: '자료 요청', verified: '근거 확인', agreed: '협의 완료' };
-  const noteLabels = { defect: '용접불량 개선 분석 및 검증계획', workforce: '인력역량 분석 및 교육계획', 'action-defect': '용접불량 개선 추진과제', 'action-workforce': '인력역량 분석 추진과제', 'action-smart': '스마트공장사업 연계 추진과제' };
-  const state = { defects: [{}], workers: [{}], targets: Object.fromEntries(skills.map(([key]) => [key, '3'])), readiness: {}, notes: {} };
+  const noteLabels = { defect: '용접불량 개선 분석 및 검증계획', workforce: '인력역량 분석 및 교육계획', smart: '스마트공장사업 연계 분석 및 개선계획', 'action-defect': '용접불량 개선 추진과제', 'action-workforce': '인력역량 분석 추진과제', 'action-smart': '스마트공장사업 연계 추진과제' };
+  const state = { defects: [{}], workers: [{}], targets: Object.fromEntries(skills.map(([key]) => [key, '3'])), readiness: {}, causes: {}, notes: {} };
 
   const byId = id => document.getElementById(id);
   const number = value => Number(value).toLocaleString('ko-KR', { maximumFractionDigits: 3 });
@@ -40,6 +41,7 @@
     if (Array.isArray(stored.workers)) state.workers = stored.workers;
     if (stored.targets && typeof stored.targets === 'object') Object.assign(state.targets, stored.targets);
     if (stored.readiness && typeof stored.readiness === 'object') state.readiness = stored.readiness;
+    if (stored.causes && typeof stored.causes === 'object') state.causes = stored.causes;
     if (stored.notes && typeof stored.notes === 'object') state.notes = stored.notes;
   } catch {
     byId('analysis-storage').textContent = '브라우저 저장 데이터를 읽을 수 없습니다. 입력자료는 CSV 또는 PDF로 보관하세요.';
@@ -264,9 +266,10 @@
     try {
       const [header, ...rows] = parseCsv(await file.text());
       if (!header || !header.includes('검사 대상 제품수') || !header.includes('용접 불합격 제품수')) throw new Error('입력용 CSV 양식의 검사 대상 제품수 및 용접 불합격 제품수 열이 필요합니다.');
-      const imported = rows.filter(row => row.some(hasText)).map(row => Object.fromEntries(defectFields.map(([key, label]) => [key, row[header.indexOf(label)] || ''])));
+      const parsed = rows.filter(row => row.some(hasText)).map(row => Object.fromEntries(defectFields.map(([key, label]) => [key, row[header.indexOf(label)] || ''])));
+      const imported = parsed.filter(row => !row.memo.includes('[가상 예시]'));
       state.defects = [...state.defects.filter(filled), ...imported];
-      save(); renderDefectRecords(); byId('defect-status').textContent = `${imported.length}개 행 추가 완료. 유효 수량이 기재된 행만 분석됩니다.`;
+      save(); renderDefectRecords(); byId('defect-status').textContent = `${imported.length}개 행 추가 완료. 가상 예시 ${parsed.length - imported.length}개 행 제외. 유효 수량이 기재된 행만 분석됩니다.`;
     } catch (error) { byId('defect-status').textContent = String(error.message || error); }
     input.value = '';
   });
@@ -280,19 +283,101 @@
     downloadCsv('녹원_용접불량_분석결과.csv', rows);
   });
 
+  function appendCells(row, values) {
+    for (const value of values) {
+      const cell = document.createElement('td');
+      cell.textContent = String(value ?? '');
+      row.append(cell);
+    }
+  }
+
+  function renderDefectExample() {
+    const records = proposalExamples.defects.map(validDefect).filter(Boolean);
+    const body = byId('example-defect-rows');
+    for (const item of records) {
+      const row = document.createElement('tr');
+      appendCells(row, [`${item.date} / ${item.lot}`, `${item.product} · ${item.material} / ${item.method}`, `${item.operator} / ${item.equipment}`, `${item.humidity}% / ${item.wind}m/s / ${item.storage}`, `${item.inspected} / ${item.rejects}`, number(rate(item.rejects, item.inspected)) + '%', `${item.porosity} / ${item.crack} / ${item.leak}`]);
+      body.append(row);
+    }
+    const inspected = records.reduce((sum, row) => sum + row.inspected, 0);
+    const rejects = records.reduce((sum, row) => sum + row.rejects, 0);
+    const pareto = paretoRows(records);
+    const events = pareto.reduce((sum, row) => sum + row.value, 0);
+    byId('example-inspected').textContent = number(inspected) + '개';
+    byId('example-rejects').textContent = number(rejects) + '개';
+    byId('example-rate').textContent = number(rate(rejects, inspected)) + '%';
+    byId('example-events').textContent = number(events) + '건';
+    renderBars(byId('example-pareto'), pareto, '가상 자료');
+    const groups = [
+      { label: '습도 45~48% · 풍속 0.1~0.2m/s', records: records.filter(row => row.product === 'EX-S01' && Number(row.humidity) < 60) },
+      { label: '습도 72~74% · 풍속 0.8~0.9m/s', records: records.filter(row => row.product === 'EX-S01' && Number(row.humidity) >= 60) },
+    ].map(group => {
+      const examined = group.records.reduce((sum, row) => sum + row.inspected, 0);
+      const failed = group.records.reduce((sum, row) => sum + row.rejects, 0);
+      return { label: group.label, value: rate(failed, examined), detail: `${number(rate(failed, examined))}% (${failed}/${examined}개)` };
+    });
+    renderBars(byId('example-conditions'), groups, '가상 자료');
+    byId('example-defect-interpretation').textContent = `가상 자료 전체 검사 ${number(inspected)}개 중 불합격 ${rejects}개로 제품 불량률 ${number(rate(rejects, inspected))}%입니다. 유형 건수 ${events}건 가운데 기공 ${pareto[0].value}건(${number(pareto[0].share)}%)이 가장 많고 기공·누설의 누적 비중은 ${number(pareto[1].cumulative)}%입니다. 동일 강재 품목 EX-S01의 비교 조건별 불량률은 ${number(groups[0].value)}%와 ${number(groups[1].value)}%로 차이가 나타납니다. 습도·풍속·보관 상태가 함께 변했으므로 보호가스·모재 준비·승인 WPS·실제 작업기록을 확인하여 각각의 원인 가설을 검증합니다.`;
+  }
+
+  byId('example-defect-download').addEventListener('click', () => downloadCsv('녹원_용접불량_가상_작성예시.csv', [defectHeaders, ...proposalExamples.defects.map(record => defectFields.map(([key]) => record[key] || ''))]));
+
+  const causeStatuses = { pending: '미검증', testing: '검증 중', verified: '근거 확인', rejected: '가설 배제' };
+
+  function renderCauses() {
+    const root = byId('cause-list');
+    for (const [id, title, hypothesis, evidence, action] of proposalExamples.causes) {
+      const record = state.causes[id] || { status: 'pending', proof: '', action: '', owner: '' };
+      state.causes[id] = record;
+      const card = document.createElement('article'); card.className = 'cause-card'; card.dataset.causeId = id;
+      card.innerHTML = `<h4>${title}</h4><div class="cause-detail-grid"><div><strong>원인 가설</strong><p>${hypothesis}</p></div><div><strong>검증자료·방법</strong><p>${evidence}</p></div><div><strong>개선방안 예시</strong><p>${action}</p></div></div><div class="cause-inputs"><label><span>검증 상태</span><select data-cause-field="status">${optionMarkup(Object.entries(causeStatuses))}</select><span class="analysis-print-value" data-analysis-print></span></label><label><span>실제 확인 근거 / 원인 판정</span><textarea rows="2" data-cause-field="proof" placeholder="작업·검사 원본, 실측값, 확인 결과"></textarea><span class="analysis-print-value" data-analysis-print></span></label><label><span>확정 개선조치 및 재검증 계획</span><textarea rows="2" data-cause-field="action" placeholder="담당자가 합의한 조치와 비교 기준"></textarea><span class="analysis-print-value" data-analysis-print></span></label><label><span>담당자·기한</span><input data-cause-field="owner" placeholder="담당 및 검증 일정"><span class="analysis-print-value" data-analysis-print></span></label></div>`;
+      for (const field of card.querySelectorAll('[data-cause-field]')) { field.value = record[field.dataset.causeField] || (field.dataset.causeField === 'status' ? 'pending' : ''); syncPrint(field, field.tagName === 'SELECT' ? causeStatuses[field.value] : undefined); }
+      root.append(card);
+    }
+  }
+
+  byId('cause-list').addEventListener('input', event => {
+    const field = event.target; if (!field.dataset.causeField) return;
+    const id = field.closest('[data-cause-id]').dataset.causeId;
+    state.causes[id][field.dataset.causeField] = field.value;
+    syncPrint(field, field.tagName === 'SELECT' ? causeStatuses[field.value] : undefined); save();
+  });
+  byId('cause-export').addEventListener('click', () => downloadCsv('녹원_용접불량_원인가설_검증표.csv', [['가설', '원인 가설 예시', '검증자료·방법', '개선방안 예시', '검증상태', '실제 확인 근거', '확정 조치', '담당자·기한'], ...proposalExamples.causes.map(([id, title, hypothesis, evidence, action]) => [title, hypothesis, evidence, action, causeStatuses[state.causes[id].status], state.causes[id].proof, state.causes[id].action, state.causes[id].owner])]));
+
   function skillSelect(key, target = false) {
     const options = target ? [['1', '1'], ['2', '2'], ['3', '3'], ['4', '4']] : [['', '미평가'], ['na', '미해당'], ...[1, 2, 3, 4].map(level => [String(level), String(level)])];
-    return `<select ${target ? 'data-skill-target' : 'data-skill-field'}="${key}" aria-label="${skills.find(s => s[0] === key)[1]} ${target ? '목표' : '평가'}">${optionMarkup(options)}</select><span class="analysis-print-value" data-analysis-print></span>`;
+    return `<select ${target ? 'data-skill-target' : 'data-skill-field'}="${key}" aria-label="${skills.find(s => s[0] === key)[1]} ${target ? '목표' : '평가'}">${optionMarkup(options)}</select><span class="analysis-print-value" data-analysis-print></span>${target ? '' : `<small class="skill-cell-goal" data-skill-goal="${key}"></small>`}`;
+  }
+
+  const roles = proposalExamples.roles;
+  const roleOptions = [['', '공통 목표'], ...Object.entries(roles).map(([key, role]) => [key, role.label])];
+
+  function skillGoal(worker, key) {
+    const value = roles[worker.role] ? roles[worker.role].targets[key] : state.targets[key] || '3';
+    return value === 'na' ? null : Number(value);
+  }
+
+  function skillPrintLabel(field) {
+    if (field.dataset.skillField === 'role') return roles[field.value]?.label || '공통 목표';
+    return field.tagName === 'SELECT' ? skillOptions[field.value] : undefined;
+  }
+
+  function workerSkills(worker) {
+    const items = skills.map(([key, label]) => ({ key, label, target: skillGoal(worker, key), level: assessed(worker[key]) ? Number(worker[key]) : null, excluded: worker[key] === 'na' }));
+    const eligible = items.filter(item => item.target !== null && !item.excluded);
+    const evaluated = eligible.filter(item => item.level !== null);
+    const gaps = evaluated.filter(item => item.level < item.target);
+    return { evaluated, gaps, missing: eligible.length - evaluated.length };
   }
 
   function renderSkillTable() {
-    byId('skill-head').innerHTML = `<tr><th>작업자 코드</th><th>직무·승인범위 및 증빙</th>${skills.map(([, label]) => `<th>${label}</th>`).join('')}<th>교육 필요</th><th class="analysis-controls">관리</th></tr><tr class="target-row"><th colspan="2">직무별 목표수준(협의안)</th>${skills.map(([key]) => `<th>${skillSelect(key, true)}</th>`).join('')}<th colspan="2"></th></tr>`;
+    byId('skill-head').innerHTML = `<tr><th>작업자 코드</th><th>직무 목표기준(예시)</th><th>승인범위·평가일·증빙</th>${skills.map(([, label]) => `<th>${label}</th>`).join('')}<th>교육 필요</th><th class="analysis-controls">관리</th></tr><tr class="target-row"><th colspan="3">공통 목표수준(직무 미선택 시 적용)</th>${skills.map(([key]) => `<th>${skillSelect(key, true)}</th>`).join('')}<th colspan="2"></th></tr>`;
     for (const field of byId('skill-head').querySelectorAll('[data-skill-target]')) { field.value = state.targets[field.dataset.skillTarget] || '3'; syncPrint(field); }
     const body = byId('skill-rows'); body.replaceChildren();
     for (const [index, worker] of state.workers.entries()) {
       const row = document.createElement('tr'); row.dataset.workerIndex = String(index);
-      row.innerHTML = `<td><input data-skill-field="code" aria-label="작업자 코드" placeholder="예: W01"><span class="analysis-print-value" data-analysis-print></span></td><td><textarea rows="2" data-skill-field="scope" aria-label="직무·승인범위 및 증빙" placeholder="직무·교육/자격·관찰 근거"></textarea><span class="analysis-print-value" data-analysis-print></span></td>${skills.map(([key]) => `<td>${skillSelect(key)}</td>`).join('')}<td data-worker-gap></td><td class="analysis-controls"><button class="secondary-button" type="button" data-remove-worker>삭제</button></td>`;
-      for (const field of row.querySelectorAll('[data-skill-field]')) { field.value = worker[field.dataset.skillField] ?? ''; syncPrint(field, field.tagName === 'SELECT' ? skillOptions[field.value] : undefined); }
+      row.innerHTML = `<td><input data-skill-field="code" aria-label="작업자 코드" placeholder="예: W01"><span class="analysis-print-value" data-analysis-print></span></td><td><select data-skill-field="role" aria-label="직무 목표기준">${optionMarkup(roleOptions)}</select><span class="analysis-print-value" data-analysis-print></span></td><td><textarea rows="2" data-skill-field="scope" aria-label="승인범위·평가일 및 증빙" placeholder="평가일·승인 업무/자격·관찰 근거"></textarea><span class="analysis-print-value" data-analysis-print></span></td>${skills.map(([key]) => `<td>${skillSelect(key)}</td>`).join('')}<td data-worker-gap></td><td class="analysis-controls"><button class="secondary-button" type="button" data-remove-worker>삭제</button></td>`;
+      for (const field of row.querySelectorAll('[data-skill-field]')) { field.value = worker[field.dataset.skillField] ?? ''; syncPrint(field, skillPrintLabel(field)); }
       body.append(row);
     }
     renderSkillSummary();
@@ -308,13 +393,18 @@
     let assessedCount = 0, gapCount = 0, trainingCount = 0;
     for (const [index, worker] of state.workers.entries()) {
       const row = byId('skill-rows').querySelector(`[data-worker-index="${index}"]`);
-      for (const field of row.querySelectorAll('select')) field.className = assessed(field.value) ? 'skill-level-' + field.value : '';
-      const gap = skills.filter(([key]) => assessed(worker[key]) && Number(worker[key]) < Number(state.targets[key] || 3)).length;
-      const rated = skills.filter(([key]) => assessed(worker[key])).length;
+      for (const [key] of skills) {
+        const field = row.querySelector(`[data-skill-field="${key}"]`);
+        const target = skillGoal(worker, key);
+        field.className = assessed(field.value) ? 'skill-level-' + field.value : '';
+        row.querySelector(`[data-skill-goal="${key}"]`).textContent = target === null ? '목표 미해당' : '목표 ' + target;
+      }
+      const { evaluated, gaps, missing } = workerSkills(worker);
+      const gap = gaps.length, rated = evaluated.length;
       if (!hasText(worker.code)) row.querySelector('[data-worker-gap]').textContent = '코드 입력';
       else if (occurrences.get(worker.code.trim()) > 1) row.querySelector('[data-worker-gap]').textContent = '중복 코드';
       else {
-        row.querySelector('[data-worker-gap]').textContent = rated ? `${gap}개` : '미평가';
+        row.querySelector('[data-worker-gap]').textContent = rated ? `${gap}개 / 미평가 ${missing}` : `미평가 ${missing}`;
         assessedCount += rated; gapCount += gap; trainingCount += Number(gap > 0);
       }
     }
@@ -328,9 +418,13 @@
     table.innerHTML = '<thead><tr><th>역량</th><th>목표수준</th><th>평가인원</th><th>평균 수준</th><th>목표 미달</th></tr></thead>';
     const body = document.createElement('tbody');
     for (const [key, label] of skills) {
-      const levels = workers.filter(worker => assessed(worker[key])).map(worker => Number(worker[key]));
-      const goal = Number(state.targets[key] || 3), row = document.createElement('tr');
-      for (const value of [label, goal, levels.length, levels.length ? number(levels.reduce((a, b) => a + b, 0) / levels.length) : '미평가', levels.filter(level => level < goal).length + '명']) { const cell = document.createElement('td'); cell.textContent = value; row.append(cell); }
+      const eligible = workers.filter(worker => skillGoal(worker, key) !== null && worker[key] !== 'na');
+      const evaluated = eligible.filter(worker => assessed(worker[key]));
+      const levels = evaluated.map(worker => Number(worker[key]));
+      const goals = [...new Set(eligible.map(worker => skillGoal(worker, key)))].sort((a,b) => a-b);
+      const gap = evaluated.filter(worker => Number(worker[key]) < skillGoal(worker,key)).length;
+      const row = document.createElement('tr');
+      appendCells(row, [label, goals.join(' / ') || '미해당', `${levels.length}/${eligible.length}명`, levels.length ? number(levels.reduce((a, b) => a + b, 0) / levels.length) : '미평가', `${gap}명`]);
       body.append(row);
     }
     table.append(body); root.replaceChildren(table);
@@ -342,10 +436,51 @@
     if (field.dataset.skillTarget) state.targets[field.dataset.skillTarget] = field.value;
     else if (field.dataset.skillField) state.workers[Number(field.closest('[data-worker-index]').dataset.workerIndex)][field.dataset.skillField] = field.value;
     else return;
-    syncPrint(field, field.dataset.skillField && field.tagName === 'SELECT' ? skillOptions[field.value] : undefined); save(); renderSkillSummary();
+    syncPrint(field, field.dataset.skillField ? skillPrintLabel(field) : undefined); save(); renderSkillSummary();
   });
   byId('skill-rows').addEventListener('click', event => { const button = event.target.closest('[data-remove-worker]'); if (!button) return; state.workers.splice(Number(button.closest('[data-worker-index]').dataset.workerIndex), 1); save(); renderSkillTable(); });
-  byId('skill-export').addEventListener('click', () => downloadCsv('녹원_인력역량_매트릭스.csv', [['작업자 코드', '직무·승인범위 및 증빙', ...skills.map(([, label]) => label)], ['목표수준', '', ...skills.map(([key]) => state.targets[key])], ...state.workers.filter(filled).map(worker => [worker.code || '', worker.scope || '', ...skills.map(([key]) => skillOptions[worker[key] || ''])]) ]));
+  function skillCsv(workers, includeExample = false) {
+    return [['작업자 코드', '직무 목표기준', '승인범위·평가일·증빙', ...skills.flatMap(([, label]) => [label + ' 평가', label + ' 목표']), '교육 필요 항목', ...(includeExample ? ['교육방안 예시'] : [])], ...workers.map(worker => [worker.code || '', roles[worker.role]?.label || '공통 목표', worker.scope || '', ...skills.flatMap(([key]) => [skillOptions[worker[key] || ''], skillGoal(worker,key) ?? '미해당']), workerSkills(worker).gaps.map(item => item.label).join(' · '), ...(includeExample ? [worker.improvement] : [])])];
+  }
+  byId('skill-export').addEventListener('click', () => downloadCsv('녹원_인력역량_매트릭스.csv', skillCsv(state.workers.filter(filled))));
+
+  function renderSkillExample() {
+    for (const levels of proposalExamples.rubric) {
+      const row = document.createElement('tr'); appendCells(row, levels); byId('example-skill-rubric').append(row);
+    }
+    const headings = skills.map(([, label]) => `<th>${label}</th>`).join('');
+    byId('example-role-head').innerHTML = `<tr><th>직무 구분</th>${headings}</tr>`;
+    for (const role of Object.values(roles)) {
+      const row = document.createElement('tr'); appendCells(row, [role.label, ...skills.map(([key]) => role.targets[key] === 'na' ? '미해당' : role.targets[key])]); byId('example-role-rows').append(row);
+    }
+    byId('example-skill-head').innerHTML = `<tr><th>가상 작업자</th><th>직무·평가 근거</th>${headings}<th>목표 미달</th></tr>`;
+    let rated = 0, gaps = 0, training = 0;
+    for (const worker of proposalExamples.workers) {
+      const analysis = workerSkills(worker);
+      const row = document.createElement('tr');
+      appendCells(row, [worker.code, roles[worker.role].label + ' · ' + worker.scope]);
+      for (const [key] of skills) {
+        const cell = document.createElement('td'), level = document.createElement('span'), target = document.createElement('small');
+        level.textContent = skillOptions[worker[key]];
+        level.className = assessed(worker[key]) ? `example-skill-value skill-level-${worker[key]}` : 'example-skill-value';
+        target.textContent = skillGoal(worker,key) === null ? '미해당' : '목표 ' + skillGoal(worker,key);
+        cell.append(level, target); row.append(cell);
+      }
+      appendCells(row, [analysis.gaps.length + '개']); byId('example-skill-rows').append(row);
+      rated += analysis.evaluated.length; gaps += analysis.gaps.length; training += Number(analysis.gaps.length > 0);
+      const card = document.createElement('article'); card.className = 'training-card';
+      const title = document.createElement('h5'); title.textContent = worker.code + ' · ' + roles[worker.role].label;
+      const gap = document.createElement('p'); gap.textContent = '교육 검토: ' + (analysis.gaps.map(item => item.label + ' ' + item.level + ' → ' + item.target).join(' · ') || '현재 가상 목표 도달');
+      const action = document.createElement('p'); action.textContent = worker.improvement;
+      card.append(title, gap, action); byId('example-training-plan').append(card);
+    }
+    byId('example-skill-people').textContent = proposalExamples.workers.length + '명';
+    byId('example-skill-rated').textContent = rated + '개';
+    byId('example-skill-gaps').textContent = gaps + '개';
+    byId('example-skill-training').textContent = training + '명';
+  }
+
+  byId('example-skill-download').addEventListener('click', () => downloadCsv('녹원_작업자별_역량평가_가상예시.csv', skillCsv(proposalExamples.workers, true)));
 
   function renderReadiness() {
     const list = byId('readiness-list');
@@ -378,6 +513,25 @@
     syncPrint(field);
     field.addEventListener('input', () => { state.notes[field.dataset.analysisNote] = field.value; syncPrint(field); save(); });
   }
+  function fillNote(key) {
+    const field = document.querySelector(`[data-analysis-note="${key}"]`);
+    if (!field || hasText(field.value)) return false;
+    field.value = proposalExamples.notes[key];
+    state.notes[key] = field.value;
+    syncPrint(field);
+    return true;
+  }
+  for (const button of document.querySelectorAll('[data-fill-example-note]')) button.addEventListener('click', () => {
+    const added = fillNote(button.dataset.fillExampleNote);
+    if (added) { save(); document.querySelector(`[data-analysis-note="${button.dataset.fillExampleNote}"]`).scrollIntoView({ block: 'center' }); }
+    byId('example-load-status').textContent = added ? '빈 메모에 작성 예시를 불러왔습니다. 실제 확인 내용으로 수정하세요.' : '이미 작성한 기록이 있어 유지했습니다.';
+    button.textContent = added ? '작성 예시 불러오기 완료' : '이미 작성한 메모 유지';
+  });
+  document.querySelector('[data-fill-action-examples]').addEventListener('click', () => {
+    const added = ['action-defect', 'action-workforce', 'action-smart'].filter(fillNote).length;
+    if (added) save();
+    byId('example-load-status').textContent = added ? `${added}개 빈 추진과제에 작성 예시를 불러왔습니다.` : '기존 추진과제 기록을 유지했습니다.';
+  });
   byId('actions-export').addEventListener('click', () => downloadCsv('녹원_3대제안_추진과제.csv', [['항목', '내용'], ...Object.entries(noteLabels).map(([key, label]) => [label, state.notes[key] || ''])]));
 
   let printState;
@@ -390,6 +544,9 @@
   window.addEventListener('afterprint', () => { if (printState) printState.forEach(({ detail, open }) => { detail.open = open; }); printState = undefined; });
 
   renderDefectRecords();
+  renderDefectExample();
+  renderCauses();
   renderSkillTable();
+  renderSkillExample();
   renderReadiness();
 })();
