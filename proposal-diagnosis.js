@@ -55,7 +55,7 @@ const proposalDiagnosis = (() => {
     if (related.length) {
       const detail=document.createElement('p'); detail.textContent=`관련 접합부 조사 ${related.length}건 · ${related.map(record=>join(record.point || record.id || record.product,record.category,record.hypothesis || record.proof)).join(' / ')}`; node.append(detail);
     }
-    const link=document.createElement('a'); link.href='field-diagnosis.html?v=weld-decision-01#'+(ids[0].startsWith('W')?'welding':ids[0].startsWith('P')?'workforce':'factory'); link.textContent='현장 원본 확인'; node.append(link); container.append(node);
+    const link=document.createElement('a'); link.href='field-diagnosis.html?v=weld-docs-01#'+(ids[0].startsWith('W')?'welding':ids[0].startsWith('P')?'workforce':'factory'); link.textContent='현장 원본 확인'; node.append(link); container.append(node);
   }
   function weldRows(snapshot,merged) {
     const headers=['기록','일자 / 품번 / LOT·납품 묶음','모재·방식·자세','작업자 / 설비','습도·풍속·보관','검사 기준·구분','검사수 / 불합격수','불량률','기공 / 크랙 / 누설','개선과제·전후','반영상태'];

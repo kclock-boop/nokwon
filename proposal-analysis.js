@@ -589,4 +589,6 @@
     byId(id).addEventListener('click',() => downloadCsv(`녹원_현장연계_${name}.csv`, linkedCsv[key]));
   }
   byId('decision-export').addEventListener('click',() => downloadCsv('녹원_용접불량_자동분석_개선효과.csv',weldDecisionView.exportRows()));
+  byId('weld-plan-csv').addEventListener('click',() => downloadCsv('녹원_용접불량_개선실행계획.csv',weldDocuments.csvRows()));
+  if (location.hash) requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
 })();

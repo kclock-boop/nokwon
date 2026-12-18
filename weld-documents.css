@@ -1,0 +1,69 @@
+.weld-documents { margin: 22px 0 0; scroll-margin-top: 14px; }
+.document-intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 9px 16px; padding: 14px; background: #e5f0ee; border: 1px solid #bed8d0; border-radius: 9px; }
+.document-intro > div { flex: 1 1 300px; min-width: 0; }
+.document-intro h3 { margin: 0; font-size: 20px; color: #155b56; }
+.document-intro p { color: #456b6a; font-size: 13px; margin: 4px 0 0; }
+.document-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.document-tabs a { flex: 1 1 220px; text-decoration: none; background: #fff; border: 1px solid #bcd8d0; border-radius: 7px; font-size: 13px; font-weight: 850; color: var(--teal); padding: 9px 11px; text-align: center; }
+.document-tabs a:hover { border-color: var(--teal); }
+.weld-document { background: #fff; border: 1px solid #b6d1d8; border-radius: 10px; padding: 16px; margin: 15px 0; scroll-margin-top: 14px; }
+.document-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 2px solid #2b647a; padding-bottom: 10px; margin-bottom: 10px; }
+.document-header > div:first-child { flex: 1 1 280px; min-width: 0; }
+.document-header p { font-size: 12px; font-weight: 800; color: #396877; margin: 0; }
+.document-header h4 { margin: 2px 0 5px; color: #153247; font-size: 21px; letter-spacing: -.04em; }
+.document-draft { color: #845b10; border: 1px solid #e7d19c; background: #fff2cf; padding: 3px 6px; font-size: 11px; font-weight: 800; border-radius: 4px; }
+.document-controls { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.weld-document h5 { font-size: 15px; color: #245575; border-bottom: 1px solid #dbe6e8; margin: 16px 0 7px; padding-bottom: 4px; }
+.weld-document h6 { font-size: 14px; color: #244e66; margin: 0 0 6px; }
+.weld-document p { font-size: 13px; line-height: 1.6; margin: 5px 0; }
+.document-small,.document-small a { color: #55707d; font-size: 11px !important; }
+.document-fields { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; margin: 8px 0 10px; }
+.document-fields label { display: grid; gap: 4px; align-content: start; min-width: 0; font-size: 12px; color: var(--ink); font-weight: 750; }
+.document-fields label.document-wide { grid-column: span 2; }
+.document-fields :is(input,select,textarea) { width: 100%; min-width: 0; border: 1px solid #b9cdd5; border-radius: 5px; padding: 7px 8px; color: var(--ink); background: #fff; font: 600 12px/1.5 'Malgun Gothic',system-ui,sans-serif; }
+.document-fields :is(input,select) { min-height: 35px; }
+.document-fields textarea { resize: vertical; min-height: 63px; }
+.doc-print-value { display: none; }
+.document-summary { display: grid; gap: 1px; border: 1px solid #cbdfe4; border-radius: 7px; overflow: hidden; background: #cbdfe4; }
+.document-summary > div { display: grid; grid-template-columns: minmax(110px,1fr) minmax(0,3fr); gap: 7px; align-items: start; padding: 8px; background: #f5fafb; }
+.document-summary strong { color: #245575; font-size: 12px; }
+.document-summary p { font-size: 12px; margin: 0; overflow-wrap: anywhere; }
+.document-table { min-width: 600px; font-size: 12px; }
+.document-table td,.document-table th { padding: 7px; font-size: 12px; overflow-wrap: anywhere; white-space: pre-line; }
+.sop-step,.plan-task { border: 1px solid #ccdce3; border-radius: 7px; padding: 11px; margin: 8px 0; background: #f9fbfc; }
+.sop-step-body { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+.sop-step-body > div { padding: 7px; background: white; border: 1px solid #e0e9ee; border-radius: 5px; }
+.sop-step-body strong,.task-evidence strong { font-size: 12px; color: #245575; }
+.sop-step-body p,.task-evidence p { font-size: 12px; line-height: 1.6; margin: 3px 0 0; white-space: pre-line; overflow-wrap: anywhere; }
+.sop-step .document-fields { grid-template-columns: minmax(120px,1fr) minmax(0,3fr); margin-bottom: 0; }
+.sop-step .document-wide { grid-column: auto; }
+.sop-focus-note,.task-effect { padding: 7px 9px; border-radius: 5px; color: #285e56; background: #e6f3ee; border: 1px solid #c7e2d7; font-weight: 750; font-size: 12px !important; }
+.plan-task { background: #fff; border-left: 4px solid #33877b; }
+.task-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px; }
+.task-badge { background: #e9f3f0; color: #276558; font-size: 11px; font-weight: 800; padding: 4px 6px; border-radius: 4px; }
+.task-evidence { background: #f2f6f9; border-radius: 5px; padding: 7px; margin: 5px 0; }
+.task-source { margin-top: 4px; display: inline-block; font-size: 11px; }
+@media(max-width: 700px) { .weld-document { padding: 9px; } .document-fields { grid-template-columns: repeat(2,minmax(0,1fr)); } .sop-step-body { grid-template-columns: 1fr; } .sop-step .document-fields { grid-template-columns: 1fr; } .document-summary > div { grid-template-columns: 1fr; gap: 3px; } }
+@media(max-width: 430px) { .document-fields { grid-template-columns: 1fr; } .document-fields label.document-wide { grid-column: 1/-1; } }
+@media print {
+  .document-controls,.document-tabs,.document-intro button,.task-source { display: none !important; }
+  .weld-document { padding: 2mm; border: 0; border-radius: 0; }
+  .document-header h4 { font-size: 16pt; }
+  .document-fields { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 2mm; }
+  .document-fields label.document-wide { grid-column: span 2; }
+  .document-fields :is(input,select,textarea) { display: none !important; }
+  .doc-print-value { display: block; min-height: 4mm; white-space: pre-wrap; overflow-wrap: anywhere; border-bottom: 1px dotted #aebec3; color: #142b3a; }
+  .sop-step .document-fields { grid-template-columns: minmax(110px,1fr) minmax(0,3fr); }
+  .sop-step .document-fields label.document-wide { grid-column: auto; }
+  .sop-step-body { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .document-summary > div { grid-template-columns: minmax(110px,1fr) minmax(0,3fr); }
+  .document-table { min-width: 0; table-layout: fixed; width: 100%; }
+  .document-table th,.document-table td,.sop-step-body p,.document-fields label,.task-evidence p { font-size: 8pt; }
+  .sop-step,.plan-task { break-inside: avoid; padding: 2mm; }
+  .document-summary > div,.document-header { break-inside: avoid; }
+  .weld-document h5 { break-after: avoid; }
+  .document-draft,.task-badge { print-color-adjust: exact; }
+  body[data-weld-doc] .plan-navbar,body[data-weld-doc] main > :not(#defect),body[data-weld-doc] #defect > :not(#weld-auto-analysis),body[data-weld-doc] #weld-auto-analysis > :not(#weld-documents),body[data-weld-doc] #weld-documents > :not(.weld-document) { display: none !important; }
+  body[data-weld-doc="sop"] #weld-action-plan,body[data-weld-doc="plan"] #weld-sop { display: none !important; }
+  body[data-weld-doc] #defect,body[data-weld-doc] #weld-auto-analysis,body[data-weld-doc] #weld-documents,body[data-weld-doc] .weld-document { padding: 0; margin: 0; border: 0; background: #fff; }
+}
