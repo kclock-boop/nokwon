@@ -926,6 +926,8 @@ label.agenda-check-item, .agenda-check-item label { cursor: pointer; }
 .supplier-library .supplier-facts div { display: grid; gap: 3px; padding: 6px 0; border-top: 1px solid #e2ebef; border-bottom: 0; font-size: 12px; }
 .supplier-library .supplier-facts dt, .supplier-library .supplier-rubric dt { font-size: 12px; color: var(--ink); font-weight: 850; }
 .supplier-library .supplier-facts dd, .supplier-library .supplier-rubric dd { color: var(--muted); font-weight: 600; font-size: 12px; line-height: 1.6; }
+.supplier-library .supplier-facts .supplier-recommendation { background: #eaf5f2; border: 1px solid #c6e4db; border-radius: 6px; padding: 8px; margin: 5px 0; }
+.supplier-library .supplier-facts .supplier-recommendation dt { color: var(--teal); }
 .supplier-source { padding-top: 7px; border-top: 1px solid #e2ebef; font-size: 11px; color: var(--muted); line-height: 1.6; }
 .supplier-rubric { background: #edf6f4; border: 1px solid #c9e2db; border-radius: 8px; padding: 11px; margin-bottom: 15px; }
 .supplier-library .supplier-rubric dl div { display: grid; grid-template-columns: 145px minmax(0,1fr); gap: 8px; padding: 5px 0; border-bottom: 1px solid #d7e8e4; }
