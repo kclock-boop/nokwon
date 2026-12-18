@@ -1,23 +1,27 @@
 (() => {
   const nav = document.querySelector('.section-nav-inner');
+  const picker = document.querySelector('.meeting-picker');
+  const second = picker.dataset.meeting === '02';
+  const firstPage = hash => (second ? 'index.html' : '') + hash;
+  const secondPage = hash => (second ? '' : 'meeting-02.html') + hash;
   const menus = [
     ['컨설팅 회의', [
-      ['1차 킥오프', [['전체 안건', '#agenda'], ['기업소개', '#company'], ['현장순회', '#diagnosis'], ['토론 및 Q&A', '#decisions']]],
-      ['차기 회의', [['2차 현장진단 준비', '#next-visit']]],
+      ['1차 킥오프', [['전체 안건', firstPage('#agenda')], ['기업소개', firstPage('#company')], ['현장순회', firstPage('#diagnosis')], ['토론 및 Q&A', firstPage('#decisions')]]],
+      ['2차 현장진단', [['2차 회의 전체 안건', secondPage('#agenda')], ['1차 후속조치', secondPage('#carry-over')], ['공정 흐름 진단', secondPage('#process-flow')], ['작업지시·LOT 이력 대조', secondPage('#lot-trace')], ['3차 추진계획 협의', secondPage('#decisions')]]],
     ]],
     ['스마트공장 자료실', [
-      ['공공 안내', [['스마트공장 자료실', '#library'], ['2027년 스마트공장 구축사업', '#smart-factory-2027'], ['스마트공장 사업관리시스템', 'https://www.smart-factory.kr/'], ['경남테크노파크', 'https://www.gntp.or.kr/biz/smartFactory']]],
+      ['공공 안내', [['스마트공장 자료실', firstPage('#library')], ['2027년 스마트공장 구축사업', firstPage('#smart-factory-2027')], ['스마트공장 사업관리시스템', 'https://www.smart-factory.kr/'], ['경남테크노파크', 'https://www.gntp.or.kr/biz/smartFactory']]],
     ]],
     ['기업 요청사항', [
-      ['회의 준비', [['신청 목적', '#purpose'], ['수요기업 준비사항', '#prep'], ['자료 담당자·기한 합의', '#decisions']]],
+      ['회의 준비', [['신청 목적', firstPage('#purpose')], ['1차 수요기업 준비사항', firstPage('#prep')], ['2차 준비자료', secondPage('#prep')], ['자료 담당자·기한 합의', second ? '#decisions' : firstPage('#decisions')]]],
     ]],
     ['구축 사례', [
-      ['적용 예시', [['작업지시 추적과 용접·검사 기록', '#cases']]],
-      ['공급사 선정', [['국내 공급사 후보 및 평가', '#suppliers'], ['5~6회차 수행계획', '#schedule']]],
+      ['적용 예시', [['작업지시 추적과 용접·검사 기록', firstPage('#cases')]]],
+      ['공급사 선정', [['국내 공급사 후보 및 평가', firstPage('#suppliers')], ['5~6회차 수행계획', firstPage('#schedule')]]],
     ]],
     ['수행일지', [
-      ['회차별 기록', [['1~12회차 수행일지', '#journals'], ['1회차 일지 작성', '#journal-01'], ['2회차 일지 작성', '#journal-02']]],
-      ['기록 기준 및 공급사 선정', [['수행결과(1회차)', '#results'], ['수행일지와 증빙', '#records'], ['5회차 공급사 선정 착수', '#journal-05'], ['6회차 적격 검토', '#journal-06']]],
+      ['회차별 기록', [['1~12회차 수행일지', firstPage('#journals')], ['1회차 일지 작성', firstPage('#journal-01')], ['2회차 일지 작성', firstPage('#journal-02')]]],
+      ['기록 기준 및 공급사 선정', [['수행결과(1회차)', firstPage('#results')], ['수행일지와 증빙', firstPage('#records')], ['2회차 수행결과 및 증빙', secondPage('#records')], ['5회차 공급사 선정 착수', firstPage('#journal-05')], ['6회차 적격 검토', firstPage('#journal-06')]]],
     ]],
   ];
 
@@ -58,7 +62,6 @@
   }
 
   nav.replaceChildren(...menus.map(renderMenu));
-  const picker = document.querySelector('.meeting-picker');
 
   function updateCurrentMenu() {
     for (const menu of nav.querySelectorAll('.site-menu')) {

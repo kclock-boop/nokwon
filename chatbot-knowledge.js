@@ -5,6 +5,30 @@ const suggestedQuestions = [
   '수행일지는 어떻게 작성하나요?',
 ];
 
+const secondMeeting = document.querySelector('.meeting-picker')?.dataset.meeting === '02';
+const secondMeetingTopics = [
+  {
+    terms: /2\s*(차|회차)|현행\s*공정도|현장진단|후속조치/u,
+    paragraphs: ['2차 회의는 대표 배관 품목 1건의 실제 공정 흐름과 생산·검사·출고 이력을 대조하고, 현행 공정도와 현장 확인 목록을 작성하는 일정입니다. 12월 30일 수요일 08:00~12:00은 확인이 필요한 후보 일정입니다.'],
+    links: [['2차 현장진단 안건', 'meeting-02.html#agenda'], ['1회차 후속조치', 'meeting-02.html#carry-over'], ['대표 품목 공정 흐름', 'meeting-02.html#process-flow']],
+  },
+  {
+    terms: /준비|제공|자료/u,
+    paragraphs: ['대표 품목 1건의 도면, 공정경로·작업지시/LOT, 자재 불출·공정 실적, 주요 설비 기록, 검사·시험 성적서와 출고 이력을 준비합니다.'],
+    links: [['2차 수요기업 준비자료', 'meeting-02.html#prep']],
+  },
+  {
+    terms: /lot|로트|작업지시|추적|검사|품질|공정/u,
+    paragraphs: ['대표 작업지시번호를 기준으로 자재 LOT, 절단·벤딩·조립·용접 기록, 검사성적서와 출고번호를 비교합니다. 제품별 생략·외주 및 재작업과 누락된 기록을 실제 흐름에 표시합니다.'],
+    links: [['공정 흐름 진단', 'meeting-02.html#process-flow'], ['작업지시·LOT·검사 이력 대조', 'meeting-02.html#lot-trace']],
+  },
+  {
+    terms: /시간|측정|3\s*(차|회차)|기준값|합의|오늘|일정|회의/u,
+    paragraphs: ['2회차에서는 현행 공정도 및 기록 대조 결과를 정리하고, 3회차에 측정할 대표 품목·수량, 작업·대기·이동·재작업 구분과 측정 조건을 협의합니다.'],
+    links: [['기준시간 측정 준비', 'meeting-02.html#baseline'], ['3차 추진계획 협의', 'meeting-02.html#decisions']],
+  },
+];
+
 const meetingTopics = [
   {
     terms: /일지|증빙/u,
@@ -44,13 +68,17 @@ const meetingTopics = [
   {
     terms: /합의|방문|일정|킥오프|회의/u,
     paragraphs: ['1차 착수회의는 2026년 12월 18일 금요일 13:00~17:00에 창원 사업장에서 진행할 예정입니다. 대표 배관 품목과 우선 개선 공정, 자료 담당자 및 기한, 2차 방문 범위와 일정을 협의합니다.'],
-    links: [['오늘 합의할 사항', '#decisions'], ['2차 현장진단 준비', '#next-visit']],
+    links: [['오늘 합의할 사항', '#decisions'], ['2차 현장진단 회의', 'meeting-02.html#agenda']],
   },
 ];
 
 function getChatReply(question, previousTopic) {
   const followup = /^(출처|자세히|정리|예시|다시)/u.test(question.trim());
-  const topic = (followup && previousTopic) || meetingTopics.find(({ terms }) => terms.test(question.toLowerCase()));
+  const terms = question.toLowerCase();
+  const topics = /일지|증빙|공급사|공급기업|후보사|업체선정|rfi|rfp|poc/u.test(terms)
+    ? meetingTopics
+    : secondMeeting ? [...secondMeetingTopics, ...meetingTopics] : /2\s*(차|회차)/u.test(terms) ? [secondMeetingTopics[0], ...meetingTopics] : meetingTopics;
+  const topic = (followup && previousTopic) || topics.find(({ terms }) => terms.test(question.toLowerCase()));
   if (topic) return { ...topic, topic };
   return {
     topic: previousTopic,

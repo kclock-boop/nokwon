@@ -77,6 +77,7 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
   if (!document.getElementById(target)?.closest('.agenda-item')) return;
   link.addEventListener('click', (event) => {
     if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (!link.getAttribute('href').startsWith('#')) return;
     event.preventDefault();
     goToMeetingSection(link.hash);
   });

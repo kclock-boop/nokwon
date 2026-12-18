@@ -4,7 +4,7 @@
 
   const plan = [
     ['착수 회의와 진단 범위 합의', '대표 배관 품목·우선 공정, 담당자 및 자료 열람 범위 협의', '킥오프 회의록 · 자료 요청 목록', '#agenda', '2026. 12. 18. (금) 13:00~17:00 (예정)'],
-    ['대표 배관 품목의 공정 흐름 확인', '자재 준비부터 절단·벤딩, 조립·용접, 검사·출고까지 공정과 작업지시 흐름 확인', '현행 공정도 · 현장 확인 목록', '#diagnosis', '2026. 12. 30. (수) 08:00~12:00 (회의 폴더 기준, 확인 필요)'],
+    ['대표 배관 품목의 공정 흐름 확인', '자재 준비부터 절단·벤딩, 조립·용접, 검사·출고까지 공정과 작업지시 흐름 확인', '현행 공정도 · 현장 확인 목록', 'meeting-02.html#agenda', '2026. 12. 30. (수) 08:00~12:00 (회의 폴더 기준, 확인 필요)'],
     ['벤딩·조립·용접 기준시간 측정', '동일 품목의 작업·대기·이동·재작업 시간 및 측정 조건 확인', '공정별 시간 측정표 · 기준값 초안', '#diagnosis'],
     ['설비 가동·정지 및 정비 기록 진단', 'CNC 벤딩기, 로봇·자동용접기 등 우선 설비 정지·재가동·정비 기록 대조', '설비 현황표 · 정지·정비 기록 점검표', '#diagnosis'],
     ['생산·검사 기록 진단 및 공급사 선정 착수', '대표 작업지시·검사 이력 대조, 5개 분야 15개 공급사 후보 조사 및 RFI 준비', '이력 대조표 · 공급사 후보군 · RFI 초안', '#suppliers'],
@@ -97,7 +97,7 @@
     example.hidden = round.id !== '01';
     const reference = root.querySelector('#journal-plan-link');
     reference.href = round.link;
-    reference.textContent = round.link === '#suppliers' ? '공급사 선정 검토 자료 보기' : round.link === '#diagnosis' ? '현장진단 체크리스트 보기' : '관련 회의자료 보기';
+    reference.textContent = round.link === 'meeting-02.html#agenda' ? '2차 현장진단 회의 안건 보기' : round.link === '#suppliers' ? '공급사 선정 검토 자료 보기' : round.link === '#diagnosis' ? '현장진단 체크리스트 보기' : '관련 회의자료 보기';
     for (const field of fields) {
       const value = records[round.id][field.dataset.journalField];
       if (field.type === 'checkbox') field.checked = value === true;

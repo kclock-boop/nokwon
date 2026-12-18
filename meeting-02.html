@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="㈜녹원 스마트공장 컨설팅 2차 현장진단 회의자료. 대표 배관 품목의 공정 흐름, 작업지시 및 검사 이력 확인">
+  <meta name="theme-color" content="#d8c7ae">
+  <title>2차 현장진단 회의 | ㈜녹원 스마트공장 컨설팅</title>
+  <link rel="stylesheet" href="styles.css?v=nokwon-meeting-02">
+  <link rel="stylesheet" href="chatbot.css">
+  <script src="meeting-02.js?v=1" defer></script>
+  <script src="meeting.js?v=diagnosis-checklist-02" defer></script>
+  <script src="site-menu.js?v=nokwon-meeting-02" defer></script>
+  <script src="chatbot-knowledge.js?v=nokwon-meeting-02" defer></script>
+  <script src="chatbot.js" defer></script>
+</head>
+<body data-chatbot-quick-launch>
+  <a class="skip" href="#agenda">회의 프로그램으로 건너뛰기</a>
+  <header class="hero home-hero" id="top" aria-labelledby="meeting-title">
+    <div class="hero-art" aria-hidden="true"><img src="assets/pipe-assembly-banner.jpg" width="2172" height="724" alt="" fetchpriority="high"></div>
+    <div class="wrap hero-inner">
+      <div class="home-brandline">
+        <a class="brand company-brand" href="./"><span class="company-mark" aria-hidden="true">녹</span><span>㈜녹원</span></a>
+        <a class="home-program" href="index.html#program">2026년 경남형 스마트공장 컨설팅지원사업</a>
+      </div>
+      <div class="hero-copy">
+        <h1 id="meeting-title"><a class="home-title-link" href="#top">스마트공장 컨설팅</a></h1>
+        <p class="hero-consultants">컨설턴트 <strong>김정배, 강사회</strong><br>2차 현장진단 <strong>2026. 12. 30. (수) 08:00~12:00 · 일정 확인 필요</strong></p>
+        <p class="hero-description">대표 배관 품목 1건의 자재·작업지시부터 생산·검사·출고까지 확인하고, 실제 공정도와 3회차 기준시간 측정 계획을 정합니다.</p>
+      </div>
+    </div>
+    <small class="hero-image-note">배관 조립품 참고 이미지</small>
+  </header>
+
+  <main class="home-main" id="main">
+    <div class="home-navigation">
+      <div class="wrap">
+        <div class="home-meeting-tools">
+          <a class="masthead-link" href="#prep">수요기업 준비사항</a>
+          <nav class="meeting-nav" aria-label="회의자료 회차 선택">
+            <details class="meeting-picker" data-meeting="02">
+              <summary><span>회의자료</span><strong>2차 현장진단</strong><span class="meeting-arrow" aria-hidden="true"></span></summary>
+              <ul class="meeting-options">
+                <li><a href="index.html">1차 킥오프</a></li>
+                <li><a href="#agenda" aria-current="page">2차 현장진단</a></li>
+              </ul>
+            </details>
+          </nav>
+        </div>
+        <div class="consulting-menu-banner">
+          <img class="consulting-menu-art" src="assets/consulting-robot-banner.jpg" width="2061" height="763" alt="">
+          <nav class="section-nav section-nav-compact" aria-label="컨설팅 메뉴">
+            <div class="section-nav-inner">
+              <a href="#agenda">컨설팅 회의</a><a href="index.html#library">스마트공장 자료실</a><a href="#prep">기업 요청사항</a><a href="index.html#suppliers">구축 사례</a><a href="index.html#journal-02">수행일지</a>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap home-content">
+      <div class="toolbar" aria-label="회의자료 도구" hidden>
+        <label class="search"><span class="search-symbol" aria-hidden="true"></span><span class="sr-only">안건 검색</span><input id="agenda-search" type="search" placeholder="안건 검색 (예: LOT, 공정도, 검사)" autocomplete="off" aria-controls="agenda-list"></label>
+        <label class="jump"><span class="sr-only">안건 바로가기</span><select id="agenda-jump">
+          <option value="">안건 바로가기</option><option value="carry-over">1회차 결과 및 후속조치 확인</option><option value="run-of-show">2차 현장진단 진행계획</option><option value="prep">수요기업 준비자료 및 대상 선정</option><option value="process-flow">대표 배관 품목의 공정 흐름 진단</option><option value="lot-trace">작업지시·LOT·검사 이력 대조</option><option value="baseline">공정별 기준시간 측정 준비</option><option value="decisions">개선과제 및 3차 추진계획</option><option value="records">2회차 수행결과 및 증빙</option>
+        </select></label>
+        <button type="button" id="print" class="button outline">인쇄 / PDF</button>
+      </div>
+
+      <div class="meeting-layout" id="agenda">
+        <section class="agenda" aria-labelledby="agenda-title">
+          <div class="section-heading">
+            <h2 id="agenda-title">컨설팅 회의(2회차)</h2>
+            <div class="agenda-status"><p id="agenda-count" role="status"></p><div class="agenda-progress" hidden><p id="agenda-progress" role="status"></p><progress id="agenda-progress-bar" value="0" max="7" aria-label="확인 진행률"></progress></div></div>
+          </div>
+          <p class="no-results" id="no-results" hidden>일치하는 안건이 없습니다. 다른 검색어를 입력해 주세요.</p>
+          <div id="agenda-list">
+            <details class="agenda-item" id="carry-over" open>
+              <summary><span class="number mint">01</span><span class="summary-copy"><strong>1회차 결과 및 후속조치 확인</strong><small>대표 품목·자료 제공·합의사항 이행 여부</small></span><span class="agenda-action" aria-hidden="true"></span></summary>
+              <div class="detail-body">
+                <p class="detail-intro">1차 착수회의 결과를 확인하고 2차 진단 범위에 반영합니다. 자료가 입력되어 있으면 같은 브라우저의 1회차 수행일지와 현장진단 기록을 확인할 수 있습니다.</p>
+                <div class="round-two-carry" id="first-session-handoff">
+                  <h3>1회차 기록에서 이어받을 내용</h3>
+                  <p id="first-session-state" class="diagnosis-guidance" role="status">1회차 저장 기록 확인 중</p>
+                  <dl>
+                    <div><dt>대표 품목 / 작업지시·LOT</dt><dd id="first-session-product">미기재</dd></div>
+                    <div><dt>현장 확인 결과 및 개선 과제</dt><dd id="first-session-findings">미기재</dd></div>
+                    <div><dt>합의사항·담당자·기한</dt><dd id="first-session-actions">미기재</dd></div>
+                    <div><dt>우선 개선 및 차기 일정</dt><dd id="first-session-next">미기재</dd></div>
+                  </dl>
+                  <a href="index.html#journal-01">1회차 수행일지 확인</a> · <a href="index.html#diagnosis">1차 현장진단 기록 확인</a>
+                </div>
+                <ul class="bullets">
+                  <li>1차 합의한 대상 제품, 우선 개선 공정·설비, 자료 담당자 및 제공 기한을 재확인합니다.</li>
+                  <li>기존 생산·품질·재고 시스템 및 수기 기록, 중점 개선 요구와 2027년 추진 방향을 확인합니다.</li>
+                  <li>미완료 자료와 진단 범위 변경사항은 담당자·기한·후속조치와 함께 기록합니다.</li>
+                </ul>
+                <p class="agenda-callout"><label class="agenda-check-item"><input type="checkbox" data-check-key="handoff" autocomplete="off"><span><strong>1회차 결과와 미결사항 확인</strong> 실제 합의 내용 및 미제공 자료를 대조합니다.</span></label></p>
+              </div>
+            </details>
+
+            <details class="agenda-item" id="run-of-show" open>
+              <summary><span class="number blue">02</span><span class="summary-copy"><strong>2차 현장진단 진행계획</strong><small>4시간 편성안 · 08:00~12:00 일정 확인 필요</small></span><span class="agenda-action" aria-hidden="true"></span></summary>
+              <div class="detail-body">
+                <p class="detail-intro">12월 30일 (수) 오전 방문 후보 시간에 맞춘 4시간 진행안입니다. 실제 방문일 및 시각은 기업과 확정합니다.</p>
+                <dl class="running-order round-two-order">
+                  <div><dt>08:00~08:20</dt><dd><strong>1회차 결과 및 준비자료 확인 (20분)</strong><span>미결사항, 참석자와 자료 열람 범위 확인</span></dd></div>
+                  <div><dt>08:20~08:45</dt><dd><strong>대표 품목·작업지시 선정 (25분)</strong><span>도면·공정경로·LOT·식별번호 및 관련 자료 확인</span></dd></div>
+                  <div><dt>08:45~10:00</dt><dd><strong>현장순회 및 공정 흐름 진단 (75분)</strong><span>자재 준비부터 실제 가공·조립·용접·검사·출고 흐름 확인</span></dd></div>
+                  <div><dt>10:00~10:10</dt><dd><strong>휴식 (10분)</strong></dd></div>
+                  <div><dt>10:10~10:45</dt><dd><strong>생산·품질 기록 대조 (35분)</strong><span>작업지시·공정실적·검사성적서 및 예외·재작업 이력 비교</span></dd></div>
+                  <div><dt>10:45~11:25</dt><dd><strong>현행 공정도 및 기준시간 측정 준비 (40분)</strong><span>공정별 작업·대기 구분, 병목 후보와 3차 측정 조건 정리</span></dd></div>
+                  <div><dt>11:25~12:00</dt><dd><strong>결과 및 차기 과제 합의 (35분)</strong><span>현행 공정도·현장 확인 목록, 자료 담당자·기한 및 증빙 확인</span></dd></div>
+                </dl>
+                <p class="note">예정 산출물은 현행 공정도와 현장 확인 목록입니다. 시간 측정 기준은 3회차 본 측정에 활용할 수 있도록 준비합니다.</p>
+              </div>
+            </details>
+
+            <details class="agenda-item" id="prep" open>
+              <summary><span class="number amber">03</span><span class="summary-copy"><strong>수요기업 준비자료 및 대상 선정</strong><small>대표 배관 품목 1건 · 도면·작업지시·생산·검사 자료</small></span><span class="agenda-action" aria-hidden="true"></span></summary>
+              <div class="detail-body">
+                <h3>대표 품목 선정 기준</h3>
+                <ul class="bullets"><li>건설중장비·방산 유압 파이프 또는 선박엔진 배관 중 생산 빈도와 개선 필요성을 고려한 품목 1건</li><li>절단·벤딩·조립·용접 및 품질검사 이력을 실제로 대조할 수 있는 작업지시/LOT 1건</li><li>품번·도면 개정번호, 대상 설비, 작업 및 검사 담당자 확인 가능 여부</li></ul>
+                <div class="agenda-callout"><strong class="agenda-callout-title">기업 준비자료 체크리스트</strong><ul class="agenda-check-list">
+                  <li><label class="agenda-check-item"><input type="checkbox" data-check-key="drawings" autocomplete="off"><span>대표 품목 도면·공정경로·작업지시서·품번/LOT</span></label></li>
+                  <li><label class="agenda-check-item"><input type="checkbox" data-check-key="production" autocomplete="off"><span>자재 입고·불출, 공정별 실적, 작업·대기 및 불량·재작업 기록</span></label></li>
+                  <li><label class="agenda-check-item"><input type="checkbox" data-check-key="equipment" autocomplete="off"><span>절단기·CNC 벤딩기·용접기 등 주요 설비 목록 및 가동·정비 기록</span></label></li>
+                  <li><label class="agenda-check-item"><input type="checkbox" data-check-key="quality" autocomplete="off"><span>공정·유공압·내시경 검사성적서, 최종검사·출고 이력</span></label></li>
+                </ul></div>
+                <p class="note">대표 품목의 공정자료를 열람하고 공급받을 자료와 현장 촬영 허용 범위를 협의합니다.</p>
+              </div>
+            </details>
+
+            <details class="agenda-item" id="process-flow" open>
+              <summary><span class="number mint">04</span><span class="summary-copy"><strong>대표 배관 품목의 공정 흐름 진단</strong><small>현행 공정도 작성 · 8개 제조공정 및 자재·출고 이력</small></span><span class="agenda-action" aria-hidden="true"></span></summary>
+              <div class="detail-body">
+                <p class="detail-intro">녹원 카탈로그의 8개 주요 제조공정을 기준으로 대표 품목의 실제 흐름을 대조합니다. 제품별 생략·외주·공정 순서 변경·재작업이 있는 경우 현행 공정도에 표시합니다.</p>
+                <ol class="flow round-two-flow"><li>자재 준비</li><li>절단</li><li>면취</li><li>홀 가공</li><li class="focus-step">벤딩</li><li class="focus-step">조립·용접</li><li>도장</li><li class="focus-step">유공압 검사</li><li>내시경 검사</li><li>최종검사·출고</li></ol>
+                <div class="diagnosis-checklist" id="diagnosis-checklist">
+                  <h3>대표 품목 현행 공정도 및 이력 확인표</h3>
+                  <div class="diagnosis-overview">
+                    <div class="diagnosis-context">
+                      <label class="diagnosis-field"><span>대표 품목 / 품번</span><input data-diagnosis-key="product" type="text" placeholder="실제 선정 품목 및 품번" autocomplete="off"><span class="diagnosis-print-value" data-diagnosis-print></span></label>
+                      <label class="diagnosis-field"><span>작업지시번호 / LOT</span><input data-diagnosis-key="work-order" type="text" placeholder="추적 대상 식별번호" autocomplete="off"><span class="diagnosis-print-value" data-diagnosis-print></span></label>
+                      <label class="diagnosis-field"><span>도면 개정번호 / 공정경로</span><input data-diagnosis-key="drawing" type="text" placeholder="기준 도면 및 공정표" autocomplete="off"><span class="diagnosis-print-value" data-diagnosis-print></span></label>
+                      <label class="diagnosis-field"><span>확인 담당자 / 실제 확인일</span><input data-diagnosis-key="operator" type="text" placeholder="부서·성명·일자" autocomplete="off"><span class="diagnosis-print-value" data-diagnosis-print></span></label>
+                    </div>
+                    <div class="diagnosis-summary" id="diagnosis-progress-group" hidden><div><span>공정 이력 확인 진행률</span><span id="diagnosis-progress-text"></span></div><progress id="diagnosis-progress-bar" value="0" max="10" aria-label="공정 이력 확인 진행률"></progress></div>
+                    <p class="diagnosis-guidance" id="diagnosis-storage-status">2회차 현장 확인사항.</p>
+                  </div>
+                  <div id="round-two-flow-rows" class="round-two-flow-rows"></div>
+                  <div class="round-two-flow-summary">
+                    <label class="diagnosis-field"><span>실제 공정 순서 및 작업·물류 흐름</span><textarea rows="4" data-diagnosis-key="actual-flow" placeholder="예: 자재 불출 → 절단 → 벤딩 → 외주/조립 → ... 실제 순서·공정 담당자·재작업 경로를 기록합니다." autocomplete="off"></textarea><span class="diagnosis-print-value" data-diagnosis-print></span></label>
+                    <label class="diagnosis-field"><span>병목·예외·미확인 항목 및 후속조치</span><textarea rows="3" data-diagnosis-key="overall-memo" placeholder="현장 차이, 자료 보완, 담당자 및 기한" autocomplete="off"></textarea><span class="diagnosis-print-value" data-diagnosis-print></span></label>
+                  </div>
+                </div>
+                <p><a href="index.html#company-equipment">제조공정 및 설비 사진 보기</a> · <a href="index.html#diagnosis">1회차 공정별 현장진단 체크리스트 보기</a></p>
+              </div>
+            </details>
+
+            <details class="agenda-item" id="lot-trace" open>
+              <summary><span class="number blue">05</span><span class="summary-copy"><strong>작업지시·LOT·검사 이력 대조</strong><small>생산·품질·설비 데이터 연결 및 예외 기록 확인</small></span><span class="agenda-action" aria-hidden="true"></span></summary>
+              <div class="detail-body">
+                <p class="detail-intro">대표 작업지시 1건에서 품번·소재 LOT·제품 식별번호 및 검사 결과를 따라갑니다. 같은 키가 어느 기록에 공통으로 존재하는지 확인합니다.</p>
+                <table class="schedule-table diagnostic-table"><thead><tr><th scope="col">기록</th><th scope="col">확인 데이터</th><th scope="col">확인 사항</th></tr></thead><tbody>
+                  <tr><th scope="row">작업지시·자재</th><td>작업지시번호, 품번·도면, 소재 LOT, 지시수량</td><td>자재 불출과 품목 식별 연결</td></tr>
+                  <tr><th scope="row">공정 실적</th><td>공정·설비코드, 시작·완료시각, 양품·불량</td><td>실제 작업 및 인수·인계 이력</td></tr>
+                  <tr><th scope="row">검사·재작업</th><td>제품번호, 검사기준·결과, 부적합·재검</td><td>검사성적서 원본과 작업지시 연결</td></tr>
+                  <tr><th scope="row">최종검사·출고</th><td>최종 판정, 수량, 출고번호, 납기</td><td>납품품에서 소재·공정 역추적 가능 여부</td></tr>
+                </tbody></table>
+                <h3>현행 정보 흐름과 예외 상황</h3>
+                <ul class="bullets"><li>ERP/MES 등 기존 시스템 사용 범위, 수기·엑셀 기록 및 설비 데이터 수집 방법 확인.</li><li>CNC 벤딩기, 로봇·자동용접기, 검사기에서 확보 가능한 신호·기록과 관리 담당자 확인.</li><li>도면 변경, 품목·LOT 분할 또는 혼재, 외주, 불량·재작업·재시험 발생 시 승인·이력 보관 방법 확인.</li><li>이력 연결이 어려운 경우 누락된 키와 자료 위치, 확인 담당자 및 후속 요청 항목 정리.</li></ul>
+                <p class="agenda-callout"><label class="agenda-check-item"><input type="checkbox" data-check-key="trace" autocomplete="off"><span><strong>대표 작업지시의 이력 대조</strong> 생산·검사·출고 중 연결 가능한 영역과 누락 항목을 정리합니다.</span></label></p>
+              </div>
+            </details>
+
+            <details class="agenda-item" id="baseline" open>
+              <summary><span class="number amber">06</span><span class="summary-copy"><strong>공정별 기준시간 측정 준비</strong><small>3회차 벤딩·조립·용접 기준시간 본 측정 연결</small></span><span class="agenda-action" aria-hidden="true"></span></summary>
+              <div class="detail-body">
+                <p class="detail-intro">2회차 진단에서 측정 대상과 기록 방법을 먼저 정하고, 3회차에 동일 품목과 조건을 기준으로 작업·대기 시간을 본 측정합니다.</p>
+                <table class="schedule-table diagnostic-table"><thead><tr><th scope="col">측정 항목</th><th scope="col">측정 방법·조건</th><th scope="col">2차 목표</th></tr></thead><tbody>
+                  <tr><th scope="row">실작업 시간</th><td>절단·벤딩·조립·용접 각각 시작~종료, 품종·수량 기록</td><td>측정 구간 정의</td></tr>
+                  <tr><th scope="row">대기·이동</th><td>공정 인계, 자재·치구 준비, 작업자·설비 대기 구분</td><td>병목 후보 확인</td></tr>
+                  <tr><th scope="row">설비 정지</th><td>정지·재가동 시각과 계획/비계획 정지 사유</td><td>4회차 대상 설비 후보</td></tr>
+                  <tr><th scope="row">재작업·품질</th><td>재작업 건수·소요시간, 검사 합격/불합격 기록 확인</td><td>기준자료 확인</td></tr>
+                  <tr><th scope="row">이력 추적</th><td>작업지시에서 검사성적서 조회에 필요한 단계·소요시간</td><td>기록 방법 협의</td></tr>
+                </tbody></table>
+                <p class="note">측정값이 확보되면 품번·수량·공정·설비·측정일과 함께 기록합니다. 목표 개선율은 기준값을 확인한 뒤 협의합니다.</p>
+              </div>
+            </details>
+
+            <details class="agenda-item" id="decisions" open>
+              <summary><span class="number mint">07</span><span class="summary-copy"><strong>개선과제 및 3차 추진계획 협의</strong><small>현행 공정도 검토 · 측정 준비 · 5~6회차 공급사 검토 연계</small></span><span class="agenda-action" aria-hidden="true"></span></summary>
+              <div class="detail-body">
+                <div class="agenda-callout"><strong class="agenda-callout-title">2차 회의 종료 전 합의할 사항</strong><ul class="agenda-check-list">
+                  <li><label class="agenda-check-item"><input type="checkbox" data-check-key="flow-agreement" autocomplete="off"><span><strong>현행 공정도·현장 확인 목록</strong> 공정 실제 순서, 병목 후보, 예외 및 데이터 연결 단절 지점 검토.</span></label></li>
+                  <li><label class="agenda-check-item"><input type="checkbox" data-check-key="third-measurement" autocomplete="off"><span><strong>3회차 기준시간 측정</strong> 대표 품목·수량·측정 구간, 작업·대기·이동·재작업 구분과 측정 조건 협의.</span></label></li>
+                  <li><label class="agenda-check-item"><input type="checkbox" data-check-key="action-owner" autocomplete="off"><span><strong>자료 보완과 차기 일정</strong> 책임 담당자·기한·방문일 및 필요 증빙 확인.</span></label></li>
+                </ul></div>
+                <h3>이후 수행계획과 연결</h3>
+                <ul class="bullets"><li>3~4회차는 공정별 기준시간 측정, 설비 가동·정지 및 정비 기록 진단을 진행합니다.</li><li>5~6회차부터 현장진단 결과와 개선 요구를 근거로 MES·설비 연계·용접 자동화·AI 검사·누설검사 공급사 후보를 1차 평가합니다.</li></ul>
+                <p><a href="index.html#schedule">12회차 수행계획</a> · <a href="index.html#suppliers">5개 분야 15개 공급사 후보 및 선정 평가표</a></p>
+              </div>
+            </details>
+
+            <details class="agenda-item" id="records" open>
+              <summary><span class="number blue">08</span><span class="summary-copy"><strong>2회차 수행결과 및 증빙</strong><small>현행 공정도·현장 확인 목록 · 수행일지 작성</small></span><span class="agenda-action" aria-hidden="true"></span></summary>
+              <div class="detail-body">
+                <ul class="bullets"><li><strong>산출물 1</strong> 대표 배관 품목의 현행 공정도 — 자재·공정·검사·출고 및 예외 처리 흐름.</li><li><strong>산출물 2</strong> 현장 확인 목록 — 이력 대조 결과, 자료 부족·개선 후보, 담당자·기한 및 3차 측정 계획.</li><li><strong>수행일지</strong> 실제 방문일·시간, 참여 컨설턴트·기업 담당자, 수행내용과 합의사항, 사진·서명 등 증빙 확인.</li></ul>
+                <p class="agenda-callout"><label class="agenda-check-item"><input type="checkbox" data-check-key="records" autocomplete="off"><span><strong>수행일지 및 증빙 정리</strong> 운영기관 기준에 맞춰 실제 현장 확인·합의 내용을 기록하고 증빙을 확인합니다.</span></label></p>
+                <p><a class="button primary" href="index.html#journal-02">2회차 수행일지 작성</a></p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <aside class="sidebar" aria-label="2차 현장진단 핵심 정보">
+          <section class="snapshot" aria-labelledby="visit-title">
+            <h2 id="visit-title">2차 방문 예정</h2>
+            <dl><div><dt>일정</dt><dd>12월 30일 (수) 08:00~12:00</dd></div><div><dt>상태</dt><dd>기업 일정 확인 필요</dd></div><div><dt>진단 대상</dt><dd>대표 배관 품목 1건</dd></div><div><dt>컨설턴트</dt><dd>김정배, 강사회</dd></div></dl>
+            <a href="#run-of-show">4시간 진행계획 보기</a>
+          </section>
+          <section class="decisions-card" aria-labelledby="decision-title">
+            <p class="marker"><span aria-hidden="true"></span> 2차 현장진단</p>
+            <h2 id="decision-title">오늘 합의할 사항</h2>
+            <ol><li><strong>현행 공정도</strong><span>자재부터 출고까지 실제 흐름 및 예외</span></li><li><strong>작업지시·LOT 추적</strong><span>생산·검사 기록 및 데이터 연결 여부</span></li><li><strong>3차 측정 준비</strong><span>측정 대상·방법·자료 담당자와 기한</span></li></ol>
+            <a href="#decisions">합의 안건 보기</a>
+          </section>
+          <section class="snapshot"><h2>회의 산출물</h2><dl><div><dt>01</dt><dd>대표 품목 현행 공정도</dd></div><div><dt>02</dt><dd>현장 확인 목록</dd></div><div><dt>03</dt><dd>2회차 수행일지</dd></div></dl><a href="index.html#journal-02">2회차 일지 및 증빙 작성</a></section>
+        </aside>
+      </div>
+
+      <footer class="footer"><div><strong>㈜녹원 · 2차 현장진단 회의(안)</strong><p>2026년 경남형 스마트공장 컨설팅지원사업</p></div><a href="index.html">1차 킥오프 회의</a><a href="#top">맨 위로</a></footer>
+    </div>
+  </main>
+</body>
+</html>
