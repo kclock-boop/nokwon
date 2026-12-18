@@ -9,6 +9,7 @@
     ['wps', 'WPS·프로그램 참조', 'text'], ['temperature', '온도(℃)', 'decimal'], ['humidity', '상대습도(%)', 'percent'],
     ['wind', '풍속(m/s)', 'nonnegative'], ['consumable', '용접재료 LOT', 'text'],
     ['storage', '소모재 보관 확인', 'select', ['기준 준수', '추가 확인', '개선 필요', '미확인']],
+    ['inspectionBasis', '검사 기준·집계 구분', 'text'],
     ['inspected', '검사 대상 제품수', 'count'], ['rejects', '용접 불합격 제품수', 'count'],
     ['porosity', '기공 건수', 'count'], ['crack', '크랙 건수', 'count'], ['leak', '누설 건수', 'count'],
     ['other', '기타 결함 건수', 'count'], ['memo', '검사 기준·환경·원인 가설·증빙', 'textarea'],
@@ -33,7 +34,10 @@
   const byId = id => document.getElementById(id);
   const number = value => Number(value).toLocaleString('ko-KR', { maximumFractionDigits: 3 });
   const hasText = value => String(value ?? '').trim() !== '';
-  const filled = record => Object.values(record).some(hasText);
+  const filled = diagnosisLink.filled;
+  let fieldSnapshot = diagnosisLink.read();
+  const linkedCsv = {};
+  let mergedDefects;
 
   try {
     const stored = JSON.parse(localStorage.getItem(storageKey) || '{}') || {};
@@ -205,8 +209,14 @@
   }
 
   function renderDefectResults() {
-    const valid = state.defects.map(validDefect).filter(Boolean);
-    const entered = state.defects.filter(filled).length;
+    mergedDefects = diagnosisLink.weldMerge(fieldSnapshot,state.defects,validDefect);
+    const valid = mergedDefects.valid;
+    const entered = state.defects.filter(filled).length + mergedDefects.linked.length;
+    linkedCsv.weld = proposalDiagnosis.weldRows(fieldSnapshot,mergedDefects);
+    linkedCsv.trace = proposalDiagnosis.traceRows(fieldSnapshot,mergedDefects);
+    linkedCsv.factory = proposalDiagnosis.factoryRows(fieldSnapshot,mergedDefects);
+    proposalDiagnosis.overview(fieldSnapshot,mergedDefects);
+    byId('defect-combined-status').textContent = `현장 연계 ${mergedDefects.accepted.length}건 + 직접 입력 ${mergedDefects.manualCount}건 = 분석 반영 ${valid.length}건 · 접합부 추적자료는 별도 조회`;
     const inspected = valid.reduce((sum, row) => sum + row.inspected, 0);
     const rejects = valid.reduce((sum, row) => sum + row.rejects, 0);
     byId('defect-inspected').textContent = valid.length ? number(inspected) + '개' : '미입력';
@@ -218,7 +228,7 @@
       if (!article) continue;
       article.querySelector('[data-defect-title]').textContent = `기록 ${index + 1} · ${[record.date, record.product, record.lot].filter(hasText).join(' / ') || '새 데이터'}`;
       const result = validDefect(record);
-      article.querySelector('[data-defect-row-status]').textContent = result ? number(rate(result.rejects, result.inspected)) + '%' : filled(record) ? '검사·불합격 수량 확인' : '미입력';
+      article.querySelector('[data-defect-row-status]').textContent = mergedDefects.manualStatus.get(index) || (result ? number(rate(result.rejects, result.inspected)) + '%' : filled(record) ? '검사·불합격 수량 확인' : '미입력');
     }
     const classified = valid.filter(record => defectTypes.some(([key]) => hasText(record[key]))).length;
     const pareto = paretoRows(valid);
@@ -260,21 +270,33 @@
   for (const id of ['defect-period', 'defect-factor']) byId(id).addEventListener('change', renderDefectResults);
   const defectHeaders = defectFields.map(([, label]) => label);
   byId('defect-template').addEventListener('click', () => downloadCsv('녹원_용접불량_입력양식.csv', [defectHeaders]));
-  byId('defect-export').addEventListener('click', () => downloadCsv('녹원_용접불량_입력자료.csv', [defectHeaders, ...state.defects.filter(filled).map(record => defectFields.map(([key]) => record[key] || ''))]));
+  byId('defect-export').addEventListener('click', () => downloadCsv('녹원_용접불량_입력자료.csv', [[...defectHeaders, diagnosisLink.recordIdHeader], ...state.defects.filter(filled).map(record => [...defectFields.map(([key]) => record[key] || ''), record._linkId || ''])]));
   byId('defect-import').addEventListener('change', async event => {
     const input = event.target, file = input.files[0]; if (!file) return;
     try {
       const [header, ...rows] = parseCsv(await file.text());
       if (!header || !header.includes('검사 대상 제품수') || !header.includes('용접 불합격 제품수')) throw new Error('입력용 CSV 양식의 검사 대상 제품수 및 용접 불합격 제품수 열이 필요합니다.');
-      const parsed = rows.filter(row => row.some(hasText)).map(row => Object.fromEntries(defectFields.map(([key, label]) => [key, row[header.indexOf(label)] || ''])));
-      const imported = parsed.filter(row => !row.memo.includes('[가상 예시]'));
+      const parsed = rows.filter(row => row.some(hasText)).map(row => ({...Object.fromEntries(defectFields.map(([key, label]) => [key, row[header.indexOf(label)] || ''])), _linkId: row[header.indexOf(diagnosisLink.recordIdHeader)] || '', _linkStatus: row[header.indexOf('반영상태')] || ''}));
+      const real = parsed.filter(row => !row.memo.includes('[가상 예시]'));
+      fieldSnapshot = diagnosisLink.read();
+      const knownIds = new Set([...diagnosisLink.rows(fieldSnapshot,'weld-summary'),...state.defects].map(row => row._linkId).filter(Boolean));
+      const eligible = real.filter(row => !row._linkStatus || row._linkStatus === '자동 반영');
+      const fingerprint = row => JSON.stringify(defectFields.map(([key]) => String(row[key] ?? '').trim()));
+      const existing = new Set(state.defects.filter(filled).map(fingerprint));
+      const imported = eligible.filter(row => {
+        if (row._linkId && knownIds.has(row._linkId)) return false;
+        const key = fingerprint(row);
+        if (existing.has(key)) return false;
+        existing.add(key); if(row._linkId) knownIds.add(row._linkId);
+        return true;
+      });
       state.defects = [...state.defects.filter(filled), ...imported];
-      save(); renderDefectRecords(); byId('defect-status').textContent = `${imported.length}개 행 추가 완료. 가상 예시 ${parsed.length - imported.length}개 행 제외. 유효 수량이 기재된 행만 분석됩니다.`;
+      save(); renderDefectRecords(); byId('defect-status').textContent = `${imported.length}개 행 추가 완료. 가상 예시 ${parsed.length - real.length}개 행 제외, 원본 반영 대기 ${real.length - eligible.length}개 행 제외, 이미 연계/가져온 기록 ${eligible.length - imported.length}개 행 제외.`;
     } catch (error) { byId('defect-status').textContent = String(error.message || error); }
     input.value = '';
   });
   byId('defect-summary-export').addEventListener('click', () => {
-    const valid = state.defects.map(validDefect).filter(Boolean);
+    const valid = mergedDefects.valid;
     const rows = [['분석', '구분', '검사 제품수', '불합격 제품수', '불량률(%)', '유형 건수', '유형 비중(%)', '누적 비중(%)']];
     for (const item of paretoRows(valid)) rows.push(['불량유형', item.label, '', '', '', item.value, item.share, item.cumulative]);
     for (const [name, factor] of [['시계열', byId('defect-period').value], ['층별분석', byId('defect-factor').value]]) {
@@ -543,10 +565,22 @@
   });
   window.addEventListener('afterprint', () => { if (printState) printState.forEach(({ detail, open }) => { detail.open = open; }); printState = undefined; });
 
-  renderDefectRecords();
   renderDefectExample();
   renderCauses();
   renderSkillTable();
   renderSkillExample();
   renderReadiness();
+  renderDefectRecords();
+  linkedCsv.skills = proposalDiagnosis.skillRows(fieldSnapshot);
+
+  function refreshFieldLink() {
+    fieldSnapshot = diagnosisLink.read();
+    renderDefectResults();
+    linkedCsv.skills = proposalDiagnosis.skillRows(fieldSnapshot);
+  }
+  window.addEventListener('storage',event => { if (event.key === diagnosisLink.storageKey || event.key === null) refreshFieldLink(); });
+  window.addEventListener('pageshow',event => { if (event.persisted) refreshFieldLink(); });
+  for (const [id,key,name] of [['linked-weld-export','weld','용접실적'],['linked-trace-export','trace','접합부추적'],['linked-skill-export','skills','역량평가'],['linked-factory-export','factory','사업준비']]) {
+    byId(id).addEventListener('click',() => downloadCsv(`녹원_현장연계_${name}.csv`, linkedCsv[key]));
+  }
 })();

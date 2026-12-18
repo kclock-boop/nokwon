@@ -8,7 +8,7 @@ const fieldDiagnosis = {
     {
       id: 'welding', no: '01', title: '용접불량개선', subtitle: '기공·크랙·누설과 반복 불량의 발생 경위 및 조건을 추적합니다.',
       path: '품번·LOT 선정 → 용접 접합부/작업 이력 → 검사·부적합 기록 → 4M·환경 비교 → 재검증 계획',
-      analysis: 'proposal-analysis.html#defect', analysisLabel: '용접불량 분석·파레토 입력표',
+      analysis: 'proposal-analysis.html?v=linked-01#linked-weld', analysisLabel: '자동 연계 용접실적·불량률 확인 →',
       checks: [
         ['W01', '자료 범위', '대표 품목·공정 경로', '건설중장비·방산·선박용 등 품목별 공정경로와 대표 품번을 확인. 고압배관 외주와 내부 작업을 구분.', '품번·도면 목록, 생산계획·공정경로, 외주이력'],
         ['W02', '자료 범위', '불량률 집계 기준', '최초 검사 제품수와 불합격 제품수, 재검사·복수결함 여부를 구분. 소·대형 배관별 용접 포인트와 접합부 분모 확인.', '최근 검사·부적합·재작업 원장, 집계 기준'],
@@ -28,21 +28,21 @@ const fieldDiagnosis = {
         ['W16', '검사·원인 검증', '개선 및 효과 검증 계획', '개선 후보의 품질 승인·실측 기준·담당자를 합의하고 동일 분모로 최초검사 불량률과 재작업량을 후속 측정.', '원인 검증표, 개선조치 기록, 비교기간·표본 계획'],
       ],
       forms: [
-        { id: 'weld-summary', title: '01-A 용접·검사 실적 집계표', unit: '동일 검사일·품번·LOT·용접 조건·작업자·검사 기준으로 묶은 집계 1행', hint: '검사제품수·불합격 제품수를 중복 없이 기입하고 결함유형은 복수 건수를 기록합니다. CSV를 기존 용접불량 분석 화면에 추가할 수 있습니다. 같은 집계는 한 번만 가져오세요.', transfer: ['proposal-analysis.html#defect', '용접불량 분석 CSV 추가 화면'], fields: [
+        { id: 'weld-summary', title: '01-A 용접·검사 실적 집계표', unit: '동일 검사일·품번·LOT·용접 조건·작업자·검사 기준으로 묶은 집계 1행', hint: '검사제품수·불합격 제품수를 중복 없이 기입하고 결함유형은 복수 건수를 기록합니다. 검사일·품번·LOT와 정상적인 집계 수량이 모두 입력되면 기존 용접불량 분석 화면에 자동 반영됩니다. 같은 집계의 CSV를 다시 가져올 필요가 없습니다.', transfer: ['proposal-analysis.html?v=linked-01#defect-results', '자동 연계된 용접불량 분석 결과 →'], fields: [
           ['date','검사 일자','date'], ['product','품목·품번','text'], ['lot','작업지시·LOT','text'],
           ['material','모재','select',['강재','알루미늄','스테인리스','기타','미확인']], ['method','용접방식','select',['수동 TIG','자동 TIG','로봇 TIG','CO₂/MAG','기타','미확인']], ['position','작업 구분·용접 자세','text'],
           ['equipment','설비코드','text'], ['operator','작업자 코드','text'], ['shift','교대·시간대','text'], ['wps','WPS·프로그램 참조','text'], ['temperature','온도(℃)','decimal'], ['humidity','상대습도(%)','percent'], ['wind','풍속(m/s)','nonnegative'], ['consumable','용접재료 LOT','text'], ['storage','소모재 보관 확인','select',['기준 준수','추가 확인','개선 필요','미확인']],
-          ['inspected','검사 대상 제품수','count'], ['rejects','용접 불합격 제품수','count'], ['porosity','기공 건수','count'], ['crack','크랙 건수','count'], ['leak','누설 건수','count'], ['other','기타 결함 건수','count'], ['memo','검사 기준·환경·원인 가설·증빙','textarea','측정 시각·위치·기기, 최초 검사 기준, 자료 번호 등'],
+          ['inspectionBasis','검사 기준·집계 구분','text','예: 최초검사 / 검사성적서 또는 구분번호'], ['inspected','검사 대상 제품수','count'], ['rejects','용접 불합격 제품수','count'], ['porosity','기공 건수','count'], ['crack','크랙 건수','count'], ['leak','누설 건수','count'], ['other','기타 결함 건수','count'], ['memo','검사 기준·환경·원인 가설·증빙','textarea','측정 시각·위치·기기, 최초 검사 기준, 자료 번호 등'],
         ] },
-        { id: 'weld-trace', title: '01-B 개별 용접 접합부·불량 추적표', unit: '개별 불량 또는 비교용 정상 접합부 1건', hint: '접합부 ID, 검사성적서, 자재·환경·설비 이력을 연결합니다. 원인은 가설·검증·확정 상태로 구분해 기록합니다.', fields: [
-          ['date','발생/검사 일자','date'], ['id','품번·작업지시·LOT','text'], ['point','제품번호·접합부 ID/위치','text'], ['material','모재·두께·자재 LOT','text'], ['process','용접방식·작업 구분/자세','text'], ['operator','작업자 코드·교대','text'], ['equipment','설비·치구·WPS·프로그램','text'], ['input','소모재 LOT·표면/보관 확인','text'], ['environment','온도·습도·풍속·측정 시각/위치','text'], ['result','최초 판정','select',['합격','불합격','미확인']], ['type','결함유형·발견시점·위치','text'], ['proof','승인 검사방법·성적서·사진 참조','textarea'], ['hypothesis','가설·검증상태 및 근거','textarea'], ['action','부적합 조치·재시험 결과·승인','textarea'], ['owner','추적 담당·기한','text'],
+        { id: 'weld-trace', title: '01-B 개별 용접 접합부·불량 추적표', unit: '개별 불량 또는 비교용 정상 접합부 1건', hint: '접합부 ID, 검사성적서, 자재·환경·설비 이력을 연결합니다. 검사일·품번·LOT를 집계표와 동일하게 입력하면 분석 화면에서 해당 집계 후보를 자동 확인합니다. 원인은 가설·검증·확정 상태로 구분합니다.', fields: [
+          ['date','집계와 동일한 검사 일자','date'], ['product','품번 (집계표와 동일)','text'], ['lot','작업지시·LOT (집계표와 동일)','text'], ['id','기존 품번·작업지시·LOT 메모','text'], ['point','제품번호·접합부 ID/위치','text'], ['material','모재·두께·자재 LOT','text'], ['process','용접방식·작업 구분/자세','text'], ['operatorCode','작업자 코드 (집계 대조용)','text'], ['operator','작업자 코드·교대 메모','text'], ['equipmentCode','설비코드 (집계 대조용)','text'], ['equipment','설비·치구·WPS·프로그램','text'], ['input','소모재 LOT·표면/보관 확인','text'], ['environment','온도·습도·풍속·측정 시각/위치','text'], ['result','최초 판정','select',['합격','불합격','미확인']], ['category','결함유형 구분','select',['기공','크랙','누설','복합','기타','미확인']], ['type','결함유형·발견시점·위치','text'], ['proof','승인 검사방법·성적서·사진 참조','textarea'], ['hypothesis','가설·검증상태 및 근거','textarea'], ['action','부적합 조치·재시험 결과·승인','textarea'], ['owner','추적 담당·기한','text'],
         ] },
       ],
     },
     {
       id: 'workforce', no: '02', title: '인력역량분석', subtitle: '직무·소재·작업 자세별 기능을 관찰하고 숙련도, 교육 격차와 다기능화 가능성을 확인합니다.',
       path: '직무·자격 범위 확인 → 동일 작업 관찰 → 역량평가 → 교육·교차훈련 → 재평가',
-      analysis: 'proposal-analysis.html#skill-matrix', analysisLabel: '직무별 목표·숙련도 매트릭스',
+      analysis: 'proposal-analysis.html?v=linked-01#linked-skills', analysisLabel: '자동 연계 역량평가 확인 →',
       checks: [
         ['P01', '직무·자격', '인원·직무 분류', '작업자 관리코드 기준으로 조립·가접, 수동 TIG, 로봇·자동 TIG, 검사, 숙련 지도 직무 및 교대 운영 확인.', '익명 직무분류표, 교대·인원 배치표'],
         ['P02', '직무·자격', '승인 작업·자격 범위', '품목·재질·용접방식·자세별 승인 작업 범위, 자격 유효 여부와 담당업무 일치 확인.', '승인 작업자 목록, 자격·교육 이력 참조번호'],
@@ -63,15 +63,15 @@ const fieldDiagnosis = {
         { id: 'worker-roster', title: '02-A 작업자별 직무·승인범위 조사표', unit: '작업자 코드별 직무·승인 작업 조합 1행', hint: '이름 대신 회사 내부 관리용 코드를 사용합니다. 자격증 원본 및 개인정보는 기업 내부에서 확인합니다.', fields: [
           ['date','확인일','date'], ['worker','작업자 코드','text'], ['role','직무','select',['수동 TIG 용접','배관 조립·가접','로봇·자동 TIG','품질·검사','숙련 지도·지원','기타']], ['shift','교대·소속 공정','text'], ['task','승인 작업명·품목','text'], ['material','승인 소재·작업 자세/포인트','text'], ['equipment','사용 설비·용접방식','text'], ['qualification','자격/승인 참조·유효 여부','text'], ['experience','해당 업무 경험·수행 이력','text'], ['backup','대체 가능 업무·인수인계','text'], ['training','이수 교육·추가 필요 역량','textarea'], ['proof','확인 근거 및 현장 담당','textarea'],
         ] },
-        { id: 'worker-observation', title: '02-B 작업자별 역량 관찰·교육 재평가표', unit: '작업자 코드 × 평가 역량 × 관찰 작업 1행', hint: '각 작업자에 대해 8개 역량별로 관찰 근거를 기록하고 필요한 교육 후 동일 직무·기준으로 재평가합니다. 자격 또는 승인 여부와 관찰 평가를 구분하며 결과는 숙련도 매트릭스에 반영합니다.', transfer: ['proposal-analysis.html#skill-example','직무별 목표·1~4단계 평가기준 보기'], fields: [
-          ['date','평가일','date'], ['worker','작업자 코드','text'], ['role','직무·승인 작업범위','text'], ['skill','평가 역량','select',['도면·WPS','자재·소모재','조립·가접','수동 TIG','로봇·자동 TIG','검사·불량','실적·이력','교육·개선']], ['product','품번·작업자세·설비','text'], ['condition','작업조건·난이도·평가 기준','text'], ['target','직무 목표수준','select',['1','2','3','4','미해당']], ['level','관찰 평가수준','select',['1','2','3','4','미평가','미해당']], ['evidence','관찰 행동·검사 결과·증빙번호','textarea'], ['assessor','평가 담당(코드/부서)','text'], ['gap','보완 역량·교육 내용','textarea'], ['mentor','교육 담당·실습 승인 범위','text'], ['due','교육/재평가 예정일','date'], ['review','재평가일·수준·동일 기준·증빙','textarea'],
+        { id: 'worker-observation', title: '02-B 작업자별 역량 관찰·교육 재평가표', unit: '작업자 코드 × 평가 역량 × 관찰 작업 1행', hint: '각 작업자에 대해 8개 역량별로 관찰 근거를 기록하고 필요한 교육 후 동일 직무·기준으로 재평가합니다. 자격 또는 승인 여부와 관찰 평가를 구분하며 결과는 기존 인력역량 분석 화면의 현장 연계 매트릭스에서 자동 집계됩니다.', transfer: ['proposal-analysis.html?v=linked-01#skill-example','직무별 목표·1~4단계 평가기준 보기'], fields: [
+          ['date','평가일','date'], ['worker','작업자 코드','text'], ['role','직무·승인 작업범위','text'], ['skill','평가 역량','select',['도면·WPS','자재·소모재','조립·가접','수동 TIG','로봇·자동 TIG','검사·불량','실적·이력','교육·개선']], ['product','품번·작업자세·설비','text'], ['condition','작업조건·난이도·평가 기준','text'], ['target','직무 목표수준','select',['1','2','3','4','미해당']], ['level','관찰 평가수준','select',['1','2','3','4','미평가','미해당']], ['evidence','관찰 행동·검사 결과·증빙번호','textarea'], ['assessor','평가 담당(코드/부서)','text'], ['gap','보완 역량·교육 내용','textarea'], ['mentor','교육 담당·실습 승인 범위','text'], ['due','교육/재평가 예정일','date'], ['reviewDate','실제 재평가일','date'], ['reviewLevel','재평가수준','select',['1','2','3','4','미평가','미해당']], ['review','재평가일·수준·동일 기준·증빙','textarea'],
         ] },
       ],
     },
     {
       id: 'factory', no: '03', title: '스마트공장사업 연계', subtitle: '보유 TIG 설비·기존 시스템·현장 요구를 확인하여 반자동화와 데이터 연계의 실현 가능성을 검토합니다.',
       path: '기존 구축 이력·업무 조사 → 설비/데이터 조사 → 요구사항·KPI → 공급사 검증 → 2027년 사업계획 협의',
-      analysis: 'proposal-analysis.html#smart-factory', analysisLabel: '스마트공장사업 연계 확인표',
+      analysis: 'proposal-analysis.html?v=linked-01#linked-factory', analysisLabel: '자동 연계 스마트공장 준비자료 확인 →',
       checks: [
         ['S01', '사업·현행 시스템', '공식 수준·수혜이력', '회의에서 언급된 구축수준을 공식 수준확인서 및 기존 지원·완료 자료로 대조.', '수준확인 자료, 수행/완료보고서, 지원이력'],
         ['S02', '사업·현행 시스템', '2027년 사업 추진 의사·신청 유형', '당해 공식 공고 기준 지원요건, 일정, 중복지원·수혜이력, 기업 부담 및 추진책임 검토.', '공고문, 지원사업 확인자료, 경영진 협의록'],

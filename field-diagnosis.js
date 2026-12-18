@@ -1,10 +1,10 @@
 (() => {
-  const storageKey = 'nokwon:field-diagnosis:01';
+  const storageKey = diagnosisLink.storageKey;
   const statuses = { pending: '미점검', ok: '확인 완료', issue: '개선 필요', request: '자료 요청', na: '해당 없음' };
   const checkFields = [['status','판정','select',Object.entries(statuses)], ['evidence','확인 결과·증빙','textarea','자료명·문서번호·관찰 결과'], ['action','요청 자료·개선 조치','textarea','추가 확인 내용 및 후속조치'], ['owner','담당 부서/코드','text','담당'], ['due','기한','date']];
   const state = { visit: {}, checks: {}, forms: {} };
   const byId = id => document.getElementById(id);
-  const filled = record => Object.values(record || {}).some(value => String(value ?? '').trim() !== '');
+  const filled = diagnosisLink.filled;
   try {
     const stored = JSON.parse(localStorage.getItem(storageKey) || '{}') || {};
     for (const key of Object.keys(state)) if (stored[key] && typeof stored[key] === 'object') state[key] = stored[key];
@@ -90,18 +90,6 @@
     const scope = sections.length === 1 ? sections[0].title : '3대제안';
     downloadCsv(`녹원_${scope}_현장진단_${state.visit.date || '미정'}`,rows);
   }
-  function recordMessage(form, row) {
-    if (form.id !== 'weld-summary' || !filled(row)) return '';
-    const count = key => row[key] !== undefined && row[key] !== '' && Number.isSafeInteger(Number(row[key])) && Number(row[key]) >= 0;
-    if (!count('inspected') || Number(row.inspected) === 0 || !count('rejects')) return '분석용: 검사 대상 제품수(1개 이상)와 불합격 제품수를 입력하세요.';
-    if (Number(row.rejects) > Number(row.inspected)) return '분석용: 불합격 제품수는 검사 대상 제품수를 초과할 수 없습니다.';
-    const types = ['porosity','crack','leak','other'];
-    if (types.some(key => row[key] && !count(key))) return '분석용: 결함 건수는 0 이상의 정수로 기록하세요.';
-    if (Number(row.rejects) === 0 && types.some(key => Number(row[key]) > 0)) return '분석용: 불합격 제품수 0개 및 결함 건수의 집계 기준을 확인하세요.';
-    if (row.humidity && (Number(row.humidity) < 0 || Number(row.humidity) > 100)) return '분석용: 상대습도는 0~100% 값을 확인하세요.';
-    if (row.wind && Number(row.wind) < 0) return '분석용: 풍속은 0 이상의 값을 확인하세요.';
-    return `분석용 수량 확인 · 불량률 ${(Number(row.rejects) / Number(row.inspected) * 100).toLocaleString('ko-KR',{maximumFractionDigits:3})}%`;
-  }
   function renderForm(form, parent) {
     if (!Array.isArray(state.forms[form.id]) || !state.forms[form.id].length) state.forms[form.id] = [{}];
     const card = document.createElement('section'); card.className = 'data-form'; card.id = form.id;
@@ -112,8 +100,26 @@
     }
     const rows = card.querySelector('.data-records');
     const headers = form.fields.map(([,label]) => label);
+    const weldSummary = form.id === 'weld-summary';
+    let migrated = false;
+    if (weldSummary) for (const row of state.forms[form.id].filter(filled)) { if (!row._linkId) { row._linkId = diagnosisLink.fieldId(); migrated = true; } }
+    if (migrated) save();
     const source = () => state.forms[form.id];
-    const countRecords = () => card.querySelector('.data-count').textContent = `작성 기록 ${source().filter(filled).length}건`;
+    function updateCounts() {
+      const count = source().filter(filled).length;
+      const display = card.querySelector('.data-count');
+      display.textContent = `작성 기록 ${count}건`;
+      if (!weldSummary) return;
+      const merged = diagnosisLink.weldMerge(state);
+      display.textContent += ` · 자동 반영 ${merged.accepted.length}건 · 확인 대기/중복 ${count - merged.accepted.length}건`;
+      const results = new Map(merged.linked.map(entry => [entry.record,entry]));
+      for (const [index,row] of source().entries()) {
+        const message = rows.children[index]?.querySelector('.record-message');
+        if (!message) continue;
+        const entry = results.get(row);
+        message.textContent = entry ? entry.status + (entry.result ? ` · 불량률 ${(entry.result.rejects / entry.result.inspected * 100).toLocaleString('ko-KR',{maximumFractionDigits:3})}%` : '') : '';
+      }
+    }
     function renderRows() {
       rows.replaceChildren();
       for (const [index,row] of source().entries()) {
@@ -124,10 +130,10 @@
         function updateRow() {
           const identity = row.product || row.worker || row.asset || row.id || row.code || '';
           title.textContent = `기록 ${index + 1}${identity ? ' · ' + identity : ''}${filled(row) ? '' : ' · 미입력'}`;
-          message.textContent = recordMessage(form,row); countRecords();
+          updateCounts();
         }
         for (const definition of form.fields) {
-          fields.append(makeField(definition,row[definition[0]],(key,value) => { row[key] = value; updateRow(); }));
+          fields.append(makeField(definition,row[definition[0]],(key,value) => { row[key] = value; if (weldSummary && filled(row) && !row._linkId) row._linkId = diagnosisLink.fieldId(); updateRow(); }));
         }
         const controls = document.createElement('div'); controls.className = 'field-controls';
         const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'secondary-button'; remove.textContent = '이 기록 삭제';
@@ -140,7 +146,11 @@
     }
     card.querySelector('[data-add]').addEventListener('click',() => { source().push({}); save(); renderRows(); rows.lastElementChild.querySelector('input,select,textarea').focus({preventScroll:true}); rows.lastElementChild.scrollIntoView({block:'nearest'}); });
     card.querySelector('[data-template]').addEventListener('click',() => downloadCsv(`녹원_${form.title.replace(' ','_')}_빈양식`,[headers]));
-    card.querySelector('[data-export]').addEventListener('click',() => downloadCsv(`녹원_${form.title.replace(' ','_')}_${state.visit.date || '미정'}`,[headers, ...source().filter(filled).map(row => form.fields.map(([key]) => row[key] ?? ''))]));
+    card.querySelector('[data-export]').addEventListener('click',() => {
+      const results = weldSummary ? new Map(diagnosisLink.weldMerge(state).linked.map(entry => [entry.record,entry.status])) : new Map();
+      const values = source().filter(filled).map(row => [...form.fields.map(([key]) => row[key] ?? ''), ...(weldSummary ? [row._linkId || '',results.get(row) || ''] : [])]);
+      downloadCsv(`녹원_${form.title.replace(' ','_')}_${state.visit.date || '미정'}`,[[...headers, ...(weldSummary ? [diagnosisLink.recordIdHeader,'반영상태'] : [])],...values]);
+    });
     parent.append(card); renderRows();
   }
   function renderSection(section) {
