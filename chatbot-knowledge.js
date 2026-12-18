@@ -32,6 +32,11 @@ const secondMeetingTopics = [
 
 const meetingTopics = [
   {
+    terms: /자료\s*수집|3\s*대.*(?:진단|체크리스트)|용접.*(?:체크리스트|현장\s*진단)|역량.*(?:체크리스트|현장\s*진단)|사업.*체크리스트/u,
+    paragraphs: ['기업 요청사항 메뉴의 3대 제안 현장진단·자료수집에서 용접불량개선 16개, 인력역량분석 14개, 스마트공장사업 연계 13개 체크리스트를 확인할 수 있습니다. 분야별 2종 자료수집 양식에 현장 기록을 입력하고 CSV로 저장하거나 PDF로 인쇄합니다.'],
+    links: [['전체 현장진단·자료수집', 'field-diagnosis.html'], ['용접불량개선', 'field-diagnosis.html#welding'], ['인력역량분석', 'field-diagnosis.html#workforce'], ['스마트공장사업 연계', 'field-diagnosis.html#factory']],
+  },
+  {
     terms: /3\s*대\s*제안|3\s*가지\s*제안|용접\s*불량.*분석|인력\s*역량|숙련도\s*분석|스마트공장\s*사업\s*연계|파레토|시계열/u,
     paragraphs: ['녹원의 3대 개선 제안은 용접불량개선, 인력역량분석, 스마트공장사업 연계입니다. 용접불량은 기공·크랙·누설 등의 유형과 작업·환경 조건별 불량률을 분석하고, 인력역량은 직무별 숙련도와 목표 격차를 확인하며, 사업 연계는 기존 시스템·설비·품질데이터 및 공식 수준확인 등의 준비도를 검토합니다.'],
     links: [['3대 개선 제안 분석자료', 'proposal-analysis.html'], ['용접불량 분석 작성 예시', 'proposal-analysis.html#defect-example'], ['용접불량 원인 검증표', 'proposal-analysis.html#cause-verification'], ['작업자별 역량평가 예시', 'proposal-analysis.html#skill-example'], ['사업 연계 개선방안', 'proposal-analysis.html#factory-example']],
@@ -91,7 +96,7 @@ const meetingTopics = [
 function getChatReply(question, previousTopic) {
   const followup = /^(출처|자세히|정리|예시|다시)/u.test(question.trim());
   const terms = question.toLowerCase();
-  const topics = /일지|증빙|공급사|공급기업|후보사|업체선정|rfi|rfp|poc|as[\s-]?is|to[\s-]?be|기업\s*요청|요구사항|사업계획서|구축\s*계획서|사업비|개선\s*목표|용접.*(?:예시|요청|분석)|표면처리|3\s*대\s*제안|3\s*가지\s*제안|인력\s*역량|숙련도\s*분석|스마트공장\s*사업\s*연계|파레토|시계열/u.test(terms)
+  const topics = /자료\s*수집|체크리스트|일지|증빙|공급사|공급기업|후보사|업체선정|rfi|rfp|poc|as[\s-]?is|to[\s-]?be|기업\s*요청|요구사항|사업계획서|구축\s*계획서|사업비|개선\s*목표|용접.*(?:예시|요청|분석)|표면처리|3\s*대\s*제안|3\s*가지\s*제안|인력\s*역량|숙련도\s*분석|스마트공장\s*사업\s*연계|파레토|시계열/u.test(terms)
     ? meetingTopics
     : secondMeeting ? [...secondMeetingTopics, ...meetingTopics] : /2\s*(차|회차)/u.test(terms) ? [secondMeetingTopics[0], ...meetingTopics] : meetingTopics;
   const topic = (followup && previousTopic) || topics.find(({ terms }) => terms.test(question.toLowerCase()));
