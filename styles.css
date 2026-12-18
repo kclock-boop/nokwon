@@ -1117,12 +1117,50 @@ label.agenda-check-item, .agenda-check-item label { cursor: pointer; }
 .requirement-print-value { display: none; }
 .requirements-bottom { margin-top: 12px; }
 .requirements-bottom a { display: inline; margin: 0; font-size: inherit; }
+.requirements-memo a { display: inline; margin: 0; }
+.requirement-example-box, .requirement-request-example, .requirement-kpi-example { margin: 8px 0 11px; border-radius: 6px; padding: 9px 10px; border: 1px solid #c9dce9; background: #fff; }
+.requirement-example-box strong, .requirement-request-example strong, .requirement-kpi-example h4 { display: block; color: #205688; font-size: 13px; font-weight: 850; margin: 0 0 4px; }
+.requirement-example-box p, .requirement-request-example p { color: var(--ink); font-size: 13px; line-height: 1.65; overflow-wrap: anywhere; }
+.requirement-to-be .requirement-example-box { border-color: #bddfd5; }
+.requirement-to-be .requirement-example-box strong { color: var(--teal); }
+.requirement-request-example { border-color: #c4ded5; background: #f2f9f6; }
+.requirement-request-example strong { color: var(--teal); }
+.requirements-library .requirement-kpi-example dl > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 7px; }
+.requirements-library .requirement-kpi-example dd { font-size: 12px; font-weight: 600; line-height: 1.6; }
+.requirement-load-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 13px; }
+.requirement-load-actions > span { color: var(--teal); font-size: 12px; }
+.welding-focus-label { display: inline-block; font-size: 11px; font-weight: 850; white-space: nowrap; color: #81570a; background: #fff1ce; border: 1px solid #ead597; border-radius: 5px; padding: 2px 5px; margin-left: 3px; }
+.welding-detail { border: 1px solid #b4cdda; border-radius: 8px; margin-top: 14px; background: #f4f8fb; }
+.welding-detail > summary { cursor: pointer; padding: 10px 12px; font-size: 14px; font-weight: 850; color: #205688; }
+.welding-detail-body { padding: 0 12px 12px; }
+.welding-equipment { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin-bottom: 8px; }
+.welding-equipment figure { margin: 0; background: white; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.welding-equipment img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: contain; background: #f4f7f9; }
+.welding-equipment figcaption { display: grid; gap: 3px; padding: 8px; line-height: 1.45; }
+.welding-equipment figcaption strong { font-size: 12px; color: var(--ink); }
+.welding-equipment figcaption span { font-size: 11px; color: var(--muted); }
+.welding-detail-row { border: 1px solid var(--line); background: #fff; border-radius: 7px; padding: 10px; margin-top: 8px; }
+.welding-detail-row h4 { color: #205688; font-size: 14px; margin: 0 0 7px; }
+.welding-detail-comparison { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px; }
+.welding-detail-comparison > div { background: #eef3f8; border-radius: 5px; padding: 8px; }
+.welding-detail-comparison > div + div { background: #eaf5f1; }
+.welding-detail-comparison strong, .welding-detail-request strong, .welding-detail-kpi strong { display: block; color: #205688; font-size: 12px; font-weight: 850; }
+.welding-detail-comparison > div + div strong, .welding-detail-request strong { color: var(--teal); }
+.welding-detail-comparison p, .welding-detail-request, .welding-detail-kpi { color: var(--ink); font-size: 12px; line-height: 1.65; margin: 3px 0; overflow-wrap: anywhere; }
+.welding-detail-request, .welding-detail-kpi { margin-top: 8px; }
+.welding-poc { margin-top: 10px; border: 1px solid #c4ded5; background: #eef7f4; border-radius: 7px; padding: 10px 12px; color: var(--ink); font-size: 13px; line-height: 1.65; }
+.welding-poc ol { padding-inline-start: 20px; margin: 5px 0; }
+.welding-poc li + li { margin-block-start: 3px; }
+.welding-poc a { display: inline; margin: 0; }
 @media (max-width: 700px) {
   .requirement-comparison { grid-template-columns: 1fr; }
   .requirement-fields { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .requirement-card > summary { flex-wrap: wrap; gap: 5px; }
   .requirement-name { flex-basis: 100%; }
   .requirement-body { padding: 9px; }
+  .welding-equipment { grid-template-columns: 1fr; }
+  .welding-detail-comparison { grid-template-columns: 1fr; }
+  .requirements-library .requirement-kpi-example dl > div { grid-template-columns: 1fr; gap: 3px; }
 }
 @media print {
   #requirements { display: none; }
@@ -1130,7 +1168,7 @@ label.agenda-check-item, .agenda-check-item label { cursor: pointer; }
   body.requirements-print #main > :not(.home-content), body.requirements-print .home-content > :not(#requirements) { display: none !important; }
   body.requirements-print #requirements { display: block !important; padding: 0; margin: 0; border: 0; }
   .requirements-print :is(.requirements-controls, #requirements-storage, #requirements-empty, .requirements-bottom) { display: none !important; }
-  .requirements-print .requirement-card { break-inside: avoid; }
+  .requirements-print .requirement-card { break-inside: auto; }
   .requirements-print .requirement-card::details-content { content-visibility: visible !important; }
   .requirements-print .requirement-body { padding: 2mm; }
   .requirements-print .requirement-card > summary { min-height: 0; padding: 2mm; }
@@ -1141,4 +1179,9 @@ label.agenda-check-item, .agenda-check-item label { cursor: pointer; }
   .requirements-print .requirement-comparison section { padding: 2mm; }
   .requirements-print .requirement-fields { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 2mm; }
   .requirements-print .requirement-body label, .requirements-print .requirement-guide { font-size: 9pt; }
+  .requirements-print :is(.requirement-load-actions, #requirements-example-status) { display: none !important; }
+  .requirements-print .requirement-example-box, .requirements-print .requirement-request-example, .requirements-print .requirement-kpi-example, .requirements-print .welding-equipment, .requirements-print .welding-detail-row { break-inside: avoid; }
+  .requirements-print .welding-detail::details-content { content-visibility: visible !important; }
+  .requirements-print .welding-equipment { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .requirements-print .welding-detail-comparison { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
