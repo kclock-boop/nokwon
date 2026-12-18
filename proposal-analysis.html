@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="㈜녹원 컨설팅 3대 개선 제안 · 용접불량개선, 인력역량분석, 스마트공장사업 연계">
+  <title>3대 개선 제안 분석 | ㈜녹원</title>
+  <link rel="stylesheet" href="business-plan.css?v=2">
+  <link rel="stylesheet" href="proposal-analysis.css?v=1">
+  <script src="proposal-analysis.js?v=1" defer></script>
+</head>
+<body>
+  <header class="plan-navbar"><div class="plan-wrap plan-navbar-inner"><a class="plan-brand" href="index.html">㈜녹원 <span>스마트공장 컨설팅</span></a><nav aria-label="회의자료"><a href="meeting-02.html">2차 회의</a><a href="meeting-02.html#requirements">기업 요청사항</a><a href="business-plan-2027.html">2027년 사업계획서</a></nav><button type="button" class="plan-button" id="proposal-print">분석자료 인쇄 / PDF</button></div></header>
+  <main class="plan-wrap" id="proposal-analysis">
+    <header class="plan-cover"><div class="plan-cover-copy"><p class="plan-eyebrow">경남형 스마트공장 컨설팅 · 기업 제안사항 분석</p><h1>녹원 3대 개선 제안<br>현장 분석 및 실행계획</h1><p class="plan-project-title">용접불량 원인 검증 → 인력 숙련도 개선 → 스마트공장 구축사업 연계</p><p class="plan-cover-meta">㈜녹원 · 컨설턴트 김정배, 강사회</p></div><figure><img src="assets/company/welding-operation.webp" width="1031" height="499" alt="녹원 배관 조립·용접 작업"><figcaption>녹원 공개 카탈로그 배관 용접 작업</figcaption></figure></header>
+    <div class="proposal-grid">
+      <a class="proposal-overview-card" href="#defect"><span>제안 01</span><strong>용접불량개선</strong><p>유형·시계열·소재·설비·환경·작업자별 차이를 확인하고 반복 불량의 원인과 개선 대안을 검증</p><small>산출물 · 불량 분석표, 파레토, 원인 검증 및 개선계획</small></a>
+      <a class="proposal-overview-card" href="#workforce"><span>제안 02</span><strong>인력역량분석</strong><p>직무·작업별 숙련도와 필요한 역량 차이를 확인하여 교육, 표준작업 및 작업 배치 개선 검토</p><small>산출물 · 숙련도 매트릭스, 역량 차이 및 육성계획</small></a>
+      <a class="proposal-overview-card" href="#smart-factory"><span>제안 03</span><strong>스마트공장사업 연계</strong><p>현장 개선 요구와 기존 스마트공장·설비 역량을 확인한 뒤 지원사업, 구축 범위 및 공급사 적격성 검토</p><small>산출물 · 준비도 확인표, 기능 요구사항 및 사업계획서(안)</small></a>
+    </div>
+    <p class="plan-note" id="analysis-storage" role="status">분석표에 입력한 내용은 현재 브라우저에 자동 저장됩니다. 회사의 실제 불량·인력 수치와 개인정보는 별도 원본 자료로 확인하고 작업자 이름 대신 관리용 코드로 입력합니다. 미확인 수치를 임의 산정하지 않습니다.</p>
+    <nav class="plan-toc" aria-label="제안별 분석 이동"><a href="#defect">01 용접불량</a><a href="#defect-results">불량 분석 결과</a><a href="#workforce">02 인력역량</a><a href="#skill-matrix">숙련도 매트릭스</a><a href="#smart-factory">03 스마트공장사업 연계</a><a href="#actions">종합 추진과제</a></nav>
+
+    <section class="plan-section" id="defect">
+      <h2><span>01</span> 용접불량개선</h2>
+      <p>기공·크랙·누설 등의 반복 불량 발생 원인을 검증합니다. 1차 회의의 생산량·불량 건수와 용접 비중은 집계 기간 및 분모 확인 후 기준자료로 활용합니다. 양산 검사 기준과 승인 용접절차는 유지하며 품질·생산 담당자와 개선을 협의합니다.</p>
+      <div class="analysis-flow" aria-label="불량 개선 분석 절차"><span>검사·용접 실적 수집</span><b>→</b><span>불량유형 파레토</span><b>→</b><span>시계열·층별 비교</span><b>→</b><span>원인 가설 검증</span><b>→</b><span>표준 개선·효과 확인</span></div>
+      <h3>원인 확인용 4M·환경 변수 분석표</h3>
+      <div class="plan-table-wrap"><table class="plan-table"><thead><tr><th>구분</th><th>현장에서 확인할 사항</th><th>필요 자료 및 검증 방법</th></tr></thead><tbody>
+        <tr><th>인력(Man)</th><td>작업자별 조립·가접·수동/자동 TIG 경험, 교대·생산부담, 표준작업 이행</td><td>익명 작업자 코드·작업시간·숙련도 기록과 동일 품목·설비·조건별 불량률 비교</td></tr>
+        <tr><th>설비(Machine)</th><td>기존 로봇 TIG·자동 TIG 설비, 토치·보호가스 공급계통, 지그·정렬 상태</td><td>설비코드, 점검·정비 이력, 프로그램 및 알람 기록, 현장 상태 확인</td></tr>
+        <tr><th>자재(Material)</th><td>강재·알루미늄 등 모재 구분, 재질·두께, 오염·표면처리 및 용접재료 보관</td><td>모재 및 소모재 LOT·성적서, 보관·불출 기록, 적용 절차서. 소재별로 분리 분석</td></tr>
+        <tr><th>방법(Method)</th><td>도면·승인 용접절차(WPS), 접합 형상·가접·용접자세, 실제 수집 가능한 작업조건 및 검사 기준</td><td>품번·개정번호·WPS 참조와 용접·검사·재작업 이력 대조</td></tr>
+        <tr><th>환경·측정</th><td>용접 위치별 온도·상대습도·풍속 및 표면 상태, 검사방법·검사 기준 변경</td><td>동일 측정 위치·시각의 온습도·풍속 실측, 검사성적서·판정 근거, 조건별 검사대상 수 확보</td></tr>
+      </tbody></table></div>
+      <p class="plan-source">기공과 크랙 관련 원인 검토 참고자료 <a href="https://www.twi-global.com/technical-knowledge/job-knowledge/defects-imperfections-in-welds-porosity-042" target="_blank" rel="noopener">TWI 기공 발생 원인</a> · <a href="https://www.twi-global.com/technical-knowledge/faqs/faq-what-is-hot-cracking-solidification-cracking" target="_blank" rel="noopener">TWI 응고 균열</a> · <a href="https://www.twi-global.com/technical-knowledge/faqs/faq-how-many-flaws-can-i-expect-in-a-weld" target="_blank" rel="noopener">TWI 용접 결함의 영향 변수</a></p>
+      <p class="plan-note">습도·풍속·보관상태와 불량률의 차이는 원인 가설을 선정하기 위한 비교입니다. 품목·재질·용접방식·검사 기준 등 조건 차이를 함께 확인하고 승인된 용접절차와 품질 기준에 따라 원인을 검증합니다.</p>
+
+      <h3>용접·검사 데이터 입력표</h3>
+      <p class="analysis-caption">한 행은 동일 일자·품목·LOT·용접 조건·작업자와 검사 기준으로 묶은 집계 건입니다. 검사 대상 제품수 및 용접 불합격 제품수는 중복 제외, 유형별 건수는 동일 제품의 복수 결함을 포함할 수 있습니다.</p>
+      <div class="analysis-controls"><button type="button" class="plan-button" id="defect-add">+ 분석 데이터 추가</button><button type="button" class="secondary-button" id="defect-template">입력용 CSV 양식</button><label class="secondary-button analysis-file-label">CSV 자료 추가<input type="file" id="defect-import" accept=".csv,text/csv"></label><button type="button" class="secondary-button" id="defect-export">입력자료 CSV 저장</button></div>
+      <p class="analysis-caption" id="defect-status" role="status"></p>
+      <div id="defect-records" class="analysis-records"></div>
+
+      <h3 id="defect-results">불량 개선 분석 결과</h3>
+      <div class="analysis-metrics"><div><span>검사 대상 제품수</span><strong id="defect-inspected">미입력</strong></div><div><span>용접 불합격 제품수</span><strong id="defect-rejects">미입력</strong></div><div><span>용접 불량률</span><strong id="defect-rate">미입력</strong></div><div><span>분석 유효 데이터</span><strong id="defect-valid-count">0건</strong></div></div>
+      <div class="analysis-results-grid"><article class="analysis-result"><h4>불량유형 파레토</h4><p class="analysis-caption">유형별 결함 발생건수 기준 · 제품 불량률과 구분</p><div id="defect-pareto"></div></article><article class="analysis-result"><h4>시계열 불량률</h4><label class="analysis-inline">기간 구분 <select id="defect-period"><option value="day">일자별</option><option value="month">월별</option></select></label><div id="defect-trend"></div></article></div>
+      <article class="analysis-result factor-result"><h4>조건별 층별 분석</h4><label class="analysis-inline">비교 기준 <select id="defect-factor"><option value="product">대표 품목</option><option value="material">모재</option><option value="method">용접방식</option><option value="equipment">설비</option><option value="operator">작업자 코드</option><option value="shift">교대·시간대</option><option value="humidity">상대습도(10% 구간)</option><option value="wind">풍속(1m/s 구간)</option><option value="storage">소모재 보관</option></select></label><div id="defect-groups"></div><button type="button" class="secondary-button" id="defect-summary-export">분석결과 CSV 저장</button></article>
+      <p class="plan-note">불량률 = 불합격 제품수 ÷ 검사 대상 제품수 × 100. 비교 그룹별 분모가 다르므로 불량 건수만으로 판단하지 않습니다. 습도·풍속 구간은 데이터 집계용이며 승인 공정 기준이나 허용 한계가 아닙니다.</p>
+      <label class="analysis-note-field"><span>원인 가설·현장 검증·개선 대안 및 효과 확인 계획</span><textarea rows="5" data-analysis-note="defect" placeholder="상위 불량 유형, 반복되는 품목·조건, 확인할 증빙, 원인 검증 담당자, 개선 전후 비교 조건을 기재합니다."></textarea><span class="analysis-print-value" data-analysis-print></span></label>
+    </section>
+
+    <section class="plan-section" id="workforce">
+      <h2><span>02</span> 인력역량분석</h2>
+      <p>기존 수동 TIG 및 로봇·자동 TIG 작업, 조립·가접, 검사와 데이터 기록에 필요한 직무 역량을 구분합니다. 1차 회의의 생산 대응·숙련기능 향상 및 인력 운영 요구를 바탕으로 작업별 교육·표준·배치 개선 과제를 파악합니다.</p>
+      <div class="analysis-flow" aria-label="인력역량 분석 절차"><span>직무·작업 범위 정의</span><b>→</b><span>실제 수행 관찰·증빙</span><b>→</b><span>역량 매트릭스</span><b>→</b><span>교육·교차훈련 계획</span><b>→</b><span>재평가 및 확인</span></div>
+      <div class="plan-table-wrap"><table class="plan-table"><thead><tr><th>평가 영역</th><th>관찰 기준 및 증빙 예시</th></tr></thead><tbody><tr><th>도면·절차 및 자재</th><td>품번·도면 개정·승인 용접절차 이해, 모재와 용접재료의 식별 및 기록</td></tr><tr><th>조립·가접·용접 기능</th><td>지그·정렬·가접, 승인된 범위의 수동 TIG 작업, 작업품 및 품질 결과</td></tr><tr><th>로봇·자동용접</th><td>승인된 품목 프로그램·치구 교체, 설비 상태 확인, 실제 작업 및 현장 대응</td></tr><tr><th>품질·데이터·개선활동</th><td>검사기준 이해, 불량 대응·증빙, 작업지시·검사 이력 기록, 표준작업 교육과 개선활동</td></tr></tbody></table></div>
+      <h3 id="skill-matrix">작업자 역량 매트릭스</h3>
+      <p class="analysis-caption">평가수준은 1=교육·지원 필요, 2=지도하 수행, 3=독립 수행 가능(승인 범위), 4=지도·표준 개선 가능으로 구성한 내부 분석 기준입니다. 미평가와 미해당은 평균·격차에서 제외하며, 용접사 자격 및 승인 작업 범위는 별도의 실제 기록으로 확인합니다.</p>
+      <div class="analysis-legend"><span class="skill-level-1">1 교육 필요</span><span class="skill-level-2">2 지도하 수행</span><span class="skill-level-3">3 독립 수행</span><span class="skill-level-4">4 지도 가능</span></div>
+      <div class="analysis-controls"><button type="button" class="plan-button" id="skill-add">+ 작업자 추가</button><button type="button" class="secondary-button" id="skill-export">역량분석 CSV 저장</button></div>
+      <div class="plan-table-wrap skill-wrap"><table class="plan-table skill-table" id="skill-table"><thead id="skill-head"></thead><tbody id="skill-rows"></tbody></table></div>
+      <div class="analysis-metrics"><div><span>입력 작업자</span><strong id="skills-people">0명</strong></div><div><span>평가 완료 항목</span><strong id="skills-rated">0개</strong></div><div><span>목표 미달 항목</span><strong id="skills-gaps">0개</strong></div><div><span>교육지원 검토 인원</span><strong id="skills-training">0명</strong></div></div>
+      <h3>역량별 수준과 교육 필요 항목</h3><div id="skills-summary" class="analysis-result"></div>
+      <p class="plan-note">역량평가는 실제 작업 관찰과 자격·교육 기록을 근거로 진행합니다. 불량률은 작업자뿐 아니라 품목 난이도·재질·설비·작업 조건을 함께 비교하며 개인별 우열이나 보상을 자동 판단하는 기준으로 사용하지 않습니다.</p>
+      <label class="analysis-note-field"><span>직무별 교육·교차훈련·표준작업 및 인력운영 개선 계획</span><textarea rows="5" data-analysis-note="workforce" placeholder="부족한 기능, 교육·지도 대상, 작업 표준화, 담당자·실행기간 및 재평가 방법을 기재합니다."></textarea><span class="analysis-print-value" data-analysis-print></span></label>
+    </section>
+
+    <section class="plan-section" id="smart-factory">
+      <h2><span>03</span> 스마트공장사업 연계</h2>
+      <p>용접불량 분석과 인력역량 분석 결과를 근거로 공정개선·설비 활용·맞춤 소프트웨어의 요구 범위를 구체화합니다. 1차 회의에서 기존 구축 이력과 중간2 수준이 언급되었으므로 실제 수준확인 결과, 기존 기능 및 2027년 신청 유형을 먼저 확인합니다.</p>
+      <div class="analysis-flow"><span>현장 분석 결과</span><b>→</b><span>우선 개선과제</span><b>→</b><span>데이터·설비 준비 확인</span><b>→</b><span>RFI·공급사 PoC</span><b>→</b><span>사업계획서·KPI</span></div>
+      <div class="plan-table-wrap"><table class="plan-table"><thead><tr><th>분석 결과</th><th>구축 요구사항에 반영</th><th>연계 검토</th></tr></thead><tbody><tr><th>기공·크랙·누설</th><td>품번·LOT·용접 조건·검사·재작업 이력 연결, 결함유형과 조건별 분석</td><td>맞춤 MES/QMS, 검사 결과 연계, 품질 분석 기능</td></tr><tr><th>셋업·조립·가접·본용접</th><td>기존 로봇·자동 TIG 활용 가능 품목 분류, 지그·포지셔너·프로그램 보완, 데이터 수집</td><td>기존 설비 개선, 반자동·부분 자동화 및 대표 품목 PoC</td></tr><tr><th>인력역량·표준작업</th><td>직무별 표준작업·자격·교육 기록과 프로그램 변경관리</td><td>현장 작업 화면, 교육·교차훈련 및 운영 인수 요건</td></tr><tr><th>2027년 신청·수준 확인</th><td>기존 구축 및 데이터 수집·분석 활용 수준, 투자·현금/현물 부담, 실제 공고 유형 확인</td><td>정부일반형·제조AI특화·상생형 AX 등 적용 가능 유형 비교 후 신청유형 확정</td></tr></tbody></table></div>
+      <h3>구축 준비도 및 증빙 확인</h3>
+      <p class="analysis-caption">실제 자료 확인 여부를 표시하고 확인 근거·미결사항·담당자를 기록합니다. 근거 확인 또는 협의 완료 상태와 근거 기록이 모두 입력된 항목을 완료로 집계합니다.</p>
+      <div class="analysis-metrics"><div><span>확인 완료</span><strong id="readiness-complete">0 / 8</strong></div><div><span>추가 검토</span><strong id="readiness-pending">8개</strong></div></div>
+      <div id="readiness-list" class="readiness-list"></div>
+      <div class="analysis-controls"><button class="secondary-button" id="readiness-export" type="button">사업 연계 확인표 CSV 저장</button></div>
+      <p class="plan-source"><a href="business-plan-2027.html">2027년 스마트공장 구축 사업계획서(안)</a> · <a href="index.html#suppliers">공급사 후보 및 선정평가표</a> · <a href="meeting-02.html#request-welding">용접 AS-IS / TO-BE 상세</a> · <a href="index.html#smart-factory-2027">2027년 공식 공고 자료실</a></p>
+    </section>
+
+    <section class="plan-section" id="actions"><h2><span>04</span> 3대 제안 종합 추진과제</h2>
+      <p>각 제안의 분석 근거를 후속 회차 및 사업계획서와 연결합니다. 실제 일정과 기업 담당자는 협의 후 입력합니다.</p>
+      <div class="plan-table-wrap"><table class="plan-table"><thead><tr><th>제안</th><th>추진 시기(협의안)</th><th>주요 산출물</th></tr></thead><tbody><tr><th>용접불량개선</th><td>2~4회차 자료수집·현장측정 → 7~9회차 원인재검증·시범개선</td><td>불량유형·시계열·층별 분석표, 원인 검증 및 개선효과 비교</td></tr><tr><th>인력역량분석</th><td>2~4회차 직무·역량 파악 → 7~10회차 표준작업·교육·재평가</td><td>작업자 역량 매트릭스, 직무별 교육·표준 개선계획</td></tr><tr><th>스마트공장사업 연계</th><td>5~6회차 후보사 검토 → 7~8회차 RFP·PoC → 11~12회차 사업계획·로드맵</td><td>구축 준비도 및 기능 요구사항, 업체비교, 2027년 사업계획서(안)</td></tr></tbody></table></div>
+      <div class="proposal-action-grid"><label class="analysis-note-field"><span>01 용접불량 개선 합의사항·담당자·기한</span><textarea rows="4" data-analysis-note="action-defect" placeholder="확인된 원인·우선 개선 과제·담당자·일정"></textarea><span class="analysis-print-value" data-analysis-print></span></label><label class="analysis-note-field"><span>02 인력역량 분석 합의사항·담당자·기한</span><textarea rows="4" data-analysis-note="action-workforce" placeholder="역량평가·교육 계획·담당자·일정"></textarea><span class="analysis-print-value" data-analysis-print></span></label><label class="analysis-note-field"><span>03 스마트공장사업 연계 합의사항·담당자·기한</span><textarea rows="4" data-analysis-note="action-smart" placeholder="실제 신청 유형·구축 요구·공급기업 검토·담당자·일정"></textarea><span class="analysis-print-value" data-analysis-print></span></label></div>
+      <div class="analysis-controls"><button type="button" class="secondary-button" id="actions-export">종합 추진과제 CSV 저장</button><a href="index.html#journal-02">2회차 수행일지 작성</a></div>
+    </section>
+    <footer class="plan-footer"><strong>㈜녹원 · 3대 개선 제안 분석자료</strong><p>1차 회의 제안사항 기반 · 현장 검증 및 컨설팅 협의용</p></footer>
+  </main>
+</body>
+</html>

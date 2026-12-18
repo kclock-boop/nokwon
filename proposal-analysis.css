@@ -1,0 +1,96 @@
+.proposal-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; margin: 14px 0; }
+.proposal-overview-card { display: grid; align-content: start; gap: 5px; background: white; border: 1px solid var(--line); border-top: 4px solid var(--teal); border-radius: 9px; padding: 14px; text-decoration: none; }
+.proposal-overview-card span { color: var(--teal); font-size: 12px; }
+.proposal-overview-card strong { color: var(--ink); font-size: 20px; line-height: 1.3; }
+.proposal-overview-card p { font-size: 13px; color: var(--muted); margin: 0; font-weight: 600; }
+.proposal-overview-card small { font-size: 11px; color: var(--teal); }
+.analysis-flow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; margin: 12px 0; }
+.analysis-flow span { flex: 1 1 125px; text-align: center; background: #e7f4ee; border: 1px solid #bddfd2; color: var(--teal); font-size: 12px; font-weight: 800; padding: 7px 6px; border-radius: 6px; }
+.analysis-flow b { color: var(--teal); }
+.analysis-caption { font-size: 12px; color: var(--muted); line-height: 1.6; }
+.analysis-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 9px 0; }
+.secondary-button { display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; padding: 7px 10px; border: 1px solid #b6cdd9; border-radius: 6px; background: #fff; color: var(--ink); cursor: pointer; white-space: nowrap; }
+.secondary-button:hover { background: #eaf5f1; }
+.analysis-file-label { position: relative; overflow: hidden; }
+.analysis-file-label input { position: absolute; width: 100%; height: 100%; inset: 0; opacity: 0; cursor: pointer; }
+.analysis-records { display: grid; gap: 8px; }
+.defect-record { border: 1px solid var(--line); border-radius: 8px; background: #f7fafc; }
+.defect-record > summary { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; cursor: pointer; padding: 10px; list-style: none; }
+.defect-record > summary::-webkit-details-marker { display: none; }
+.defect-record > summary strong { font-size: 13px; color: var(--ink); }
+.defect-record > summary span { font-size: 12px; color: var(--teal); font-weight: 800; }
+.defect-record[open] > summary { background: #eaf4f1; border-bottom: 1px solid #c2ded3; }
+.defect-record-body { padding: 10px; }
+.defect-fields { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; }
+.analysis-wide { grid-column: 1 / -1; }
+.defect-fields label, .analysis-note-field, .readiness-row label { display: grid; gap: 4px; align-content: start; min-width: 0; font-size: 12px; color: var(--ink); font-weight: 750; }
+.defect-fields :is(input,select,textarea), .analysis-note-field textarea, .readiness-row :is(input,select,textarea), .skill-table :is(input,select,textarea), .analysis-inline select { width: 100%; min-width: 0; padding: 6px 8px; border: 1px solid #b9ced9; border-radius: 5px; background: #fff; font: 600 13px/1.45 'Malgun Gothic', system-ui, sans-serif; color: var(--ink); }
+.defect-fields :is(input,select), .readiness-row :is(input,select), .skill-table :is(input,select) { min-height: 34px; }
+.defect-fields textarea, .analysis-note-field textarea, .readiness-row textarea, .skill-table textarea { resize: vertical; min-height: 52px; }
+.analysis-print-value { display: none; }
+.analysis-note-field { margin: 10px 0; }
+.analysis-note-field textarea { min-height: 90px; }
+.analysis-metrics { display: grid; grid-template-columns: repeat(auto-fit,minmax(140px,1fr)); gap: 8px; margin: 10px 0; }
+.analysis-metrics > div { display: grid; gap: 4px; padding: 10px 12px; border: 1px solid #c4ded5; border-radius: 7px; background: #eaf5f1; }
+.analysis-metrics span { color: var(--muted); font-size: 12px; font-weight: 750; }
+.analysis-metrics strong { font-size: 21px; color: var(--teal); line-height: 1.3; }
+.analysis-results-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+.analysis-result { min-width: 0; padding: 12px; margin: 8px 0; border: 1px solid var(--line); border-radius: 8px; background: #f8fbfc; }
+.analysis-result h4 { margin: 0 0 4px; font-size: 15px; color: var(--ink); }
+.analysis-result .analysis-caption { margin: 4px 0 8px; }
+.analysis-inline { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; font-size: 12px; font-weight: 700; color: var(--muted); margin: 6px 0; }
+.analysis-inline select { width: auto; max-width: 100%; }
+.analysis-empty { color: var(--muted); border: 1px dashed var(--line); border-radius: 6px; padding: 10px; font-size: 12px; background: white; }
+.analysis-bar-row { display: grid; grid-template-columns: minmax(86px, 1fr) minmax(60px, 1fr); align-items: center; gap: 3px 7px; margin: 8px 0; }
+.analysis-bar-row strong { font-size: 12px; color: var(--ink); line-height: 1.45; overflow-wrap: anywhere; }
+.analysis-bar-row > span { grid-column: 1 / -1; color: var(--teal); font-weight: 750; font-size: 12px; line-height: 1.45; }
+.analysis-bar-track { background: #e4edf2; height: 11px; border-radius: 3px; overflow: hidden; }
+.analysis-bar-track > div { background: #168477; height: 100%; border-radius: 3px; }
+.factor-result { margin-top: 10px; }
+.factor-table { min-width: 0; }
+.factor-table :is(th,td) { font-size: 12px; padding: 6px; }
+.analysis-legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.analysis-legend span { display: inline-block; padding: 4px 8px; font-size: 12px; border-radius: 5px; font-weight: 800; border: 1px solid #d0e0e8; }
+.skill-level-1 { background: #fbe2dd !important; color: #8b332a !important; }
+.skill-level-2 { background: #fff0cc !important; color: #785112 !important; }
+.skill-level-3 { background: #d9eee7 !important; color: #165f53 !important; }
+.skill-level-4 { background: #dcecf8 !important; color: #1c5683 !important; }
+.skill-table { min-width: 940px; }
+.skill-table :is(th,td) { min-width: 70px; padding: 6px 5px; font-size: 11px; text-align: center; }
+.skill-table th:first-child,.skill-table td:first-child { min-width: 88px; }
+.skill-table th:nth-child(2),.skill-table td:nth-child(2) { min-width: 140px; }
+.skill-table textarea { font-size: 12px; }
+.skill-table .analysis-controls { display: table-cell; }
+.skill-table select { padding: 5px; font-size: 11px; }
+.target-row th { background: #e6f3ee; }
+.readiness-list { display: grid; gap: 7px; }
+.readiness-row { padding: 10px; border: 1px solid var(--line); border-radius: 7px; background: #f6fafb; display: grid; grid-template-columns: minmax(0,1.5fr) 125px minmax(0,1.5fr) minmax(0,1fr); gap: 9px; align-items: start; }
+.readiness-row h4 { font-size: 14px; line-height: 1.4; margin: 0 0 4px; color: var(--teal); }
+.readiness-row p { margin: 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
+.proposal-action-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+@media (max-width: 800px) {
+  .proposal-grid, .proposal-action-grid, .analysis-results-grid { grid-template-columns: 1fr; }
+  .defect-fields, .readiness-row { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .analysis-flow b { display: none; }
+  .factor-table { min-width: 0; }
+}
+@media (max-width: 480px) {
+  .defect-fields, .readiness-row { grid-template-columns: 1fr; }
+  .analysis-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .analysis-metrics strong { font-size: 17px; }
+}
+@media print {
+  .analysis-controls, .analysis-inline { display: none !important; }
+  .proposal-grid, .proposal-action-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .defect-fields { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .analysis-results-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .readiness-row { grid-template-columns: minmax(0,1.5fr) 21mm minmax(0,1.5fr) minmax(0,1fr); }
+  .analysis-fields :is(input,select,textarea), .defect-fields :is(input,select,textarea), .analysis-note-field textarea, .readiness-row :is(input,select,textarea), .skill-table :is(input,select,textarea) { display: none !important; }
+  .analysis-print-value { display: block; min-height: 4mm; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink); font-weight: 650; }
+  .skill-table { min-width: 0; table-layout: fixed; width: 100%; }
+  .skill-table :is(td,th), .skill-table th:first-child, .skill-table td:first-child, .skill-table th:nth-child(2), .skill-table td:nth-child(2) { min-width: 0; font-size: 8pt; }
+  .skill-table .analysis-controls { display: none !important; }
+  .defect-record::details-content { content-visibility: visible !important; }
+  .proposal-overview-card, .analysis-result, .readiness-row, .defect-record { break-inside: avoid; }
+  .analysis-bar-track, .analysis-bar-track > div, .analysis-legend span { print-color-adjust: exact; }
+}
