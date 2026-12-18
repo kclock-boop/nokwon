@@ -6,12 +6,13 @@
   <meta name="description" content="창원 ㈜녹원 스마트공장 컨설팅 1차 킥오프 회의자료">
   <meta name="theme-color" content="#d8c7ae">
   <title>1차 킥오프 회의 | ㈜녹원 스마트공장 컨설팅</title>
-  <link rel="stylesheet" href="styles.css?v=diagnosis-checklist-01">
+  <link rel="stylesheet" href="styles.css?v=nokwon-suppliers-01">
   <link rel="stylesheet" href="chatbot.css">
   <script src="meeting.js?v=diagnosis-checklist-01" defer></script>
-  <script src="site-menu.js?v=consulting-plan" defer></script>
+  <script src="site-menu.js?v=nokwon-suppliers-01" defer></script>
+  <script src="supplier-evaluation.js?v=1" defer></script>
   <script src="notice-preview.js?v=pdf-arrow-keys" defer></script>
-  <script src="chatbot-knowledge.js" defer></script>
+  <script src="chatbot-knowledge.js?v=nokwon-suppliers-01" defer></script>
   <script src="chatbot.js" defer></script>
 </head>
 <body data-chatbot-quick-launch>
@@ -338,6 +339,7 @@
                   <li><strong>효과 검증·공급사 선정안 (9~12회차)</strong> 개선효과, 기술 적합성, 견적·구축기간, 운영비 및 지원사업 연계 조건을 비교하고 기업의 선정 검토와 단계별 구축계획을 협의합니다.</li>
                 </ol>
                 <p class="note">회차별 일정, 공급사 평가 기준 및 목표 수치는 현장 기준값과 기업 내부 의사결정 절차를 확인한 뒤 확정합니다.</p>
+                <p><a class="button primary" href="#suppliers">5개 분야 공급사 후보 및 선정 평가표 보기</a></p>
                 <div class="application-file">
                   <div class="application-file-header">
                     <div><strong>녹원 12회차 수행계획(안)</strong><small>PDF · 3쪽</small></div>
@@ -747,6 +749,7 @@
           <h2>구축 사례</h2>
           <p><strong>작업지시 추적 적용 예시</strong> 같은 작업지시번호 또는 LOT 번호로 공정 실적과 검사 성적서를 연결합니다.</p>
           <p><strong>용접·검사 기록 적용 예시</strong> 제품 식별번호에 작업일, 용접 공정, 검사 결과와 재작업 내역을 연결해 후속 조치 여부를 확인합니다.</p>
+          <p><a href="#suppliers">국내 공급사 후보와 평가표</a></p>
         </section>
         <section class="snapshot" id="next-visit">
           <h2>2차 현장진단 준비</h2>
@@ -754,6 +757,534 @@
           <p><a href="#decisions">차기 방문 합의 안건 보기</a></p>
         </section>
       </div>
+
+      <section class="snapshot supplier-library" id="suppliers" aria-labelledby="supplier-library-title">
+        <div class="supplier-library-heading">
+          <div><h2 id="supplier-library-title">국내 공급사 후보 및 선정 평가</h2><p>㈜녹원 배관 조립·제관 공정 · 5~6회차 공급사 선정 자료</p></div>
+          <span class="supplier-meta">5개 분야 · 15개 후보</span>
+        </div>
+        <p class="supplier-hint">공급사 공식 홈페이지, 제품 자료 및 공개 적용 사례를 바탕으로 정리한 검토 후보입니다. 실제 구축 실적·검수 범위와 녹원에 대한 적용성은 정보요청(RFI)과 현장 시범 검증으로 확인합니다.</p>
+        <article class="supplier-common">
+          <h3>공통 RFI 및 공급사 적격 검토</h3>
+          <ul class="bullets">
+            <li><strong>기술 범위·실적</strong> 배관·제관 또는 유사 금속가공 고객의 납품 범위, 기간 및 운영·검수 증빙, 실제 녹원 설비 모델·품목에 대한 적용 가능성을 확인합니다.</li>
+            <li><strong>시스템 연계·운영</strong> 기존 ERP/MES 사용 여부, CNC·PLC·용접기 및 검사기 인터페이스, 창원 현장 지원 인력과 장애 대응·교육·인수 조건을 확인합니다.</li>
+            <li><strong>투자와 계약</strong> 구축·치구·센서·라이선스·유지보수·확장비 등 총소유비용(TCO), 원본 데이터 소유·반출 권한 및 계약·검수 조건을 비교합니다.</li>
+            <li><strong>검증과 선정</strong> 우선 개선과제와 납품 범위를 정한 뒤 동일한 요구사항·대표 품목·시험 기준으로 후보를 평가합니다. 안전·품질 필수 조건과 지원사업 참여 요건 및 기업 내부 승인 절차를 확인합니다.</li>
+          </ul>
+          <div class="supplier-points" aria-label="공통 평가 배점">
+            <div><strong>30점</strong><span>기술·연계 적합성</span></div>
+            <div><strong>25점</strong><span>유사실적·PoC</span></div>
+            <div><strong>20점</strong><span>구축·운영 지원</span></div>
+            <div><strong>15점</strong><span>투자·TCO</span></div>
+            <div><strong>10점</strong><span>데이터·계약</span></div>
+          </div>
+          <p class="supplier-hint">배점은 총 100점 협의안입니다. 다른 적용 범위의 솔루션은 과제별로 평가하며 실제 점수와 선정 결과는 검증 후 확정합니다.</p>
+          <div class="supplier-actions">
+            <button class="button primary" type="button" id="supplier-export">공급사 평가표 CSV 저장</button>
+            <span id="supplier-progress" role="status">평가 완료 0/15</span>
+          </div>
+          <p class="supplier-hint" id="supplier-storage" role="status">평가 점수와 메모는 사용 중인 브라우저에 저장되며 CSV로 내려받을 수 있습니다.</p>
+        </article>
+        <div class="supplier-list">
+          <details class="supplier-domain" id="suppliers-mes" data-supplier-domain="mes" data-domain-name="생산·품질관리 (MES/QMS)">
+            <summary>
+              <span class="supplier-domain-no">01</span>
+              <span class="supplier-domain-title"><strong>생산·품질관리 (MES/QMS)</strong><small>작업지시·공정실적·LOT·검사 성적서 연결</small></span>
+              <span class="supplier-meta">3개 후보 · 100점 평가</span>
+            </summary>
+            <div class="supplier-domain-body">
+              <h3>국내 공급사 후보 및 검토 근거</h3>
+              <div class="supplier-grid">
+              <article class="supplier-candidate">
+                <header class="supplier-candidate-head">
+                  <h4>디엠테크솔루션</h4>
+                  <p>창원지사 · 공개 구축 사례 · 고객 비공개</p>
+                </header>
+                <dl class="supplier-facts">
+                  <div><dt>주요 솔루션</dt><dd>스마트공장장 · MES/POP · EDGE</dd></div>
+                  <div><dt>공개 검토 근거</dt><dd>자동차 정밀 금속 가공 D사의 통합 MES 구축 사례와 가공·조립 분야 사례를 회사가 공개했습니다.</dd></div>
+                  <div><dt>녹원 적용 분야</dt><dd>작업지시–벤딩/용접 실적–검사 기록의 연결과 현장 데이터 수집을 단계적으로 검토합니다.</dd></div>
+                  <div><dt>RFI 확인 항목</dt><dd>배관 다품종 경로와 재작업 처리, 기존 ERP 유무에 따른 연계, 창원 지원 인력 및 35명 규모 초기 범위를 확인합니다.</dd></div>
+                </dl>
+                <p class="supplier-source"><strong>출처</strong> <a href="https://www.dmtek.co.kr/News_room/?bmode=view&amp;idx=169691043" target="_blank" rel="noopener noreferrer">자동차 가공 D사 공개 사례</a> · <a href="https://www.dmtek.co.kr/Car" target="_blank" rel="noopener noreferrer">제조 사례·창원지사</a></p>
+              </article>
+              <article class="supplier-candidate">
+                <header class="supplier-candidate-head">
+                  <h4>정현소프트</h4>
+                  <p>창원 · 제품 공개 · 유사 수행 분야 표기</p>
+                </header>
+                <dl class="supplier-facts">
+                  <div><dt>주요 솔루션</dt><dd>KAMS MES-LITE · MES · SPC · QMS</dd></div>
+                  <div><dt>공개 검토 근거</dt><dd>중소 제조업용 간이 실적 수집, KPI 및 API 연계 제품과 철강·자동차 업종 SI 수행 분야를 소개합니다.</dd></div>
+                  <div><dt>녹원 적용 분야</dt><dd>초기 작업지시·수량·불량·설비 실적 수집과 필요 품질 모듈 도입의 후보입니다.</dd></div>
+                  <div><dt>RFI 확인 항목</dt><dd>LOT·도면 개정·검사성적서·다공정 재작업 기능, 최근 금속가공 구축·검수 사례와 확장 견적을 요청합니다.</dd></div>
+                </dl>
+                <p class="supplier-source"><strong>출처</strong> <a href="https://www.jh-soft.co.kr/" target="_blank" rel="noopener noreferrer">솔루션·창원 소재</a></p>
+              </article>
+              <article class="supplier-candidate">
+                <header class="supplier-candidate-head">
+                  <h4>엠아이큐브솔루션</h4>
+                  <p>국내 전문기업 · 제품 공개 · 업종별 구축 경험 표기</p>
+                </header>
+                <dl class="supplier-facts">
+                  <div><dt>주요 솔루션</dt><dd>MES · QMS · SPC</dd></div>
+                  <div><dt>공개 검토 근거</dt><dd>기계·자동차·철강금속 등의 MES 구축 경험과 LOT 추적, QMS 부적합·계측기 관리 기능을 공개했습니다.</dd></div>
+                  <div><dt>녹원 적용 분야</dt><dd>작업지시, 시험성적서 및 재작업 이력을 통합하고 검사 추적성을 강화하는 후보입니다.</dd></div>
+                  <div><dt>RFI 확인 항목</dt><dd>SME 경량형 구축 범위, 현장 작업·검사 화면, 연동 비용과 창원 지원 SLA를 확인합니다.</dd></div>
+                </dl>
+                <p class="supplier-source"><strong>출처</strong> <a href="https://www.micube.co.kr/solutions/mes" target="_blank" rel="noopener noreferrer">MES</a> · <a href="https://www.micube.co.kr/solutions/qms" target="_blank" rel="noopener noreferrer">QMS</a></p>
+              </article>
+              </div>
+              <div class="supplier-rubric">
+                <h3>생산·품질관리 (MES/QMS) 선정 기준</h3>
+                <dl>
+                  <div><dt>기술·연계 적합성 · 30점</dt><dd>작업지시·품번·LOT부터 검사·출고까지 연계, 기존 ERP 사용 여부에 따른 인터페이스</dd></div>
+                  <div><dt>유사실적·PoC · 25점</dt><dd>배관·금속가공 유사 실적과 대표 작업지시 추적 시연</dd></div>
+                  <div><dt>구축·운영 지원 · 20점</dt><dd>35명 규모에 맞는 단계별 구축, 현장 입력 편의성과 장애 대응</dd></div>
+                  <div><dt>투자·TCO · 15점</dt><dd>모듈별 구축비, 사용자·서버·유지보수 비용</dd></div>
+                  <div><dt>데이터·계약 · 10점</dt><dd>원본 검사기록·데이터 반출, 권한·인수 및 운영 책임</dd></div>
+                </dl>
+                <p class="supplier-poc"><strong>시범 검증(PoC) 조건</strong> 대표 작업지시 1건을 입고, 절단·벤딩, 용접, 검사, 출고까지 연결하고 재작업 발생 시 이력과 검사 성적서를 조회합니다.</p>
+              </div>
+              <h3>후보 비교평가표</h3>
+              <p class="supplier-hint">5개 항목을 모두 배점 범위 내 정수로 입력하면 총점이 계산됩니다.</p>
+              <div class="supplier-grid supplier-score-grid">
+              <article class="supplier-score-card" data-supplier-score="dmtek" data-supplier-name="디엠테크솔루션">
+                <div class="supplier-score-head"><strong>디엠테크솔루션</strong><output class="supplier-total" aria-live="polite">미평가 · 0/5</output></div>
+                <div class="supplier-score-inputs">
+                  <label><span>기술·연계 적합성 (30)</span><input type="number" min="0" max="30" step="1" inputmode="numeric" data-supplier-field="tech" autocomplete="off" aria-label="디엠테크솔루션 기술·연계 적합성 점수" placeholder="—"></label>
+                  <label><span>유사실적·PoC (25)</span><input type="number" min="0" max="25" step="1" inputmode="numeric" data-supplier-field="proof" autocomplete="off" aria-label="디엠테크솔루션 유사실적·PoC 점수" placeholder="—"></label>
+                  <label><span>구축·운영 지원 (20)</span><input type="number" min="0" max="20" step="1" inputmode="numeric" data-supplier-field="service" autocomplete="off" aria-label="디엠테크솔루션 구축·운영 지원 점수" placeholder="—"></label>
+                  <label><span>투자·TCO (15)</span><input type="number" min="0" max="15" step="1" inputmode="numeric" data-supplier-field="cost" autocomplete="off" aria-label="디엠테크솔루션 투자·TCO 점수" placeholder="—"></label>
+                  <label><span>데이터·계약 (10)</span><input type="number" min="0" max="10" step="1" inputmode="numeric" data-supplier-field="contract" autocomplete="off" aria-label="디엠테크솔루션 데이터·계약 점수" placeholder="—"></label>
+                </div>
+                <label class="supplier-notes"><span>평가 증빙·추가 확인·PoC 결과</span><textarea rows="3" data-supplier-field="notes" aria-label="디엠테크솔루션 평가 증빙 및 메모" placeholder="제안서, 검증 결과, 견적 및 확인 필요사항" autocomplete="off"></textarea></label>
+              </article>
+              <article class="supplier-score-card" data-supplier-score="jhsoft" data-supplier-name="정현소프트">
+                <div class="supplier-score-head"><strong>정현소프트</strong><output class="supplier-total" aria-live="polite">미평가 · 0/5</output></div>
+                <div class="supplier-score-inputs">
+                  <label><span>기술·연계 적합성 (30)</span><input type="number" min="0" max="30" step="1" inputmode="numeric" data-supplier-field="tech" autocomplete="off" aria-label="정현소프트 기술·연계 적합성 점수" placeholder="—"></label>
+                  <label><span>유사실적·PoC (25)</span><input type="number" min="0" max="25" step="1" inputmode="numeric" data-supplier-field="proof" autocomplete="off" aria-label="정현소프트 유사실적·PoC 점수" placeholder="—"></label>
+                  <label><span>구축·운영 지원 (20)</span><input type="number" min="0" max="20" step="1" inputmode="numeric" data-supplier-field="service" autocomplete="off" aria-label="정현소프트 구축·운영 지원 점수" placeholder="—"></label>
+                  <label><span>투자·TCO (15)</span><input type="number" min="0" max="15" step="1" inputmode="numeric" data-supplier-field="cost" autocomplete="off" aria-label="정현소프트 투자·TCO 점수" placeholder="—"></label>
+                  <label><span>데이터·계약 (10)</span><input type="number" min="0" max="10" step="1" inputmode="numeric" data-supplier-field="contract" autocomplete="off" aria-label="정현소프트 데이터·계약 점수" placeholder="—"></label>
+                </div>
+                <label class="supplier-notes"><span>평가 증빙·추가 확인·PoC 결과</span><textarea rows="3" data-supplier-field="notes" aria-label="정현소프트 평가 증빙 및 메모" placeholder="제안서, 검증 결과, 견적 및 확인 필요사항" autocomplete="off"></textarea></label>
+              </article>
+              <article class="supplier-score-card" data-supplier-score="micube" data-supplier-name="엠아이큐브솔루션">
+                <div class="supplier-score-head"><strong>엠아이큐브솔루션</strong><output class="supplier-total" aria-live="polite">미평가 · 0/5</output></div>
+                <div class="supplier-score-inputs">
+                  <label><span>기술·연계 적합성 (30)</span><input type="number" min="0" max="30" step="1" inputmode="numeric" data-supplier-field="tech" autocomplete="off" aria-label="엠아이큐브솔루션 기술·연계 적합성 점수" placeholder="—"></label>
+                  <label><span>유사실적·PoC (25)</span><input type="number" min="0" max="25" step="1" inputmode="numeric" data-supplier-field="proof" autocomplete="off" aria-label="엠아이큐브솔루션 유사실적·PoC 점수" placeholder="—"></label>
+                  <label><span>구축·운영 지원 (20)</span><input type="number" min="0" max="20" step="1" inputmode="numeric" data-supplier-field="service" autocomplete="off" aria-label="엠아이큐브솔루션 구축·운영 지원 점수" placeholder="—"></label>
+                  <label><span>투자·TCO (15)</span><input type="number" min="0" max="15" step="1" inputmode="numeric" data-supplier-field="cost" autocomplete="off" aria-label="엠아이큐브솔루션 투자·TCO 점수" placeholder="—"></label>
+                  <label><span>데이터·계약 (10)</span><input type="number" min="0" max="10" step="1" inputmode="numeric" data-supplier-field="contract" autocomplete="off" aria-label="엠아이큐브솔루션 데이터·계약 점수" placeholder="—"></label>
+                </div>
+                <label class="supplier-notes"><span>평가 증빙·추가 확인·PoC 결과</span><textarea rows="3" data-supplier-field="notes" aria-label="엠아이큐브솔루션 평가 증빙 및 메모" placeholder="제안서, 검증 결과, 견적 및 확인 필요사항" autocomplete="off"></textarea></label>
+              </article>
+              </div>
+            </div>
+          </details>
+          <details class="supplier-domain" id="suppliers-equipment" data-supplier-domain="equipment" data-domain-name="설비 데이터·예지보전">
+            <summary>
+              <span class="supplier-domain-no">02</span>
+              <span class="supplier-domain-title"><strong>설비 데이터·예지보전</strong><small>CNC 절단·벤딩·가공기 및 용접설비 가동·정지 관리</small></span>
+              <span class="supplier-meta">3개 후보 · 100점 평가</span>
+            </summary>
+            <div class="supplier-domain-body">
+              <h3>국내 공급사 후보 및 검토 근거</h3>
+              <div class="supplier-grid">
+              <article class="supplier-candidate">
+                <header class="supplier-candidate-head">
+                  <h4>영창로보테크</h4>
+                  <p>경남 김해 · 제품 공개 · 자동화 전문 사업</p>
+                </header>
+                <dl class="supplier-facts">
+                  <div><dt>주요 솔루션</dt><dd>SMART VIEW · SMART CNC</dd></div>
+                  <div><dt>공개 검토 근거</dt><dd>CNC 상태, 가동률, 생산량을 집계하는 모니터링 제품 및 제조 자동화 사업을 소개합니다.</dd></div>
+                  <div><dt>녹원 적용 분야</dt><dd>머시닝센터와 CNC 절단·벤딩기의 설비 상태 및 생산 기록 연동 후보입니다.</dd></div>
+                  <div><dt>RFI 확인 항목</dt><dd>녹원 실제 컨트롤러 모델 및 통신 옵션 지원, 읽기 중심 수집, 정지 사유 입력·MES 연계와 유사 설비 실적을 확인합니다.</dd></div>
+                </dl>
+                <p class="supplier-source"><strong>출처</strong> <a href="https://labot.young-chang.co.kr/smart/smartview" target="_blank" rel="noopener noreferrer">SMART VIEW</a> · <a href="https://www.young-chang.co.kr/" target="_blank" rel="noopener noreferrer">회사·김해 본사</a></p>
+              </article>
+              <article class="supplier-candidate">
+                <header class="supplier-candidate-head">
+                  <h4>아이티공간</h4>
+                  <p>국내 전문기업 · 공개 제조업 레퍼런스 · 고객 실명 표기</p>
+                </header>
+                <dl class="supplier-facts">
+                  <div><dt>주요 솔루션</dt><dd>UYeG 전류 데이터 기반 설비 진단·에너지 관리</dd></div>
+                  <div><dt>공개 검토 근거</dt><dd>용접기·로봇·모터 등 대상 설비의 전류 기반 진단과 자동차 제조업 고객 레퍼런스를 회사가 공개했습니다.</dd></div>
+                  <div><dt>녹원 적용 분야</dt><dd>벤딩·용접기 및 모터 구동 설비의 운전·부하 추이와 이상 신호 검토에 적합합니다.</dd></div>
+                  <div><dt>RFI 확인 항목</dt><dd>간헐 운전의 부하 차이와 정상 대기 구분, 전류 데이터의 이상판정 정확도, 안전한 설치 및 MES 연동을 요청합니다.</dd></div>
+                </dl>
+                <p class="supplier-source"><strong>출처</strong> <a href="https://www.itsroom.co.kr/solution/ai-ems-platform/" target="_blank" rel="noopener noreferrer">설비 진단·제조업 레퍼런스</a></p>
+              </article>
+              <article class="supplier-candidate">
+                <header class="supplier-candidate-head">
+                  <h4>퓨처메인</h4>
+                  <p>국내 전문기업 · 공개 적용 사례 · 고객 실명</p>
+                </header>
+                <dl class="supplier-facts">
+                  <div><dt>주요 솔루션</dt><dd>ExRBM 설비 결함 진단·예지보전</dd></div>
+                  <div><dt>공개 검토 근거</dt><dd>유한킴벌리의 구동 모터와 기어박스 진동 진단 구축 사례를 공개했습니다.</dd></div>
+                  <div><dt>녹원 적용 분야</dt><dd>정지 영향이 큰 설비의 모터·펌프·베어링 등 회전부 상태 진단 후보입니다.</dd></div>
+                  <div><dt>RFI 확인 항목</dt><dd>CNC·벤딩 유압계통의 실제 고장모드에 적합한 센서와 진단 범위, 오경보·정비 효과 및 비용을 검증합니다.</dd></div>
+                </dl>
+                <p class="supplier-source"><strong>출처</strong> <a href="https://futuremain.com/solution/exrbm/" target="_blank" rel="noopener noreferrer">ExRBM</a> · <a href="https://futuremain.com/use-case/%EC%9C%A0%ED%95%9C%ED%82%B4%EB%B2%8C%EB%A6%AC/" target="_blank" rel="noopener noreferrer">유한킴벌리 사례</a></p>
+              </article>
+              </div>
+              <div class="supplier-rubric">
+                <h3>설비 데이터·예지보전 선정 기준</h3>
+                <dl>
+                  <div><dt>기술·연계 적합성 · 30점</dt><dd>실제 CNC/PLC 모델 및 전류·진동 등 수집 신호와 연결 방식</dd></div>
+                  <div><dt>유사실적·PoC · 25점</dt><dd>설비 1대의 가동·알람·정지 기록 재현 및 이상 검증</dd></div>
+                  <div><dt>구축·운영 지원 · 20점</dt><dd>센서 설치·교정 후 운영, 통신 장애·수동 기록 및 기술 지원</dd></div>
+                  <div><dt>투자·TCO · 15점</dt><dd>대상 1대당 장비·수집·구독·확장비 및 기존 설비 활용</dd></div>
+                  <div><dt>데이터·계약 · 10점</dt><dd>제어기 권한, 데이터 소유·반출, 보안 및 공급 종료 후 인수</dd></div>
+                </dl>
+                <p class="supplier-poc"><strong>시범 검증(PoC) 조건</strong> 우선 설비 1대의 제어기·운전 모드를 확인하고 동일 기간 수기 작업기록과 가동·정지 데이터를 대조합니다. 예지보전은 실제 고장·정비 이력 및 확보 가능한 신호를 기준으로 평가합니다.</p>
+              </div>
+              <h3>후보 비교평가표</h3>
+              <p class="supplier-hint">5개 항목을 모두 배점 범위 내 정수로 입력하면 총점이 계산됩니다.</p>
+              <div class="supplier-grid supplier-score-grid">
+              <article class="supplier-score-card" data-supplier-score="youngchang" data-supplier-name="영창로보테크">
+                <div class="supplier-score-head"><strong>영창로보테크</strong><output class="supplier-total" aria-live="polite">미평가 · 0/5</output></div>
+                <div class="supplier-score-inputs">
+                  <label><span>기술·연계 적합성 (30)</span><input type="number" min="0" max="30" step="1" inputmode="numeric" data-supplier-field="tech" autocomplete="off" aria-label="영창로보테크 기술·연계 적합성 점수" placeholder="—"></label>
+                  <label><span>유사실적·PoC (25)</span><input type="number" min="0" max="25" step="1" inputmode="numeric" data-supplier-field="proof" autocomplete="off" aria-label="영창로보테크 유사실적·PoC 점수" placeholder="—"></label>
+                  <label><span>구축·운영 지원 (20)</span><input type="number" min="0" max="20" step="1" inputmode="numeric" data-supplier-field="service" autocomplete="off" aria-label="영창로보테크 구축·운영 지원 점수" placeholder="—"></label>
+                  <label><span>투자·TCO (15)</span><input type="number" min="0" max="15" step="1" inputmode="numeric" data-supplier-field="cost" autocomplete="off" aria-label="영창로보테크 투자·TCO 점수" placeholder="—"></label>
+                  <label><span>데이터·계약 (10)</span><input type="number" min="0" max="10" step="1" inputmode="numeric" data-supplier-field="contract" autocomplete="off" aria-label="영창로보테크 데이터·계약 점수" placeholder="—"></label>
+                </div>
+                <label class="supplier-notes"><span>평가 증빙·추가 확인·PoC 결과</span><textarea rows="3" data-supplier-field="notes" aria-label="영창로보테크 평가 증빙 및 메모" placeholder="제안서, 검증 결과, 견적 및 확인 필요사항" autocomplete="off"></textarea></label>
+              </article>
+              <article class="supplier-score-card" data-supplier-score="itsroom" data-supplier-name="아이티공간">
+                <div class="supplier-score-head"><strong>아이티공간</strong><output class="supplier-total" aria-live="polite">미평가 · 0/5</output></div>
+                <div class="supplier-score-inputs">
+                  <label><span>기술·연계 적합성 (30)</span><input type="number" min="0" max="30" step="1" inputmode="numeric" data-supplier-field="tech" autocomplete="off" aria-label="아이티공간 기술·연계 적합성 점수" placeholder="—"></label>
+                  <label><span>유사실적·PoC (25)</span><input type="number" min="0" max="25" step="1" inputmode="numeric" data-supplier-field="proof" autocomplete="off" aria-label="아이티공간 유사실적·PoC 점수" placeholder="—"></label>
+                  <label><span>구축·운영 지원 (20)</span><input type="number" min="0" max="20" step="1" inputmode="numeric" data-supplier-field="service" autocomplete="off" aria-label="아이티공간 구축·운영 지원 점수" placeholder="—"></label>
+                  <label><span>투자·TCO (15)</span><input type="number" min="0" max="15" step="1" inputmode="numeric" data-supplier-field="cost" autocomplete="off" aria-label="아이티공간 투자·TCO 점수" placeholder="—"></label>
+                  <label><span>데이터·계약 (10)</span><input type="number" min="0" max="10" step="1" inputmode="numeric" data-supplier-field="contract" autocomplete="off" aria-label="아이티공간 데이터·계약 점수" placeholder="—"></label>
+                </div>
+                <label class="supplier-notes"><span>평가 증빙·추가 확인·PoC 결과</span><textarea rows="3" data-supplier-field="notes" aria-label="아이티공간 평가 증빙 및 메모" placeholder="제안서, 검증 결과, 견적 및 확인 필요사항" autocomplete="off"></textarea></label>
+              </article>
+              <article class="supplier-score-card" data-supplier-score="futuremain" data-supplier-name="퓨처메인">
+                <div class="supplier-score-head"><strong>퓨처메인</strong><output class="supplier-total" aria-live="polite">미평가 · 0/5</output></div>
+                <div class="supplier-score-inputs">
+                  <label><span>기술·연계 적합성 (30)</span><input type="number" min="0" max="30" step="1" inputmode="numeric" data-supplier-field="tech" autocomplete="off" aria-label="퓨처메인 기술·연계 적합성 점수" placeholder="—"></label>
+                  <label><span>유사실적·PoC (25)</span><input type="number" min="0" max="25" step="1" inputmode="numeric" data-supplier-field="proof" autocomplete="off" aria-label="퓨처메인 유사실적·PoC 점수" placeholder="—"></label>
+                  <label><span>구축·운영 지원 (20)</span><input type="number" min="0" max="20" step="1" inputmode="numeric" data-supplier-field="service" autocomplete="off" aria-label="퓨처메인 구축·운영 지원 점수" placeholder="—"></label>
+                  <label><span>투자·TCO (15)</span><input type="number" min="0" max="15" step="1" inputmode="numeric" data-supplier-field="cost" autocomplete="off" aria-label="퓨처메인 투자·TCO 점수" placeholder="—"></label>
+                  <label><span>데이터·계약 (10)</span><input type="number" min="0" max="10" step="1" inputmode="numeric" data-supplier-field="contract" autocomplete="off" aria-label="퓨처메인 데이터·계약 점수" placeholder="—"></label>
+                </div>
+                <label class="supplier-notes"><span>평가 증빙·추가 확인·PoC 결과</span><textarea rows="3" data-supplier-field="notes" aria-label="퓨처메인 평가 증빙 및 메모" placeholder="제안서, 검증 결과, 견적 및 확인 필요사항" autocomplete="off"></textarea></label>
+              </article>
+              </div>
+            </div>
+          </details>
+          <details class="supplier-domain" id="suppliers-welding" data-supplier-domain="welding" data-domain-name="배관 조립·용접 자동화">
+            <summary>
+              <span class="supplier-domain-no">03</span>
+              <span class="supplier-domain-title"><strong>배관 조립·용접 자동화</strong><small>로봇 TIG, 자동 TIG, 치구·포지셔너·형상 보정</small></span>
+              <span class="supplier-meta">3개 후보 · 100점 평가</span>
+            </summary>
+            <div class="supplier-domain-body">
+              <h3>국내 공급사 후보 및 검토 근거</h3>
+              <div class="supplier-grid">
+              <article class="supplier-candidate">
+                <header class="supplier-candidate-head">
+                  <h4>페이브텍</h4>
+                  <p>창원지사 · 제품·기술 시연 공개</p>
+                </header>
+                <dl class="supplier-facts">
+                  <div><dt>주요 솔루션</dt><dd>오비탈 용접 로봇 · WELBOT 자동 TIG</dd></div>
+                  <div><dt>공개 검토 근거</dt><dd>배관 회전형 용접장비와 다기능 자동 TIG 로봇 기술을 공개하며 창원지사를 안내합니다.</dd></div>
+                  <div><dt>녹원 적용 분야</dt><dd>굴곡 배관의 접합부와 녹원 기존 TIG 용접 설비의 보완·자동화 범위를 검토합니다.</dd></div>
+                  <div><dt>RFI 확인 항목</dt><dd>품목별 외경·접근 제약, 기존 전원·포지셔너 연결, 소구경 적용 실적과 승인 시험 결과를 요청합니다.</dd></div>
+                </dl>
+                <p class="supplier-source"><strong>출처</strong> <a href="https://www.pavetech.co.kr/" target="_blank" rel="noopener noreferrer">배관 용접 기술·창원지사</a></p>
+              </article>
+              <article class="supplier-candidate">
+                <header class="supplier-candidate-head">
+                  <h4>로봇밸리</h4>
+                  <p>창원 성산구 · 공개 적용 사례 · 고객 비공개</p>
+                </header>
+                <dl class="supplier-facts">
+                  <div><dt>주요 솔루션</dt><dd>용접로봇 시스템 · 주변장치 · 오프라인 프로그램</dd></div>
+                  <div><dt>공개 검토 근거</dt><dd>선체 엔진 블록용 배관 용접과 트럭 범퍼·플랜트용 용접 로봇 적용 사례를 공개했습니다.</dd></div>
+                  <div><dt>녹원 적용 분야</dt><dd>배관 조립 지그, 포지셔너, 용접로봇 프로그램과 셀 통합 검토 후보입니다.</dd></div>
+                  <div><dt>RFI 확인 항목</dt><dd>선체 배관 사례의 납품·검수 범위와 녹원 소구경·다품종 TIG 적용 사례, 전환시간 및 품질 검증 방안을 확인합니다.</dd></div>
+                </dl>
+                <p class="supplier-source"><strong>출처</strong> <a href="https://robotvalley.kr/application2" target="_blank" rel="noopener noreferrer">용접 적용 사례</a></p>
+              </article>
+              <article class="supplier-candidate">
+                <header class="supplier-candidate-head">
+                  <h4>삼진웰텍</h4>
+                  <p>부산 강서구 · 제품·파이프 자동화 시연 공개</p>
+                </header>
+                <dl class="supplier-facts">
+                  <div><dt>주요 솔루션</dt><dd>OMEGA 로봇 · TIG 용접기 · 맞춤형 원주 용접 장비</dd></div>
+                  <div><dt>공개 검토 근거</dt><dd>파이프 직선·원주 자동용접용 주문제작 장비 및 다관절 로봇 기반 대형 파이프 시연 영상을 제공했습니다.</dd></div>
+                  <div><dt>녹원 적용 분야</dt><dd>플랜지 접합·배관 원주 용접의 셋업 개선과 기존 용접 셀 주변장치 보완 후보입니다.</dd></div>
+                  <div><dt>RFI 확인 항목</dt><dd>기존 TIG 방식과 제품 치수에 맞는 치구·프로그램, 실제 수량·사이클타임, 구축·검수 및 A/S 범위를 요청합니다.</dd></div>
+                </dl>
+                <p class="supplier-source"><strong>출처</strong> <a href="https://www.samjinwt.co.kr/product/list.html?cate_no=65" target="_blank" rel="noopener noreferrer">파이프 자동용접 제품</a> · <a href="https://www.samjinwt.co.kr/index.html" target="_blank" rel="noopener noreferrer">제품·자동화 시연</a></p>
+              </article>
+              </div>
+              <div class="supplier-rubric">
+                <h3>배관 조립·용접 자동화 선정 기준</h3>
+                <dl>
+                  <div><dt>기술·연계 적합성 · 30점</dt><dd>도면·재질·경로·접합부·다품종 치구 조건 및 기존 TIG 설비 연계</dd></div>
+                  <div><dt>유사실적·PoC · 25점</dt><dd>유사 배관 실적과 실제 샘플 시범 용접의 품질·작업시간</dd></div>
+                  <div><dt>구축·운영 지원 · 20점</dt><dd>로봇·전원·치구 통합 범위, 작업자 교육 및 지역 현장 지원</dd></div>
+                  <div><dt>투자·TCO · 15점</dt><dd>로봇·치구·포지셔너·부대설비·프로그램·유지비</dd></div>
+                  <div><dt>데이터·계약 · 10점</dt><dd>승인 작업조건, 품질·안전 검수, 프로그램 인수와 변경 관리</dd></div>
+                </dl>
+                <p class="supplier-poc"><strong>시범 검증(PoC) 조건</strong> 대표 배관 품목을 선정하여 승인된 용접조건과 품질 기준을 적용한 시범 검증을 요청합니다. 셋업·작업시간, 치구 교체, 외관·검사 결과 및 재작업 여부를 동일 조건에서 비교합니다.</p>
+              </div>
+              <h3>후보 비교평가표</h3>
+              <p class="supplier-hint">5개 항목을 모두 배점 범위 내 정수로 입력하면 총점이 계산됩니다.</p>
+              <div class="supplier-grid supplier-score-grid">
+              <article class="supplier-score-card" data-supplier-score="pavetech" data-supplier-name="페이브텍">
+                <div class="supplier-score-head"><strong>페이브텍</strong><output class="supplier-total" aria-live="polite">미평가 · 0/5</output></div>
+                <div class="supplier-score-inputs">
+                  <label><span>기술·연계 적합성 (30)</span><input type="number" min="0" max="30" step="1" inputmode="numeric" data-supplier-field="tech" autocomplete="off" aria-label="페이브텍 기술·연계 적합성 점수" placeholder="—"></label>
+                  <label><span>유사실적·PoC (25)</span><input type="number" min="0" max="25" step="1" inputmode="numeric" data-supplier-field="proof" autocomplete="off" aria-label="페이브텍 유사실적·PoC 점수" placeholder="—"></label>
+                  <label><span>구축·운영 지원 (20)</span><input type="number" min="0" max="20" step="1" inputmode="numeric" data-supplier-field="service" autocomplete="off" aria-label="페이브텍 구축·운영 지원 점수" placeholder="—"></label>
+                  <label><span>투자·TCO (15)</span><input type="number" min="0" max="15" step="1" inputmode="numeric" data-supplier-field="cost" autocomplete="off" aria-label="페이브텍 투자·TCO 점수" placeholder="—"></label>
+                  <label><span>데이터·계약 (10)</span><input type="number" min="0" max="10" step="1" inputmode="numeric" data-supplier-field="contract" autocomplete="off" aria-label="페이브텍 데이터·계약 점수" placeholder="—"></label>
+                </div>
+                <label class="supplier-notes"><span>평가 증빙·추가 확인·PoC 결과</span><textarea rows="3" data-supplier-field="notes" aria-label="페이브텍 평가 증빙 및 메모" placeholder="제안서, 검증 결과, 견적 및 확인 필요사항" autocomplete="off"></textarea></label>
+              </article>
+              <article class="supplier-score-card" data-supplier-score="robotvalley" data-supplier-name="로봇밸리">
+                <div class="supplier-score-head"><strong>로봇밸리</strong><output class="supplier-total" aria-live="polite">미평가 · 0/5</output></div>
+                <div class="supplier-score-inputs">
+                  <label><span>기술·연계 적합성 (30)</span><input type="number" min="0" max="30" step="1" inputmode="numeric" data-supplier-field="tech" autocomplete="off" aria-label="로봇밸리 기술·연계 적합성 점수" placeholder="—"></label>
+                  <label><span>유사실적·PoC (25)</span><input type="number" min="0" max="25" step="1" inputmode="numeric" data-supplier-field="proof" autocomplete="off" aria-label="로봇밸리 유사실적·PoC 점수" placeholder="—"></label>
+                  <label><span>구축·운영 지원 (20)</span><input type="number" min="0" max="20" step="1" inputmode="numeric" data-supplier-field="service" autocomplete="off" aria-label="로봇밸리 구축·운영 지원 점수" placeholder="—"></label>
+                  <label><span>투자·TCO (15)</span><input type="number" min="0" max="15" step="1" inputmode="numeric" data-supplier-field="cost" autocomplete="off" aria-label="로봇밸리 투자·TCO 점수" placeholder="—"></label>
+                  <label><span>데이터·계약 (10)</span><input type="number" min="0" max="10" step="1" inputmode="numeric" data-supplier-field="contract" autocomplete="off" aria-label="로봇밸리 데이터·계약 점수" placeholder="—"></label>
+                </div>
+                <label class="supplier-notes"><span>평가 증빙·추가 확인·PoC 결과</span><textarea rows="3" data-supplier-field="notes" aria-label="로봇밸리 평가 증빙 및 메모" placeholder="제안서, 검증 결과, 견적 및 확인 필요사항" autocomplete="off"></textarea></label>
+              </article>
+              <article class="supplier-score-card" data-supplier-score="samjin" data-supplier-name="삼진웰텍">
+                <div class="supplier-score-head"><strong>삼진웰텍</strong><output class="supplier-total" aria-live="polite">미평가 · 0/5</output></div>
+                <div class="supplier-score-inputs">
+                  <label><span>기술·연계 적합성 (30)</span><input type="number" min="0" max="30" step="1" inputmode="numeric" data-supplier-field="tech" autocomplete="off" aria-label="삼진웰텍 기술·연계 적합성 점수" placeholder="—"></label>
+                  <label><span>유사실적·PoC (25)</span><input type="number" min="0" max="25" step="1" inputmode="numeric" data-supplier-field="proof" autocomplete="off" aria-label="삼진웰텍 유사실적·PoC 점수" placeholder="—"></label>
+                  <label><span>구축·운영 지원 (20)</span><input type="number" min="0" max="20" step="1" inputmode="numeric" data-supplier-field="service" autocomplete="off" aria-label="삼진웰텍 구축·운영 지원 점수" placeholder="—"></label>
+                  <label><span>투자·TCO (15)</span><input type="number" min="0" max="15" step="1" inputmode="numeric" data-supplier-field="cost" autocomplete="off" aria-label="삼진웰텍 투자·TCO 점수" placeholder="—"></label>
+                  <label><span>데이터·계약 (10)</span><input type="number" min="0" max="10" step="1" inputmode="numeric" data-supplier-field="contract" autocomplete="off" aria-label="삼진웰텍 데이터·계약 점수" placeholder="—"></label>
+                </div>
+                <label class="supplier-notes"><span>평가 증빙·추가 확인·PoC 결과</span><textarea rows="3" data-supplier-field="notes" aria-label="삼진웰텍 평가 증빙 및 메모" placeholder="제안서, 검증 결과, 견적 및 확인 필요사항" autocomplete="off"></textarea></label>
+              </article>
+              </div>
+            </div>
+          </details>
+          <details class="supplier-domain" id="suppliers-vision" data-supplier-domain="vision" data-domain-name="AI 외관·치수 검사">
+            <summary>
+              <span class="supplier-domain-no">04</span>
+              <span class="supplier-domain-title"><strong>AI 외관·치수 검사</strong><small>벤딩 형상·용접부 외관·도장 흠집 등 검사 이력</small></span>
+              <span class="supplier-meta">3개 후보 · 100점 평가</span>
+            </summary>
+            <div class="supplier-domain-body">
+              <h3>국내 공급사 후보 및 검토 근거</h3>
+              <div class="supplier-grid">
+              <article class="supplier-candidate">
+                <header class="supplier-candidate-head">
+                  <h4>아이벡스(AIVEX, 구 아이브)</h4>
+                  <p>국내 전문기업 · 공개 구축 사례 · 고객 실명</p>
+                </header>
+                <dl class="supplier-facts">
+                  <div><dt>주요 솔루션</dt><dd>산업용 AI 비전 검사</dd></div>
+                  <div><dt>공개 검토 근거</dt><dd>센트랄 자동차 볼조인트의 금속·고무 부품 외관에서 찍힘·이물·변형 검사용 딥러닝 솔루션 공급을 공개했습니다.</dd></div>
+                  <div><dt>녹원 적용 분야</dt><dd>배관 외관 흠집, 도장 불량, 조립 상태의 비전검사 후보입니다.</dd></div>
+                  <div><dt>RFI 확인 항목</dt><dd>굴곡·금속 반사와 다품종 치구 조건을 반영한 샘플 검증, LOT별 영상·검사판정 연계를 요청합니다.</dd></div>
+                </dl>
+                <p class="supplier-source"><strong>출처</strong> <a href="https://aivexvision.ai/resources/media/f10aa252-614a-4798-aabd-b98d7687d00d" target="_blank" rel="noopener noreferrer">센트랄 구축 사례</a> · <a href="https://aivexvision.ai/ko" target="_blank" rel="noopener noreferrer">솔루션</a></p>
+              </article>
+              <article class="supplier-candidate">
+                <header class="supplier-candidate-head">
+                  <h4>라온피플</h4>
+                  <p>국내 전문기업 · 제품·적용 산업 공개</p>
+                </header>
+                <dl class="supplier-facts">
+                  <div><dt>주요 솔루션</dt><dd>AI Vision Solution · NAVI AI</dd></div>
+                  <div><dt>공개 검토 근거</dt><dd>자동차·철강 등 제조업 대상 비전 검사와 스크래치·찍힘·오염 판정, PLC 및 DB 연계 기능을 소개합니다.</dd></div>
+                  <div><dt>녹원 적용 분야</dt><dd>곡면 배관 및 도장품의 외관 선별 검사와 기록 자동화 후보입니다.</dd></div>
+                  <div><dt>RFI 확인 항목</dt><dd>표면 색상·조명·형상 변화에 대한 실물 샘플 검증, 검사시간, 최근 유사 구축 레퍼런스를 요청합니다.</dd></div>
+                </dl>
+                <p class="supplier-source"><strong>출처</strong> <a href="https://laonpeople.com/ai-vision-solution/" target="_blank" rel="noopener noreferrer">AI 비전 솔루션</a></p>
+              </article>
+              <article class="supplier-candidate">
+                <header class="supplier-candidate-head">
+                  <h4>호연지재(HOVISION)</h4>
+                  <p>국내 전문기업 · 제품 카탈로그 · 적용 분야 표기</p>
+                </header>
+                <dl class="supplier-facts">
+                  <div><dt>주요 솔루션</dt><dd>스마트 머신비전 검사장비 · FA 시스템</dd></div>
+                  <div><dt>공개 검토 근거</dt><dd>회사 카탈로그가 자동차 금속 부품 외관·치수 검사 분야를 제시하며 검사 자동화 제품을 소개합니다.</dd></div>
+                  <div><dt>녹원 적용 분야</dt><dd>품목별 단순 치수·구성 확인과 검사 실적 자동 기록을 위한 후보입니다.</dd></div>
+                  <div><dt>RFI 확인 항목</dt><dd>대표 파이프 형상에 필요한 측정 정확도, 치수 검사 범위, 실제 구축·교정·검수 실적을 확인합니다.</dd></div>
+                </dl>
+                <p class="supplier-source"><strong>출처</strong> <a href="https://hovision.co.kr/content-assets/products/smart-multi-machine-vision-solution/brochure.pdf#page=4" target="_blank" rel="noopener noreferrer">스마트 비전검사기 카탈로그</a> · <a href="https://hovision.co.kr/tech/faq" target="_blank" rel="noopener noreferrer">검사 기술 안내</a></p>
+              </article>
+              </div>
+              <div class="supplier-rubric">
+                <h3>AI 외관·치수 검사 선정 기준</h3>
+                <dl>
+                  <div><dt>기술·연계 적합성 · 30점</dt><dd>곡면·반사체·도장색 변화, 대상 외관·치수 검사 범위 및 데이터 연계</dd></div>
+                  <div><dt>유사실적·PoC · 25점</dt><dd>대표 양품·불량품 시연, 미검출·과검출·검사시간 및 치수 측정 신뢰도</dd></div>
+                  <div><dt>구축·운영 지원 · 20점</dt><dd>품번별 레시피·치구 전환, 모델/기준 변경 관리와 현장 지원</dd></div>
+                  <div><dt>투자·TCO · 15점</dt><dd>카메라·조명·치구·SW·연산·학습·추가 품목 비용</dd></div>
+                  <div><dt>데이터·계약 · 10점</dt><dd>영상·판정·모델 데이터 권리, 재검 및 승인 검사 기준·인수 조건</dd></div>
+                </dl>
+                <p class="supplier-poc"><strong>시범 검증(PoC) 조건</strong> 대표 배관의 도장·외관 이상 유형과 기준 샘플을 품질 담당자가 정하고 동일 샘플로 미검출률, 과검출률, 검사시간 및 치수 측정 신뢰도를 비교합니다. 유공압·내시경 등 별도 승인 검사는 기존 검사 기준을 유지합니다.</p>
+              </div>
+              <h3>후보 비교평가표</h3>
+              <p class="supplier-hint">5개 항목을 모두 배점 범위 내 정수로 입력하면 총점이 계산됩니다.</p>
+              <div class="supplier-grid supplier-score-grid">
+              <article class="supplier-score-card" data-supplier-score="aivex" data-supplier-name="아이벡스(AIVEX, 구 아이브)">
+                <div class="supplier-score-head"><strong>아이벡스(AIVEX, 구 아이브)</strong><output class="supplier-total" aria-live="polite">미평가 · 0/5</output></div>
+                <div class="supplier-score-inputs">
+                  <label><span>기술·연계 적합성 (30)</span><input type="number" min="0" max="30" step="1" inputmode="numeric" data-supplier-field="tech" autocomplete="off" aria-label="아이벡스(AIVEX, 구 아이브) 기술·연계 적합성 점수" placeholder="—"></label>
+                  <label><span>유사실적·PoC (25)</span><input type="number" min="0" max="25" step="1" inputmode="numeric" data-supplier-field="proof" autocomplete="off" aria-label="아이벡스(AIVEX, 구 아이브) 유사실적·PoC 점수" placeholder="—"></label>
+                  <label><span>구축·운영 지원 (20)</span><input type="number" min="0" max="20" step="1" inputmode="numeric" data-supplier-field="service" autocomplete="off" aria-label="아이벡스(AIVEX, 구 아이브) 구축·운영 지원 점수" placeholder="—"></label>
+                  <label><span>투자·TCO (15)</span><input type="number" min="0" max="15" step="1" inputmode="numeric" data-supplier-field="cost" autocomplete="off" aria-label="아이벡스(AIVEX, 구 아이브) 투자·TCO 점수" placeholder="—"></label>
+                  <label><span>데이터·계약 (10)</span><input type="number" min="0" max="10" step="1" inputmode="numeric" data-supplier-field="contract" autocomplete="off" aria-label="아이벡스(AIVEX, 구 아이브) 데이터·계약 점수" placeholder="—"></label>
+                </div>
+                <label class="supplier-notes"><span>평가 증빙·추가 확인·PoC 결과</span><textarea rows="3" data-supplier-field="notes" aria-label="아이벡스(AIVEX, 구 아이브) 평가 증빙 및 메모" placeholder="제안서, 검증 결과, 견적 및 확인 필요사항" autocomplete="off"></textarea></label>
+              </article>
+              <article class="supplier-score-card" data-supplier-score="laon" data-supplier-name="라온피플">
+                <div class="supplier-score-head"><strong>라온피플</strong><output class="supplier-total" aria-live="polite">미평가 · 0/5</output></div>
+                <div class="supplier-score-inputs">
+                  <label><span>기술·연계 적합성 (30)</span><input type="number" min="0" max="30" step="1" inputmode="numeric" data-supplier-field="tech" autocomplete="off" aria-label="라온피플 기술·연계 적합성 점수" placeholder="—"></label>
+                  <label><span>유사실적·PoC (25)</span><input type="number" min="0" max="25" step="1" inputmode="numeric" data-supplier-field="proof" autocomplete="off" aria-label="라온피플 유사실적·PoC 점수" placeholder="—"></label>
+                  <label><span>구축·운영 지원 (20)</span><input type="number" min="0" max="20" step="1" inputmode="numeric" data-supplier-field="service" autocomplete="off" aria-label="라온피플 구축·운영 지원 점수" placeholder="—"></label>
+                  <label><span>투자·TCO (15)</span><input type="number" min="0" max="15" step="1" inputmode="numeric" data-supplier-field="cost" autocomplete="off" aria-label="라온피플 투자·TCO 점수" placeholder="—"></label>
+                  <label><span>데이터·계약 (10)</span><input type="number" min="0" max="10" step="1" inputmode="numeric" data-supplier-field="contract" autocomplete="off" aria-label="라온피플 데이터·계약 점수" placeholder="—"></label>
+                </div>
+                <label class="supplier-notes"><span>평가 증빙·추가 확인·PoC 결과</span><textarea rows="3" data-supplier-field="notes" aria-label="라온피플 평가 증빙 및 메모" placeholder="제안서, 검증 결과, 견적 및 확인 필요사항" autocomplete="off"></textarea></label>
+              </article>
+              <article class="supplier-score-card" data-supplier-score="hovision" data-supplier-name="호연지재(HOVISION)">
+                <div class="supplier-score-head"><strong>호연지재(HOVISION)</strong><output class="supplier-total" aria-live="polite">미평가 · 0/5</output></div>
+                <div class="supplier-score-inputs">
+                  <label><span>기술·연계 적합성 (30)</span><input type="number" min="0" max="30" step="1" inputmode="numeric" data-supplier-field="tech" autocomplete="off" aria-label="호연지재(HOVISION) 기술·연계 적합성 점수" placeholder="—"></label>
+                  <label><span>유사실적·PoC (25)</span><input type="number" min="0" max="25" step="1" inputmode="numeric" data-supplier-field="proof" autocomplete="off" aria-label="호연지재(HOVISION) 유사실적·PoC 점수" placeholder="—"></label>
+                  <label><span>구축·운영 지원 (20)</span><input type="number" min="0" max="20" step="1" inputmode="numeric" data-supplier-field="service" autocomplete="off" aria-label="호연지재(HOVISION) 구축·운영 지원 점수" placeholder="—"></label>
+                  <label><span>투자·TCO (15)</span><input type="number" min="0" max="15" step="1" inputmode="numeric" data-supplier-field="cost" autocomplete="off" aria-label="호연지재(HOVISION) 투자·TCO 점수" placeholder="—"></label>
+                  <label><span>데이터·계약 (10)</span><input type="number" min="0" max="10" step="1" inputmode="numeric" data-supplier-field="contract" autocomplete="off" aria-label="호연지재(HOVISION) 데이터·계약 점수" placeholder="—"></label>
+                </div>
+                <label class="supplier-notes"><span>평가 증빙·추가 확인·PoC 결과</span><textarea rows="3" data-supplier-field="notes" aria-label="호연지재(HOVISION) 평가 증빙 및 메모" placeholder="제안서, 검증 결과, 견적 및 확인 필요사항" autocomplete="off"></textarea></label>
+              </article>
+              </div>
+            </div>
+          </details>
+          <details class="supplier-domain" id="suppliers-leak" data-supplier-domain="leak" data-domain-name="유공압·누설검사 자동화">
+            <summary>
+              <span class="supplier-domain-no">05</span>
+              <span class="supplier-domain-title"><strong>유공압·누설검사 자동화</strong><small>배관 누설 시험, 검사치 저장 및 성적서 연계</small></span>
+              <span class="supplier-meta">3개 후보 · 100점 평가</span>
+            </summary>
+            <div class="supplier-domain-body">
+              <h3>국내 공급사 후보 및 검토 근거</h3>
+              <div class="supplier-grid">
+              <article class="supplier-candidate">
+                <header class="supplier-candidate-head">
+                  <h4>엘앤텍(LnTech)</h4>
+                  <p>국내 전문기업 · 제품·적용 산업 및 시험장비 사례 공개</p>
+                </header>
+                <dl class="supplier-facts">
+                  <div><dt>주요 솔루션</dt><dd>리크 테스트 · 기능 시험 · 맞춤형 시험 치구</dd></div>
+                  <div><dt>공개 검토 근거</dt><dd>배관 구성품, 열교환기, 펌프, 밸브 등 산업용 누설검출 솔루션과 자동차 부품 시험 시스템을 공개했습니다.</dd></div>
+                  <div><dt>녹원 적용 분야</dt><dd>유압 파이프·선박용 배관의 품목별 누설 시험 자동 기록 및 치구 연계 후보입니다.</dd></div>
+                  <div><dt>RFI 확인 항목</dt><dd>녹원의 승인 시험 사양과 적용 가능한 매체·계측·밀봉 치구, 성적서 데이터 출력 및 유사 검수 실적을 요청합니다.</dd></div>
+                </dl>
+                <p class="supplier-source"><strong>출처</strong> <a href="https://lntech.net/industrial-solition/" target="_blank" rel="noopener noreferrer">산업·배관 누설검출</a> · <a href="https://lntech.net/automotive-leaktesting-systems/" target="_blank" rel="noopener noreferrer">자동차 시험 시스템</a></p>
+              </article>
+              <article class="supplier-candidate">
+                <header class="supplier-candidate-head">
+                  <h4>명성파인텍</h4>
+                  <p>국내 전문기업 · 제품 및 대상 공정 공개</p>
+                </header>
+                <dl class="supplier-facts">
+                  <div><dt>주요 솔루션</dt><dd>자동차 부품용 Leak Tester · 수동·자동 검사장비</dd></div>
+                  <div><dt>공개 검토 근거</dt><dd>자동차 브레이크 라인용 누설 검사기와 다품종 소량 생산용 수동 검사 제품을 소개합니다.</dd></div>
+                  <div><dt>녹원 적용 분야</dt><dd>대표 배관 누설검사 장비 보완, 치구 교환과 검사 결과 자동 저장 범위 검토 후보입니다.</dd></div>
+                  <div><dt>RFI 확인 항목</dt><dd>녹원의 시험 사양·품목별 치구와 호환 범위, 고장·교정 대응, 검사 성적서 연계 및 설치·검수 자료를 확인합니다.</dd></div>
+                </dl>
+                <p class="supplier-source"><strong>출처</strong> <a href="https://msft.co.kr/products/leak-tester/" target="_blank" rel="noopener noreferrer">리크테스터 제품·브레이크 라인</a></p>
+              </article>
+              <article class="supplier-candidate">
+                <header class="supplier-candidate-head">
+                  <h4>아이엠티로보틱스</h4>
+                  <p>국내 전문기업 · 공개 장비 사례 · 모델 및 적용 분야 표기</p>
+                </header>
+                <dl class="supplier-facts">
+                  <div><dt>주요 솔루션</dt><dd>로봇 검사 자동화 Leak Test System · 검사 DB</dd></div>
+                  <div><dt>공개 검토 근거</dt><dd>차량 머플러 및 전기차 배터리팩 리크테스트 시스템과 검사 이력 DB·SPC 기능을 소개합니다.</dd></div>
+                  <div><dt>녹원 적용 분야</dt><dd>누설 테스트 장비와 작업지시·LOT별 결과를 연계하는 검사 자동화 후보입니다.</dd></div>
+                  <div><dt>RFI 확인 항목</dt><dd>배관 품목별 승인 시험 사양과 기존 장비 연동, DB 항목·성적서 출력, 실제 검사 신뢰도·구축 실적을 확인합니다.</dd></div>
+                </dl>
+                <p class="supplier-source"><strong>출처</strong> <a href="https://imtrobotics.com/LEAK" target="_blank" rel="noopener noreferrer">리크 테스트 장비 사례</a></p>
+              </article>
+              </div>
+              <div class="supplier-rubric">
+                <h3>유공압·누설검사 자동화 선정 기준</h3>
+                <dl>
+                  <div><dt>기술·연계 적합성 · 30점</dt><dd>녹원 품목별 승인 시험 사양·시험 매체·치구·계측기와 호환 범위</dd></div>
+                  <div><dt>유사실적·PoC · 25점</dt><dd>실제 배관 누설/기능 시험 레퍼런스와 대표 샘플 검증·측정 신뢰도</dd></div>
+                  <div><dt>구축·운영 지원 · 20점</dt><dd>품목 변경과 장비 점검·교정·유지보수, 검사 담당자 교육</dd></div>
+                  <div><dt>투자·TCO · 15점</dt><dd>시험기·치구·설비 연동·교정·유지비와 데이터 기록 비용</dd></div>
+                  <div><dt>데이터·계약 · 10점</dt><dd>승인 검사 기준, 안전·검수 범위, 재시험 이력과 결과 데이터 인수</dd></div>
+                </dl>
+                <p class="supplier-poc"><strong>시범 검증(PoC) 조건</strong> 기업 품질·안전 담당자가 승인한 시험 조건·합격 기준을 바탕으로 기존 검사 대비 결과 일치, 검사시간, 재시험 기록, 제품 식별번호와 성적서 연계를 비교합니다.</p>
+              </div>
+              <h3>후보 비교평가표</h3>
+              <p class="supplier-hint">5개 항목을 모두 배점 범위 내 정수로 입력하면 총점이 계산됩니다.</p>
+              <div class="supplier-grid supplier-score-grid">
+              <article class="supplier-score-card" data-supplier-score="lntech" data-supplier-name="엘앤텍(LnTech)">
+                <div class="supplier-score-head"><strong>엘앤텍(LnTech)</strong><output class="supplier-total" aria-live="polite">미평가 · 0/5</output></div>
+                <div class="supplier-score-inputs">
+                  <label><span>기술·연계 적합성 (30)</span><input type="number" min="0" max="30" step="1" inputmode="numeric" data-supplier-field="tech" autocomplete="off" aria-label="엘앤텍(LnTech) 기술·연계 적합성 점수" placeholder="—"></label>
+                  <label><span>유사실적·PoC (25)</span><input type="number" min="0" max="25" step="1" inputmode="numeric" data-supplier-field="proof" autocomplete="off" aria-label="엘앤텍(LnTech) 유사실적·PoC 점수" placeholder="—"></label>
+                  <label><span>구축·운영 지원 (20)</span><input type="number" min="0" max="20" step="1" inputmode="numeric" data-supplier-field="service" autocomplete="off" aria-label="엘앤텍(LnTech) 구축·운영 지원 점수" placeholder="—"></label>
+                  <label><span>투자·TCO (15)</span><input type="number" min="0" max="15" step="1" inputmode="numeric" data-supplier-field="cost" autocomplete="off" aria-label="엘앤텍(LnTech) 투자·TCO 점수" placeholder="—"></label>
+                  <label><span>데이터·계약 (10)</span><input type="number" min="0" max="10" step="1" inputmode="numeric" data-supplier-field="contract" autocomplete="off" aria-label="엘앤텍(LnTech) 데이터·계약 점수" placeholder="—"></label>
+                </div>
+                <label class="supplier-notes"><span>평가 증빙·추가 확인·PoC 결과</span><textarea rows="3" data-supplier-field="notes" aria-label="엘앤텍(LnTech) 평가 증빙 및 메모" placeholder="제안서, 검증 결과, 견적 및 확인 필요사항" autocomplete="off"></textarea></label>
+              </article>
+              <article class="supplier-score-card" data-supplier-score="msft" data-supplier-name="명성파인텍">
+                <div class="supplier-score-head"><strong>명성파인텍</strong><output class="supplier-total" aria-live="polite">미평가 · 0/5</output></div>
+                <div class="supplier-score-inputs">
+                  <label><span>기술·연계 적합성 (30)</span><input type="number" min="0" max="30" step="1" inputmode="numeric" data-supplier-field="tech" autocomplete="off" aria-label="명성파인텍 기술·연계 적합성 점수" placeholder="—"></label>
+                  <label><span>유사실적·PoC (25)</span><input type="number" min="0" max="25" step="1" inputmode="numeric" data-supplier-field="proof" autocomplete="off" aria-label="명성파인텍 유사실적·PoC 점수" placeholder="—"></label>
+                  <label><span>구축·운영 지원 (20)</span><input type="number" min="0" max="20" step="1" inputmode="numeric" data-supplier-field="service" autocomplete="off" aria-label="명성파인텍 구축·운영 지원 점수" placeholder="—"></label>
+                  <label><span>투자·TCO (15)</span><input type="number" min="0" max="15" step="1" inputmode="numeric" data-supplier-field="cost" autocomplete="off" aria-label="명성파인텍 투자·TCO 점수" placeholder="—"></label>
+                  <label><span>데이터·계약 (10)</span><input type="number" min="0" max="10" step="1" inputmode="numeric" data-supplier-field="contract" autocomplete="off" aria-label="명성파인텍 데이터·계약 점수" placeholder="—"></label>
+                </div>
+                <label class="supplier-notes"><span>평가 증빙·추가 확인·PoC 결과</span><textarea rows="3" data-supplier-field="notes" aria-label="명성파인텍 평가 증빙 및 메모" placeholder="제안서, 검증 결과, 견적 및 확인 필요사항" autocomplete="off"></textarea></label>
+              </article>
+              <article class="supplier-score-card" data-supplier-score="imt" data-supplier-name="아이엠티로보틱스">
+                <div class="supplier-score-head"><strong>아이엠티로보틱스</strong><output class="supplier-total" aria-live="polite">미평가 · 0/5</output></div>
+                <div class="supplier-score-inputs">
+                  <label><span>기술·연계 적합성 (30)</span><input type="number" min="0" max="30" step="1" inputmode="numeric" data-supplier-field="tech" autocomplete="off" aria-label="아이엠티로보틱스 기술·연계 적합성 점수" placeholder="—"></label>
+                  <label><span>유사실적·PoC (25)</span><input type="number" min="0" max="25" step="1" inputmode="numeric" data-supplier-field="proof" autocomplete="off" aria-label="아이엠티로보틱스 유사실적·PoC 점수" placeholder="—"></label>
+                  <label><span>구축·운영 지원 (20)</span><input type="number" min="0" max="20" step="1" inputmode="numeric" data-supplier-field="service" autocomplete="off" aria-label="아이엠티로보틱스 구축·운영 지원 점수" placeholder="—"></label>
+                  <label><span>투자·TCO (15)</span><input type="number" min="0" max="15" step="1" inputmode="numeric" data-supplier-field="cost" autocomplete="off" aria-label="아이엠티로보틱스 투자·TCO 점수" placeholder="—"></label>
+                  <label><span>데이터·계약 (10)</span><input type="number" min="0" max="10" step="1" inputmode="numeric" data-supplier-field="contract" autocomplete="off" aria-label="아이엠티로보틱스 데이터·계약 점수" placeholder="—"></label>
+                </div>
+                <label class="supplier-notes"><span>평가 증빙·추가 확인·PoC 결과</span><textarea rows="3" data-supplier-field="notes" aria-label="아이엠티로보틱스 평가 증빙 및 메모" placeholder="제안서, 검증 결과, 견적 및 확인 필요사항" autocomplete="off"></textarea></label>
+              </article>
+              </div>
+            </div>
+          </details>
+        </div>
+        <p class="supplier-hint supplier-bottom"><a href="#schedule">5~12회차 수행계획</a> · <a href="#diagnosis">06번 현장진단 체크리스트</a> · <a href="#company-equipment">공정·보유설비 사진</a></p>
+      </section>
 
       <footer class="footer">
         <div><strong>㈜녹원 · 1차 킥오프 회의</strong><p>2026년 경남형 스마트공장 컨설팅지원사업 · 착수회의 자료</p></div>
